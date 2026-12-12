@@ -2,7 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Template gallery</title>
-<meta name="claude:search" content="A gallery of 18 numbered visual templates for interactive science pages, each showing the same damped oscillator card with a colour-coded equation, two live sliders, a plot and a callout. Use it to compare styles side by side and pick favourites. Like a theme picker or style catalogue.">
+<meta name="claude:search" content="A gallery of numbered visual templates for interactive science pages, each showing the same damped oscillator card with a colour-coded equation, two live sliders, a plot and a callout. Use it to compare styles side by side and pick favourites. Like a theme picker or style catalogue.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;700&family=Fraunces:wght@400;700&family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;800&family=JetBrains+Mono:wght@400;700&family=Crimson+Pro:wght@400;700&family=Outfit:wght@400;700&family=Nunito:wght@400;800&family=Archivo:wght@400;800&family=Lora:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
@@ -21,16 +22,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text
 </style>
 <header class="top"><div>
 <h1>Pick your templates</h1>
-<p>Same oscillator card, 29 styles. 19 to 29 are the hand-made-looking ones. The sliders work in every one. Tap a card's number to mark it; your picks are listed below.</p>
+<p>Compare styles using the same oscillator card. The sliders work in every one. Tap a card's number to mark it; your picks are listed below.</p>
 <p id="pick">Picked: none</p>
 </div></header>
 
 <style>
-#g{max-width:1240px;margin:0 auto;padding:24px 16px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+#g{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+.gallery-category + .gallery-category{margin-top:32px}
+.gallery-category > h2{margin:0 0 16px;font:700 22px/1.2 "Red Hat Display",system-ui,sans-serif}
+.gallery-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
 .t{background:var(--bg);background-image:var(--bgi,none);background-size:var(--bgs,auto);color:var(--ink);font-family:var(--fb);border-radius:var(--r);overflow:hidden;border:var(--bd);box-shadow:var(--sh);position:relative;outline:3px solid transparent;outline-offset:3px}
 .t.on{outline-color:#e0115f}
 .hd{background:var(--hb);color:var(--hi);padding:16px 18px 12px;border-bottom:var(--hl)}
-.hd h2{font-family:var(--fh);font-weight:var(--fw);font-size:22px;line-height:1.1;margin:0}
+.hd h3{font-family:var(--fh);font-weight:var(--fw);font-size:22px;line-height:1.1;margin:0}
 .hd small{opacity:.75;font-size:13px}
 .no{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:var(--hb);color:var(--hi);font:700 16px/1 system-ui;cursor:pointer}
 .t.on .no{background:#e0115f;color:#fff;border-color:#e0115f}
@@ -60,18 +64,32 @@ const D=LAB_D,T=LAB_T;
 const g=document.getElementById('g'),picked=new Set();
 const set=(el,o)=>{for(const[k,v]of Object.entries(o))el.style.setProperty('--'+k,v)};
 const tex=String.raw`x(t)=\htmlClass{k1}{A}\,e^{-\htmlClass{k2}{\gamma}t}\cos(\htmlClass{k3}{\omega}t)`;
-g.innerHTML=T.map(([n],i)=>`<article class="t" id="t${i}">
-<div class="hd"><small>Template ${i+1}</small><h2></h2></div>
+const cardsByCategory = new Map();
+for (const [slug, label] of Object.entries(LAB_CATS)) {
+  const section = document.createElement('section');
+  section.className = 'gallery-category';
+  const heading = document.createElement('h2');
+  heading.textContent = label;
+  const cards = document.createElement('div');
+  cards.className = 'gallery-cards';
+  section.append(heading, cards);
+  g.append(section);
+  cardsByCategory.set(slug, cards);
+}
+
+T.forEach(([n,o,category],i)=>{
+  const cards = cardsByCategory.get(category);
+  cards.insertAdjacentHTML('beforeend', `<article class="t" id="t${i}">
+<div class="hd"><small>Template ${i+1}</small><h3></h3></div>
 <button class="no" aria-pressed="false" aria-label="Pick template ${i+1}">${i+1}</button>
 <div class="bd"><div class="eq"></div>
 <div class="sl"><b class="k2">γ</b><input type="range" min="0" max="1.2" step="0.01" value="0.3" style="--col:var(--c2)" aria-label="gamma"><output>0.30</output></div>
 <div class="sl"><b class="k3">ω</b><input type="range" min="1" max="8" step="0.1" value="4" style="--col:var(--c3)" aria-label="omega"><output>4.0</output></div>
 <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path fill="none" stroke-width="1.6" stroke-dasharray="5 4" class="env"/><path fill="none" stroke-width="2.4" class="x"/></svg>
-<div class="co">Larger <span class="k2">γ</span> kills the oscillation faster; <span class="k3">ω</span> sets how often it swings.</div></div></article>`).join('');
-T.forEach(([n,o],i)=>{
-  const el=document.getElementById('t'+i),s={...D,r:'12px',...o};
-  set(el,s);el.querySelector('h2').textContent=n;
-  katex.render(tex,el.querySelector('.eq'),{displayMode:true,trust:true,throwOnError:false});
+<div class="co">Larger <span class="k2">γ</span> kills the oscillation faster; <span class="k3">ω</span> sets how often it swings.</div></div></article>`);
+  const el = cards.lastElementChild, s = {...D,r:'12px',...o};
+  set(el,s);el.querySelector('h3').textContent=n;
+  katex.render(tex,el.querySelector('.eq'),{displayMode:true,trust:true,strict:false,throwOnError:false});
   const [g1,w1]=el.querySelectorAll('input'),outs=el.querySelectorAll('output'),px=el.querySelector('.x'),pe=el.querySelector('.env');
   px.setAttribute('stroke',s.c3);pe.setAttribute('stroke',s.c2);
   const draw=()=>{const g=+g1.value,w=+w1.value;let a='',b='';

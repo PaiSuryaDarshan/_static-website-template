@@ -3,16 +3,45 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Static HTML templates</title>
 <meta name="claude:search" content="A demo and reference page for a reusable component library for interactive science explainers. It shows a hero header, colour-coded KaTeX equations, sliders whose colours match their equation variables, a live canvas plot, callouts, worked examples, collapsible sections and tables, using a damped oscillator as the example. Like a style guide or UI kit for maths pages.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="themes/01-lab-poster.css" id="theme">
-<style>.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.pick select,.pick button{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}.pick select option{color:#111}</style>
+<link rel="stylesheet" id="theme">
+<style>
+.browser{position:sticky;top:0;z-index:10;background:#f7f8fb;color:#172033;border-bottom:1px solid #cbd3e2;font:16px/1.4 system-ui,sans-serif}
+.browser .wrap{padding-block:8px}
+.browser-controls{display:flex;align-items:center;gap:8px}
+.browser-controls strong{min-width:0}
+.browser button{font:inherit;min-height:44px;min-width:44px;padding:0 8px;border-radius:6px;border:1px solid #68758b;background:#fff;color:inherit;cursor:pointer}
+.browser button[aria-pressed="true"]{background:#183d80;border-color:#183d80;color:#fff;font-weight:700}
+.browser button:focus-visible{outline:2px solid #183d80;outline-offset:2px}
+.browser-groups{max-height:40vh;overflow:auto;padding:4px}
+.browser-group + .browser-group{margin-top:8px}
+.browser-group h2{color:inherit;font:600 14px/1.4 system-ui,sans-serif;margin:0 0 4px}
+.browser-numbers{display:flex;flex-wrap:wrap;gap:6px}
+.browser-hint{margin:5px 0 0;font-size:14px}
+@media(max-width:600px){
+  .browser-groups{display:flex;gap:16px}
+  .browser-group{flex:0 0 auto}
+  .browser-group + .browser-group{margin-top:0}
+  .browser-numbers{flex-wrap:nowrap}
+}
+</style>
 </head><body>
+
+<nav class="browser" aria-label="Template browser"><div class="wrap">
+<div class="browser-controls">
+  <button type="button" id="prev" aria-label="Previous template">&#9664;</button>
+  <button type="button" id="next" aria-label="Next template">&#9654;</button>
+  <strong id="current-template" aria-live="polite"></strong>
+</div>
+<div class="browser-groups" id="template-groups"></div>
+<p class="browser-hint" id="template-hint"></p>
+</div></nav>
 
 <header class="hero"><div class="wrap">
 <h1>Static HTML templates</h1>
 <p>Every block on this page comes from two shared files, <code>lab.css</code> and <code>lab.js</code>. A theme file in <code>themes/</code> sets the look. Same content, any template.</p>
-<div class="pick"><button id="prev" aria-label="Previous template">◀</button><select id="sel" aria-label="Template"></select><button id="next" aria-label="Next template">▶</button></div>
 </div></header>
 
 <main class="wrap">
@@ -66,14 +95,80 @@ Lab.slider('#ctl',{id:'w',tex:'\\c3{\\omega}',min:0.5,max:6,value:3,color:'c3'})
 Lab.plot('#plot1',{x:[0,10],y:[-2.2,2.2],xlabel:'t',series:[
   {f:(t,S)=>S.A*Math.exp(-S.g*t)*Math.cos(S.w*t),color:'c3',label:'x(t)'},
   {f:(t,S)=>S.A*Math.exp(-S.g*t),color:'c2',dash:true,label:'envelope'}]});
-const sel=document.getElementById('sel'),link=document.getElementById('theme');
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const files=LAB_T.map(([n],i)=>String(i+1).padStart(2,'0')+'-'+slug(n)+'.css');
-sel.innerHTML=LAB_T.map(([n],i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');
-const go=i=>{i=(i+files.length)%files.length;sel.value=i;link.onload=()=>Lab.redraw();link.href='themes/'+files[i];history.replaceState(null,'','#t'+(i+1))};
-sel.onchange=()=>go(+sel.value);
-document.getElementById('prev').onclick=()=>go(+sel.value-1);
-document.getElementById('next').onclick=()=>go(+sel.value+1);
-const h=/^#t(\d+)$/.exec(location.hash);go(h?+h[1]-1:0);
+const link = document.getElementById('theme');
+const current = document.getElementById('current-template');
+const hint = document.getElementById('template-hint');
+const groups = document.getElementById('template-groups');
+const numbersByCategory = new Map();
+const buttons = [];
+
+for (const [slug, label] of Object.entries(LAB_CATS)) {
+  const group = document.createElement('section');
+  group.className = 'browser-group';
+  const heading = document.createElement('h2');
+  heading.textContent = label;
+  const numbers = document.createElement('div');
+  numbers.className = 'browser-numbers';
+  group.append(heading, numbers);
+  groups.append(group);
+  numbersByCategory.set(slug, numbers);
+}
+
+LAB_T.forEach(([name, , category], index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = index + 1;
+  button.setAttribute('aria-label', `Template ${index + 1} · ${name}`);
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', () => show(index));
+  numbersByCategory.get(category).append(button);
+  buttons.push(button);
+});
+
+let active = 0;
+const width = LAB_T.length > 99 ? 3 : 2;
+link.addEventListener('load', () => Lab.redraw());
+
+function show(index, updateHash = true) {
+  index = (index + LAB_T.length) % LAB_T.length;
+  const [name, , category] = LAB_T[index];
+  const n = index + 1;
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const file = `themes/${category}/${String(n).padStart(width, '0')}-${slug}.css`;
+  buttons[active].setAttribute('aria-pressed', 'false');
+  active = index;
+  const button = buttons[active];
+  button.setAttribute('aria-pressed', 'true');
+  current.textContent = `Template ${n} · ${name}`;
+  hint.textContent = `Tell Claude: use template ${n}`;
+  if (link.getAttribute('href') !== file) link.href = file;
+  if (updateHash && location.hash !== `#t${n}`) location.hash = `t${n}`;
+
+  const viewport = groups.getBoundingClientRect();
+  const item = button.getBoundingClientRect();
+  if (item.left < viewport.left) groups.scrollLeft += item.left - viewport.left - 4;
+  if (item.right > viewport.right) groups.scrollLeft += item.right - viewport.right + 4;
+  if (item.top < viewport.top) groups.scrollTop += item.top - viewport.top - 4;
+  if (item.bottom > viewport.bottom) groups.scrollTop += item.bottom - viewport.bottom + 4;
+}
+
+function showHash() {
+  const match = /^#t(\d+)$/.exec(location.hash);
+  const n = match ? Number(match[1]) : 1;
+  show(n >= 1 && n <= LAB_T.length ? n - 1 : 0, false);
+}
+
+document.getElementById('prev').onclick = () => show(active - 1);
+document.getElementById('next').onclick = () => show(active + 1);
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.isContentEditable || event.target.closest('input, select, textarea')) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+  if (buttons.includes(event.target)) buttons[active].focus({preventScroll:true});
+});
+window.addEventListener('hashchange', showHash);
+showHash();
 }</script>
 </body></html>

@@ -2,146 +2,204 @@
  {
   "n": 1,
   "name": "Lab poster",
-  "file": "01-lab-poster.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/01-lab-poster.css"
  },
  {
   "n": 2,
   "name": "Paper white",
-  "file": "02-paper-white.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/02-paper-white.css"
  },
  {
   "n": 3,
   "name": "Midnight",
-  "file": "03-midnight.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/03-midnight.css"
  },
  {
   "n": 4,
   "name": "Terminal",
-  "file": "04-terminal.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/04-terminal.css"
  },
  {
   "n": 5,
   "name": "Notebook",
-  "file": "05-notebook.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/05-notebook.css"
  },
  {
   "n": 6,
   "name": "Swiss",
-  "file": "06-swiss.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/06-swiss.css"
  },
  {
   "n": 7,
   "name": "Soft pastel",
-  "file": "07-soft-pastel.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/07-soft-pastel.css"
  },
  {
   "n": 8,
   "name": "Blueprint",
-  "file": "08-blueprint.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/08-blueprint.css"
  },
  {
   "n": 9,
   "name": "Academic",
-  "file": "09-academic.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/09-academic.css"
  },
  {
   "n": 10,
   "name": "Neon night",
-  "file": "10-neon-night.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/10-neon-night.css"
  },
  {
   "n": 11,
   "name": "Clean SaaS",
-  "file": "11-clean-saas.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/11-clean-saas.css"
  },
  {
   "n": 12,
   "name": "Forest",
-  "file": "12-forest.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/12-forest.css"
  },
  {
   "n": 13,
   "name": "Mono ink",
-  "file": "13-mono-ink.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/13-mono-ink.css"
  },
  {
   "n": 14,
   "name": "Sunrise",
-  "file": "14-sunrise.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/14-sunrise.css"
  },
  {
   "n": 15,
   "name": "Chalkboard",
-  "file": "15-chalkboard.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/15-chalkboard.css"
  },
  {
   "n": 16,
   "name": "Glass",
-  "file": "16-glass.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/16-glass.css"
  },
  {
   "n": 17,
   "name": "Newspaper",
-  "file": "17-newspaper.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/17-newspaper.css"
  },
  {
   "n": 18,
   "name": "Retro arcade",
-  "file": "18-retro-arcade.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/18-retro-arcade.css"
  },
  {
   "n": 19,
   "name": "Tufte",
-  "file": "19-tufte.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/19-tufte.css"
  },
  {
   "n": 20,
   "name": "Graph paper",
-  "file": "20-graph-paper.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/20-graph-paper.css"
  },
  {
   "n": 21,
   "name": "Risograph",
-  "file": "21-risograph.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/21-risograph.css"
  },
  {
   "n": 22,
   "name": "Bauhaus",
-  "file": "22-bauhaus.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/22-bauhaus.css"
  },
  {
   "n": 23,
   "name": "Paperback",
-  "file": "23-paperback.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/23-paperback.css"
  },
  {
   "n": 24,
   "name": "Plain HTML",
-  "file": "24-plain-html.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/24-plain-html.css"
  },
  {
   "n": 25,
   "name": "1970s textbook",
-  "file": "25-1970s-textbook.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/25-1970s-textbook.css"
  },
  {
   "n": 26,
   "name": "Datasheet",
-  "file": "26-datasheet.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/26-datasheet.css"
  },
  {
   "n": 27,
   "name": "Washi",
-  "file": "27-washi.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/27-washi.css"
  },
  {
   "n": 28,
   "name": "Field guide",
-  "file": "28-field-guide.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/28-field-guide.css"
  },
  {
   "n": 29,
   "name": "Sketchbook",
-  "file": "29-sketchbook.css"
+  "category": "ai-direct-generation",
+  "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "file": "themes/ai-direct-generation/29-sketchbook.css"
  }
 ]

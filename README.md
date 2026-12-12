@@ -2,8 +2,26 @@
 
 Reusable look-and-feel for interactive science pages. A page writes only its content and a few `Lab.*` calls. The shared code handles sliders, plots and equations, and a theme file sets the style.
 
-- `index.html`: the demo. Every component on one page, with a template switcher (◀ ▶).
-- `gallery.html`: all templates side by side as mini cards.
+## Browse the templates
+
+On macOS or Linux:
+
+```sh
+git clone https://github.com/PaiSuryaDarshan/_static-website-template.git && cd _static-website-template && python3 -m http.server 8000 & sleep 1 && open http://localhost:8000 || xdg-open http://localhost:8000
+```
+
+On Windows PowerShell:
+
+```powershell
+git clone https://github.com/PaiSuryaDarshan/_static-website-template.git; cd _static-website-template; Start-Process "http://localhost:8000"; python -m http.server 8000
+```
+
+Or just double-click index.html.
+
+Click through, then tell Claude 'use template N'. index.html#tN links straight to one.
+
+- `index.html` shows every component with the template browser.
+- `gallery.html` shows all templates side by side as mini cards.
 
 ## Layout
 
@@ -11,9 +29,10 @@ Reusable look-and-feel for interactive science pages. A page writes only its con
 lab.css              shared component structure (no colours or fonts of its own)
 lab.js               behaviour: sliders, plots, KaTeX equations
 themes.js            the source of truth for every template (one entry each)
-themes/NN-name.css   generated theme files: one per template
+themes/<category>/NN-name.css  generated theme files, one per template
+themes/index.json    global template numbers, categories and stylesheet paths
 tools/build-themes.js  regenerates themes/ from themes.js
-index.html           demo + switcher
+index.html           demo + template browser
 gallery.html         side-by-side picker
 ```
 
@@ -21,11 +40,11 @@ gallery.html         side-by-side picker
 
 ```html
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pai-lab-ui@2.0.0/lab.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pai-lab-ui@2.0.0/themes/06-swiss.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pai-lab-ui@2.1.0/lab.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pai-lab-ui@2.1.0/themes/ai-direct-generation/06-swiss.css">
 ...
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pai-lab-ui@2.0.0/lab.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pai-lab-ui@2.1.0/lab.js"></script>
 ```
 
 To change a page's look, change the theme line. Always pin the version.
@@ -45,11 +64,15 @@ To change a page's look, change the theme line. Always pin the version.
 
 ## Add or change a template
 
-1. Edit or add an entry in `themes.js`: `['Name', {fh, fb, bg, ink, pn, hb, hi, c1, c2, c3, tk, cb, r, ...}]`.
-2. Run `node tools/build-themes.js`.
-3. Commit the regenerated `themes/` folder.
+1. Edit an entry in `LAB_T` in `themes.js`, or append a new one: `['Name', {fh, fb, bg, ink, ...}, 'category-slug']`. The third element is the category slug. Add new slugs and their display labels to `LAB_CATS`.
+2. Keep existing entries in order. Template numbers are global and assigned by array position. Filenames use two digits, or three when there are more than 99 templates.
+3. Run `node tools/build-themes.js` and commit the regenerated `themes/` folder.
 
 Theme variables: `fh`/`fb` are the heading/body fonts (Google Fonts); `bg`, `ink` are the page background and text; `pn` is the panel background; `hb`/`hi`/`hl` are the hero background, text and bottom line; `c1`–`c3` are the variable colours; `tk` is the slider track and grid lines; `cb`/`cl` are the callout background and edge; `r` is the corner radius; `bd`/`sh`/`pb` are the card border, shadow and panel border; `th`/`tr` are the track height and radius; `hw`/`hh`/`hr`/`hbd` are the slider handle width, height, radius and border; `bgi`/`bgs` are an optional background pattern and its size.
+
+## Categories
+
+- ai-direct-generation — AI direct generation (not recommended for professional purposes), templates 1–29.
 
 ## Release
 

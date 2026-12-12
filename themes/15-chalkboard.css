@@ -1,0 +1,29 @@
+/* Template 15: Chalkboard */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Nunito:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:2px dashed #5d6d64;
+  --bd:6px solid #6b4a2b;
+  --sh:0 1px 3px #0002;
+  --pb:0;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px dashed #ffd166;
+  --fw:700;
+  --r:6px;
+  --fh:"Fraunces";
+  --fb:"Nunito";
+  --bg:#24302a;
+  --ink:#f1f1e6;
+  --pn:#2c3a33;
+  --hi:#fff;
+  --c1:#ffd166;
+  --c2:#9ad1ff;
+  --c3:#ff9fb2;
+  --tk:#4b5b52;
+  --cb:#2c3a33
+}

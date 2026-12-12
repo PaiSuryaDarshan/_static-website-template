@@ -1,0 +1,29 @@
+/* Template 17: Newspaper */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:3px double #111;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:0;
+  --hw:8px;
+  --hh:18px;
+  --hr:0;
+  --hbd:0;
+  --cl:3px solid #b3001b;
+  --fw:700;
+  --r:0px;
+  --fh:"Libre Baskerville";
+  --fb:"Source Serif 4";
+  --bg:#f7f4ec;
+  --ink:#111;
+  --pn:#efeadd;
+  --hi:#111;
+  --c1:#b3001b;
+  --c2:#111;
+  --c3:#2f5d8a;
+  --tk:#cfc6b0;
+  --cb:#efeadd
+}

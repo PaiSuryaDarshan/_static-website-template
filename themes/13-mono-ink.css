@@ -1,0 +1,29 @@
+/* Template 13: Mono ink */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px solid #111;
+  --bd:1px solid #111;
+  --sh:none;
+  --pb:1px solid #111;
+  --th:1px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:50%;
+  --hbd:0;
+  --cl:2px solid #111;
+  --fw:700;
+  --r:0px;
+  --fh:"IBM Plex Sans";
+  --fb:"IBM Plex Sans";
+  --bg:#fff;
+  --ink:#111;
+  --pn:#fff;
+  --hi:#111;
+  --c1:#111;
+  --c2:#666;
+  --c3:#999;
+  --tk:#ddd;
+  --cb:#f5f5f5
+}

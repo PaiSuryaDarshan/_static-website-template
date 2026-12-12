@@ -1,0 +1,29 @@
+/* Template 1: Lab poster */
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&family=Red+Hat+Text:wght@400;700&display=swap");
+:root{
+  --hb:#0b1f4b;
+  --hl:0;
+  --bd:0;
+  --sh:0 1px 3px #0002;
+  --pb:0;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --r:12px;
+  --fh:"Red Hat Display";
+  --fb:"Red Hat Text";
+  --bg:#fff;
+  --ink:#0b1f4b;
+  --pn:#f4f6fb;
+  --hi:#fff;
+  --c1:#e0115f;
+  --c2:#1f6feb;
+  --c3:#0f8a5f;
+  --tk:#d6dcea;
+  --cb:#f4f6fb
+}

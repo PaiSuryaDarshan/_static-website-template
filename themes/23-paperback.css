@@ -1,0 +1,29 @@
+/* Template 23: Paperback */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap");
+:root{
+  --hb:#ef6a1a;
+  --hl:0;
+  --bd:0;
+  --sh:0 2px 0 #0001;
+  --pb:1px solid #e3dccb;
+  --th:3px;
+  --tr:6px;
+  --hw:14px;
+  --hh:14px;
+  --hr:50%;
+  --hbd:0;
+  --cl:3px solid #ef6a1a;
+  --fw:700;
+  --r:2px;
+  --fh:"DM Sans";
+  --fb:"Source Serif 4";
+  --bg:#fdfaf3;
+  --ink:#1a1a1a;
+  --pn:#fff;
+  --hi:#fff;
+  --c1:#ef6a1a;
+  --c2:#1a1a1a;
+  --c3:#2b6c8f;
+  --tk:#e3dccb;
+  --cb:#fff
+}

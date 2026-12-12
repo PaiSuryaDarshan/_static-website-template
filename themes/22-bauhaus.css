@@ -1,0 +1,29 @@
+/* Template 22: Bauhaus */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap");
+:root{
+  --hb:#1d3fbb;
+  --hl:0;
+  --bd:3px solid #111;
+  --sh:none;
+  --pb:0;
+  --th:4px;
+  --tr:0;
+  --hw:20px;
+  --hh:20px;
+  --hr:50%;
+  --hbd:3px solid #111;
+  --cl:10px solid #e2231a;
+  --fw:700;
+  --r:0px;
+  --fh:"Outfit";
+  --fb:"Outfit";
+  --bg:#f4efe4;
+  --ink:#111;
+  --pn:#fff;
+  --hi:#fff;
+  --c1:#e2231a;
+  --c2:#1d3fbb;
+  --c3:#f2b705;
+  --tk:#111;
+  --cb:#f2b70533
+}

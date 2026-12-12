@@ -1,0 +1,28 @@
+/* Template 24: Plain HTML */
+:root{
+  --hb:transparent;
+  --hl:0;
+  --bd:1px solid #999;
+  --sh:none;
+  --pb:1px inset #999;
+  --th:4px;
+  --tr:0;
+  --hw:12px;
+  --hh:20px;
+  --hr:2px;
+  --hbd:1px solid #555;
+  --cl:0;
+  --fw:700;
+  --r:0px;
+  --fh:"Georgia";
+  --fb:"Georgia";
+  --bg:#fff;
+  --ink:#000;
+  --pn:#f0f0f0;
+  --hi:#000;
+  --c1:#0000ee;
+  --c2:#551a8b;
+  --c3:#008000;
+  --tk:#c0c0c0;
+  --cb:#ffffe0
+}

@@ -1,0 +1,29 @@
+/* Template 11: Clean SaaS */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px solid #eef0f3;
+  --bd:0;
+  --sh:0 1px 2px #0000000d,0 8px 24px #0000000a;
+  --pb:0;
+  --th:8px;
+  --tr:8px;
+  --hw:20px;
+  --hh:20px;
+  --hr:50%;
+  --hbd:3px solid #fff;
+  --cl:0;
+  --fw:800;
+  --r:14px;
+  --fh:"Manrope";
+  --fb:"Manrope";
+  --bg:#fff;
+  --ink:#111827;
+  --pn:#f9fafb;
+  --hi:#111827;
+  --c1:#6366f1;
+  --c2:#0ea5e9;
+  --c3:#10b981;
+  --tk:#e5e7eb;
+  --cb:#eef2ff
+}

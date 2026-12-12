@@ -1,0 +1,55 @@
+/* lab.css v2 — shared component structure. Looks come from a theme file in themes/. */
+:root{--bg:#fff;--ink:#111;--pn:#f5f5f5;--hb:#111;--hi:#fff;--hl:0;--c1:#e0115f;--c2:#1f6feb;--c3:#0f8a5f;--c4:#b8590b;--c5:#7b3fe4;--c6:#0b7c8a;
+--tk:#ddd;--cb:#f5f5f5;--cl:4px solid var(--c1);--r:12px;--bd:0;--sh:none;--pb:0;--fh:system-ui;--fb:system-ui;--fw:700;
+--th:6px;--tr:6px;--hw:18px;--hh:18px;--hr:50%;--hbd:0;--bgi:none;--bgs:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:var(--bgi);background-size:var(--bgs);color:var(--ink);font:16.5px/1.6 var(--fb),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fh),system-ui,sans-serif;font-weight:var(--fw);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{max-width:70ch}a{color:var(--c1)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+pre{background:var(--pn);border:var(--pb);border-radius:calc(var(--r)*.6);padding:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* page shell */
+.hero{background:var(--hb);color:var(--hi);border-bottom:var(--hl);padding:56px 20px 40px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.sec{padding:44px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+
+/* equations */
+.eq{background:var(--pn);border:var(--pb);border-radius:calc(var(--r)*.6);padding:18px 20px;margin:16px 0;overflow-x:auto;font-size:1.15em}
+.eq .katex-display{margin:0}
+.lc1{color:var(--c1)}.lc2{color:var(--c2)}.lc3{color:var(--c3)}.lc4{color:var(--c4)}.lc5{color:var(--c5)}.lc6{color:var(--c6)}
+
+/* sliders */
+.sliders{display:grid;gap:10px;background:var(--pn);border:var(--pb);border-radius:calc(var(--r)*.6);padding:16px}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.sl label{font-weight:600;min-width:2.2em}
+.sl output{font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right;font-weight:600}
+.sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:var(--th);border-radius:var(--tr);background:var(--tk)}
+.sl input::-moz-range-track{height:var(--th);border-radius:var(--tr);background:var(--tk)}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--hw);height:var(--hh);border-radius:var(--hr);background:var(--col);border:var(--hbd);margin-top:calc((var(--th) - var(--hh))/2)}
+.sl input::-moz-range-thumb{width:var(--hw);height:var(--hh);border-radius:var(--hr);background:var(--col);border:var(--hbd)}
+.sl input:focus-visible{outline:2px solid var(--col);outline-offset:2px}
+
+/* plot */
+.plot{background:var(--pn);border:var(--pb);border-radius:calc(var(--r)*.6);padding:8px}
+.plot canvas{display:block;width:100%;height:320px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;opacity:.8;padding:4px 10px 6px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+
+/* text blocks */
+.callout{border-left:var(--cl);background:var(--cb);padding:14px 18px;border-radius:calc(var(--r)*.4);margin:16px 0}
+.example{border:var(--bd);background:var(--bg);box-shadow:var(--sh);border-radius:var(--r);padding:16px 20px;margin:16px 0}
+.example>b:first-child{display:block;margin-bottom:6px;color:var(--c1)}
+details{background:var(--pn);border:var(--pb);border-radius:calc(var(--r)*.6);padding:12px 18px;margin:16px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--tk);text-align:left}
+th{font-family:var(--fh);opacity:.8}
+.small{font-size:13px;opacity:.75}

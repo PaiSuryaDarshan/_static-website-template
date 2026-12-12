@@ -1,0 +1,29 @@
+/* Template 2: Paper white */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px solid #e5e5e5;
+  --bd:1px solid #e5e5e5;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:14px;
+  --hh:14px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --r:12px;
+  --fh:"Source Serif 4";
+  --fb:"Source Serif 4";
+  --bg:#fff;
+  --ink:#1a1a1a;
+  --pn:#fafafa;
+  --hi:#1a1a1a;
+  --c1:#c0392b;
+  --c2:#2c5aa0;
+  --c3:#2e7d4f;
+  --tk:#e3e3e3;
+  --cb:#fafafa
+}

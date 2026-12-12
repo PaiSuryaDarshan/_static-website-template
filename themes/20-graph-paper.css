@@ -1,0 +1,31 @@
+/* Template 20: Graph paper */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:2px solid #e05a47;
+  --bd:1px solid #b8cde3;
+  --sh:none;
+  --pb:1px solid #b8cde3;
+  --th:2px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:50%;
+  --hbd:0;
+  --cl:3px solid #e05a47;
+  --fw:700;
+  --r:2px;
+  --fh:"IBM Plex Mono";
+  --fb:"IBM Plex Sans";
+  --bg:#fbfdff;
+  --bgi:linear-gradient(#d9e8f7 1px,transparent 1px),linear-gradient(90deg,#d9e8f7 1px,transparent 1px);
+  --bgs:16px 16px;
+  --ink:#1b2a3a;
+  --pn:#ffffffd9;
+  --hi:#1b2a3a;
+  --c1:#e05a47;
+  --c2:#2a62b8;
+  --c3:#2f8f5b;
+  --tk:#b8cde3;
+  --cb:#ffffffd9
+}

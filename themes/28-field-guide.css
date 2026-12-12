@@ -1,0 +1,29 @@
+/* Template 28: Field guide */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=IBM+Plex+Sans:wght@400;700&display=swap");
+:root{
+  --hb:#3a4a2c;
+  --hl:0;
+  --bd:1px solid #c9cfb8;
+  --sh:none;
+  --pb:1px solid #c9cfb8;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:2px solid #fbfbf5;
+  --cl:4px solid #7a8f3a;
+  --fw:700;
+  --r:8px;
+  --fh:"Fraunces";
+  --fb:"IBM Plex Sans";
+  --bg:#eef0e6;
+  --ink:#22301f;
+  --pn:#fbfbf5;
+  --hi:#eef0e6;
+  --c1:#c8553d;
+  --c2:#3a6a8a;
+  --c3:#7a8f3a;
+  --tk:#c9cfb8;
+  --cb:#fbfbf5
+}

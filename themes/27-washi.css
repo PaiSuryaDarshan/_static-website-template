@@ -1,0 +1,29 @@
+/* Template 27: Washi */
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=DM+Sans:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px solid #d9d0c2;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:50%;
+  --hbd:0;
+  --cl:2px solid #bc2f2f;
+  --fw:400;
+  --r:2px;
+  --fh:"Lora";
+  --fb:"DM Sans";
+  --bg:#f8f5ef;
+  --ink:#2a2622;
+  --pn:#efe9df;
+  --hi:#2a2622;
+  --c1:#bc2f2f;
+  --c2:#3d5a73;
+  --c3:#6b7f3a;
+  --tk:#ddd3c4;
+  --cb:transparent
+}

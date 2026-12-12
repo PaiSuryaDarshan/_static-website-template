@@ -1,0 +1,29 @@
+/* Template 8: Blueprint */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px solid #6d9be8;
+  --bd:1px solid #6d9be8;
+  --sh:0 1px 3px #0002;
+  --pb:1px solid #6d9be8;
+  --th:2px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:0;
+  --hbd:2px solid #fff;
+  --cl:3px solid #ffd23f;
+  --fw:700;
+  --r:2px;
+  --fh:"IBM Plex Mono";
+  --fb:"IBM Plex Sans";
+  --bg:#0b3d91;
+  --ink:#e8f0ff;
+  --pn:#0e4aa8;
+  --hi:#fff;
+  --c1:#ffd23f;
+  --c2:#9fe7ff;
+  --c3:#ff8fa3;
+  --tk:#6d9be8;
+  --cb:#0e4aa8
+}

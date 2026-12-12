@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static HTML templates</title>
+<meta name="claude:search" content="A demo and reference page for a reusable component library for interactive science explainers. It shows a hero header, colour-coded KaTeX equations, sliders whose colours match their equation variables, a live canvas plot, callouts, worked examples, collapsible sections and tables, using a damped oscillator as the example. Like a style guide or UI kit for maths pages.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="themes/01-lab-poster.css" id="theme">
+<style>.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.pick select,.pick button{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}.pick select option{color:#111}</style>
+</head><body>
+
+<header class="hero"><div class="wrap">
+<h1>Static HTML templates</h1>
+<p>Every block on this page comes from two shared files, <code>lab.css</code> and <code>lab.js</code>. A theme file in <code>themes/</code> sets the look. Same content, any template.</p>
+<div class="pick"><button id="prev" aria-label="Previous template">◀</button><select id="sel" aria-label="Template"></select><button id="next" aria-label="Next template">▶</button></div>
+</div></header>
+
+<main class="wrap">
+
+<section class="sec" id="top">
+<h2>Equation + sliders + plot</h2>
+<p>A damped oscillator. Each constant in the equation has the same colour as its slider and its line on the plot.</p>
+<div class="eq" data-tex="x(t) = \c1{A}\, e^{-\c2{\gamma} t} \cos(\c3{\omega} t)"></div>
+<div class="split">
+  <div id="plot1"></div>
+  <div class="sliders" id="ctl"></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Text blocks</h2>
+<div class="grid">
+  <div class="callout"><b>Callout.</b> Use it for the one idea the reader must not miss: the envelope <span data-tex="\c1{A}e^{-\c2{\gamma}t}"></span> sets how fast oscillations die.</div>
+  <div class="example"><b>Worked example</b>With <span data-tex="\c2{\gamma}=0.5"></span>, the amplitude halves after <span data-tex="t=\ln 2/\c2{\gamma}\approx1.39"></span>.</div>
+</div>
+<details><summary>Intuition (collapsible)</summary><p>Friction removes a fixed fraction of energy per unit time, so the amplitude decays exponentially while the frequency barely changes.</p></details>
+<div class="scroll"><table>
+<thead><tr><th>Regime</th><th>Condition</th><th>Behaviour</th></tr></thead>
+<tbody>
+<tr><td>Underdamped</td><td><span data-tex="\c2{\gamma}<\c3{\omega}_0"></span></td><td>Decaying oscillation</td></tr>
+<tr><td>Critical</td><td><span data-tex="\c2{\gamma}=\c3{\omega}_0"></span></td><td>Fastest return, no overshoot</td></tr>
+<tr><td>Overdamped</td><td><span data-tex="\c2{\gamma}>\c3{\omega}_0"></span></td><td>Slow creep back</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec">
+<h2>How a page uses it</h2>
+<p>This is all the script that page section 1 needed:</p>
+<pre><code>Lab.slider('#ctl',{id:'A', tex:'\\c1{A}',      min:0.2,max:2, value:1,  color:'c1'});
+Lab.slider('#ctl',{id:'g', tex:'\\c2{\\gamma}', min:0,  max:1.5,value:0.3,color:'c2'});
+Lab.slider('#ctl',{id:'w', tex:'\\c3{\\omega}', min:0.5,max:6, value:3,  color:'c3'});
+Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
+  {f:(t,S)=>S.A*Math.exp(-S.g*t)*Math.cos(S.w*t), color:'c3', label:'x(t)'},
+  {f:(t,S)=>S.A*Math.exp(-S.g*t), color:'c2', dash:true, label:'envelope'}]});</code></pre>
+<p class="small">Equations: put LaTeX in a <code>data-tex</code> attribute (a div for display, a span for inline). Write <code>\c1{…}</code> to <code>\c6{…}</code> for colours that match sliders.</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="lab.js"></script>
+<script src="themes.js"></script>
+<script>{
+Lab.slider('#ctl',{id:'A',tex:'\\c1{A}',min:0.2,max:2,value:1,color:'c1'});
+Lab.slider('#ctl',{id:'g',tex:'\\c2{\\gamma}',min:0,max:1.5,value:0.3,color:'c2'});
+Lab.slider('#ctl',{id:'w',tex:'\\c3{\\omega}',min:0.5,max:6,value:3,color:'c3'});
+Lab.plot('#plot1',{x:[0,10],y:[-2.2,2.2],xlabel:'t',series:[
+  {f:(t,S)=>S.A*Math.exp(-S.g*t)*Math.cos(S.w*t),color:'c3',label:'x(t)'},
+  {f:(t,S)=>S.A*Math.exp(-S.g*t),color:'c2',dash:true,label:'envelope'}]});
+const sel=document.getElementById('sel'),link=document.getElementById('theme');
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const files=LAB_T.map(([n],i)=>String(i+1).padStart(2,'0')+'-'+slug(n)+'.css');
+sel.innerHTML=LAB_T.map(([n],i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');
+const go=i=>{i=(i+files.length)%files.length;sel.value=i;link.onload=()=>Lab.redraw();link.href='themes/'+files[i];history.replaceState(null,'','#t'+(i+1))};
+sel.onchange=()=>go(+sel.value);
+document.getElementById('prev').onclick=()=>go(+sel.value-1);
+document.getElementById('next').onclick=()=>go(+sel.value+1);
+const h=/^#t(\d+)$/.exec(location.hash);go(h?+h[1]-1:0);
+}</script>
+</body></html>

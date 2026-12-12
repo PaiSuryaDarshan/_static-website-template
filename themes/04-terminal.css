@@ -1,0 +1,29 @@
+/* Template 4: Terminal */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px dashed #2a5a2a;
+  --bd:1px solid #2a5a2a;
+  --sh:0 1px 3px #0002;
+  --pb:0;
+  --th:4px;
+  --tr:0;
+  --hw:10px;
+  --hh:20px;
+  --hr:0;
+  --hbd:0;
+  --cl:4px solid #5dff7a;
+  --fw:700;
+  --r:0px;
+  --fh:"JetBrains Mono";
+  --fb:"JetBrains Mono";
+  --bg:#0a0f0a;
+  --ink:#b6f5b6;
+  --pn:#0f1a0f;
+  --hi:#5dff7a;
+  --c1:#ffd166;
+  --c2:#5dff7a;
+  --c3:#56cfe1;
+  --tk:#1d3a1d;
+  --cb:#0f1a0f
+}

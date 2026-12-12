@@ -1,0 +1,29 @@
+/* Template 26: Datasheet */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap");
+:root{
+  --hb:#222;
+  --hl:0;
+  --bd:1px solid #222;
+  --sh:none;
+  --pb:1px solid #ccc;
+  --th:2px;
+  --tr:0;
+  --hw:8px;
+  --hh:16px;
+  --hr:0;
+  --hbd:0;
+  --cl:4px solid #d6001c;
+  --fw:600;
+  --r:0px;
+  --fh:"IBM Plex Sans";
+  --fb:"IBM Plex Sans";
+  --bg:#fff;
+  --ink:#222;
+  --pn:#f7f7f7;
+  --hi:#fff;
+  --c1:#d6001c;
+  --c2:#0062a8;
+  --c3:#5c8a00;
+  --tk:#bbb;
+  --cb:#f7f7f7
+}

@@ -1,0 +1,29 @@
+/* Template 3: Midnight */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:1px solid #30363d;
+  --bd:1px solid #30363d;
+  --sh:0 1px 3px #0002;
+  --pb:0;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --r:12px;
+  --fh:"Space Grotesk";
+  --fb:"Space Grotesk";
+  --bg:#0d1117;
+  --ink:#e6edf3;
+  --pn:#161b22;
+  --hi:#e6edf3;
+  --c1:#ff7b72;
+  --c2:#79c0ff;
+  --c3:#7ee787;
+  --tk:#30363d;
+  --cb:#161b22
+}

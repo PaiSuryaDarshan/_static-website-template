@@ -1,0 +1,29 @@
+/* Template 7: Soft pastel */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap");
+:root{
+  --hb:#f3ecff;
+  --hl:0;
+  --bd:0;
+  --sh:0 8px 24px #8a7dff22;
+  --pb:0;
+  --th:12px;
+  --tr:12px;
+  --hw:24px;
+  --hh:24px;
+  --hr:50%;
+  --hbd:3px solid #fff;
+  --cl:0;
+  --fw:800;
+  --r:22px;
+  --fh:"Nunito";
+  --fb:"Nunito";
+  --bg:#fff7fb;
+  --ink:#3d2c4a;
+  --pn:#f3ecff;
+  --hi:#3d2c4a;
+  --c1:#ff6fa5;
+  --c2:#8a7dff;
+  --c3:#3fc1a5;
+  --tk:#eadff7;
+  --cb:#fff0f6
+}

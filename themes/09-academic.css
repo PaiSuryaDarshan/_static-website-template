@@ -1,0 +1,29 @@
+/* Template 9: Academic */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Crimson+Pro:wght@400;700&display=swap");
+:root{
+  --hb:#5b1a1a;
+  --hl:0;
+  --bd:0;
+  --sh:0 1px 2px #0001;
+  --pb:0;
+  --th:3px;
+  --tr:6px;
+  --hw:14px;
+  --hh:14px;
+  --hr:50%;
+  --hbd:0;
+  --cl:3px double #8b1e3f;
+  --fw:700;
+  --r:4px;
+  --fh:"Libre Baskerville";
+  --fb:"Crimson Pro";
+  --bg:#fffdf8;
+  --ink:#222;
+  --pn:#f6f2e9;
+  --hi:#fff;
+  --c1:#8b1e3f;
+  --c2:#1d4e89;
+  --c3:#3c6e47;
+  --tk:#d8cfbd;
+  --cb:#f6f2e9
+}

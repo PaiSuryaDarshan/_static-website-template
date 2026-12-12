@@ -1,0 +1,29 @@
+/* Template 6: Swiss */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap");
+:root{
+  --hb:#ff2a00;
+  --hl:0;
+  --bd:2px solid #000;
+  --sh:none;
+  --pb:0;
+  --th:3px;
+  --tr:0;
+  --hw:16px;
+  --hh:16px;
+  --hr:0;
+  --hbd:0;
+  --cl:6px solid #000;
+  --fw:800;
+  --r:0px;
+  --fh:"Archivo";
+  --fb:"Archivo";
+  --bg:#fff;
+  --ink:#000;
+  --pn:#f2f2f2;
+  --hi:#fff;
+  --c1:#ff2a00;
+  --c2:#000;
+  --c3:#0057ff;
+  --tk:#000;
+  --cb:#f2f2f2
+}

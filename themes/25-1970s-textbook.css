@@ -1,0 +1,29 @@
+/* Template 25: 1970s textbook */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;700&display=swap");
+:root{
+  --hb:#c26a1f;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:4px;
+  --tr:6px;
+  --hw:16px;
+  --hh:16px;
+  --hr:50%;
+  --hbd:2px solid #3b2a1a;
+  --cl:4px solid #c26a1f;
+  --fw:700;
+  --r:6px;
+  --fh:"Libre Baskerville";
+  --fb:"Lora";
+  --bg:#f3e9d2;
+  --ink:#3b2a1a;
+  --pn:#ead9b6;
+  --hi:#fff6e4;
+  --c1:#b8321e;
+  --c2:#2f5f4f;
+  --c3:#8a6a1e;
+  --tk:#d6c193;
+  --cb:#ead9b6
+}

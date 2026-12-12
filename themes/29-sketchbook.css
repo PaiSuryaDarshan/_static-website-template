@@ -1,0 +1,29 @@
+/* Template 29: Sketchbook */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Nunito:wght@400;700&display=swap");
+:root{
+  --hb:transparent;
+  --hl:2px solid #2d2d2d;
+  --bd:2px solid #2d2d2d;
+  --sh:3px 4px 0 #2d2d2d;
+  --pb:2px solid #2d2d2d;
+  --th:2px;
+  --tr:6px;
+  --hw:16px;
+  --hh:16px;
+  --hr:50%;
+  --hbd:2px solid #2d2d2d;
+  --cl:0;
+  --fw:700;
+  --r:255px 15px 225px 15px/15px 225px 15px 255px;
+  --fh:"Fraunces";
+  --fb:"Nunito";
+  --bg:#fffef9;
+  --ink:#2d2d2d;
+  --pn:#fffef9;
+  --hi:#2d2d2d;
+  --c1:#e4572e;
+  --c2:#29335c;
+  --c3:#17bebb;
+  --tk:#2d2d2d;
+  --cb:#fff3b0
+}

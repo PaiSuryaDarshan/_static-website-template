@@ -1,0 +1,29 @@
+/* Template 14: Sunrise */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap");
+:root{
+  --hb:linear-gradient(120deg,#ff7a59,#ffb347);
+  --hl:0;
+  --bd:0;
+  --sh:0 1px 3px #0002;
+  --pb:0;
+  --th:10px;
+  --tr:10px;
+  --hw:22px;
+  --hh:22px;
+  --hr:50%;
+  --hbd:3px solid #fff;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --r:18px;
+  --fh:"DM Sans";
+  --fb:"DM Sans";
+  --bg:#fffaf3;
+  --ink:#3a2312;
+  --pn:#fff1e0;
+  --hi:#fff;
+  --c1:#e8453c;
+  --c2:#f29e1f;
+  --c3:#6b4ea1;
+  --tk:#f6dcc0;
+  --cb:#fff1e0
+}

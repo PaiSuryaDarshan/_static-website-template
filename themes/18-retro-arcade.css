@@ -1,0 +1,29 @@
+/* Template 18: Retro arcade */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap");
+:root{
+  --hb:#ffcc00;
+  --hl:0;
+  --bd:4px solid #ffcc00;
+  --sh:6px 6px 0 #ff4f79;
+  --pb:0;
+  --th:8px;
+  --tr:0;
+  --hw:18px;
+  --hh:18px;
+  --hr:0;
+  --hbd:3px solid #1b1035;
+  --cl:6px solid #00e5ff;
+  --fw:700;
+  --r:0px;
+  --fh:"Space Grotesk";
+  --fb:"JetBrains Mono";
+  --bg:#1b1035;
+  --ink:#fff4d6;
+  --pn:#2a1a52;
+  --hi:#1b1035;
+  --c1:#ff4f79;
+  --c2:#00e5ff;
+  --c3:#ffcc00;
+  --tk:#4a3585;
+  --cb:#2a1a52
+}

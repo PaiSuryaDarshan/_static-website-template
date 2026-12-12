@@ -1,4 +1,4 @@
-# _static-html-templates
+# _static-website-template
 
 Reusable look-and-feel for interactive science pages. A page writes only its content and a few `Lab.*` calls. The shared code handles sliders, plots and equations, and a theme file sets the style.
 

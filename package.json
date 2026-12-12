@@ -8,5 +8,5 @@
   "keywords": ["katex", "interactive", "science", "explainer", "sliders", "plot"],
   "author": "Pai Surya Darshan <Pai@paisuryadarshan.me>",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/PaiSuryaDarshan/_static-html-templates" }
+  "repository": { "type": "git", "url": "https://github.com/PaiSuryaDarshan/_static-website-template" }
 }

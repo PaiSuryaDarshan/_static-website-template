@@ -25,7 +25,7 @@ Click through, then tell Claude 'use template N'. index.html#tN links straight t
 
 ## Using a template
 
-Pick a number in the [template browser](index.html), then answer the [page brief](BRIEF.md). Claude links the chosen theme, adds a small override block and writes the page content. Before shipping, check the result against the [design rules](DESIGN-RULES.md).
+Pick a number in the [template browser](index.html) or ask Claude to suggest one. Claude leads a short conversation about the page and asks you to confirm the summary before building. The [interview guide](BRIEF.md) defines the allowed changes. Claude links the theme, adds a small override block, writes the content, and checks the result against the [design rules](DESIGN-RULES.md).
 
 ## Layout
 

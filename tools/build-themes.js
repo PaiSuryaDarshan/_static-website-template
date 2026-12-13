@@ -8,22 +8,37 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 const system = ['Georgia'];
 const index = [];
 const width = T.length > 99 ? 3 : 2;
-T.forEach(([name, o, category], i) => {
+T.forEach(([name, {mode, ...base}, category, other], i) => {
   if (!Object.hasOwn(C, category) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(category)) {
     throw new Error(`Invalid category for template ${i + 1}: ${category}`);
   }
-  const v = { ...D, r: '12px', ...o };
+  if (!['light', 'dark'].includes(mode) || !other) {
+    throw new Error('Missing light or dark palette for template ' + (i + 1));
+  }
+  const v = { ...D, ...base };
+  const otherMode = mode === 'light' ? 'dark' : 'light';
   const fonts = [...new Set([v.fh, v.fb])].filter(f => !system.includes(f));
   const imp = fonts.length
     ? `@import url("https://fonts.googleapis.com/css2?${fonts.map(f => 'family=' + f.replace(/ /g, '+') + ':wght@400;700').join('&')}&display=swap");\n`
     : '';
-  const vars = Object.entries(v).map(([k, x]) =>
-    (k === 'fh' || k === 'fb') ? `--${k}:"${x}"` : `--${k}:${x}`).join(';\n  ');
+  const vars = (values, scheme) => [
+    'color-scheme:' + scheme,
+    ...Object.entries(values).map(([key, value]) =>
+      (key === 'fh' || key === 'fb') ? '--' + key + ':"' + value + '"' : '--' + key + ':' + value)
+  ].join(';\n  ');
+  const baseVars = vars(v, mode);
+  const otherVars = vars(other, otherMode);
   const filename = `${String(i + 1).padStart(width, '0')}-${slug(name)}.css`;
   const folder = path.join(out, category);
   fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(path.join(folder, filename), `/* Template ${i + 1}: ${name} */\n${imp}:root{\n  ${vars}\n}\n`);
-  index.push({ n: i + 1, name, category, categoryLabel: C[category], file: `themes/${category}/${filename}` });
+  const css = [
+    `/* Template ${i + 1}: ${name} */\n${imp}:root{\n  ${baseVars}\n}`,
+    `@media (prefers-color-scheme: ${otherMode}){\n  :root:not([data-theme]){\n    ${otherVars.replaceAll('\n', '\n  ')}\n  }\n}`,
+    `:root[data-theme=${otherMode}]{\n  ${otherVars}\n}`,
+    `:root[data-theme=${mode}]{\n  ${baseVars}\n}`,
+  ].join('\n') + '\n';
+  fs.writeFileSync(path.join(folder, filename), css);
+  index.push({ n: i + 1, name, category, categoryLabel: C[category], modes: ['light', 'dark'], file: `themes/${category}/${filename}` });
 });
 // Remove previously indexed stylesheets when a category, slug, or number width changes.
 const currentFiles = new Set(index.map(({file}) => file));

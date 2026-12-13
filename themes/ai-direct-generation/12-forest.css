@@ -1,6 +1,8 @@
 /* Template 12: Forest */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=DM+Sans:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:8px;
   --hb:#244c32;
   --hl:0;
   --bd:0;
@@ -14,14 +16,69 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:8px;
   --fh:"Fraunces";
   --fb:"DM Sans";
   --bg:#f3f6f1;
   --ink:#1e2b1f;
   --pn:#e6ede2;
   --hi:#f3f6f1;
-  --c1:#e07a2f;
+  --c1:#a85619;
+  --c2:#3b7d5a;
+  --c3:#7c5c3b;
+  --tk:#c8d6c3;
+  --cb:#e6ede2
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#1c2820;
+    --ink:#eff2de;
+    --pn:#29382c;
+    --hb:#304a36;
+    --hi:#eff2de;
+    --c1:#ffae70;
+    --c2:#8fce9f;
+    --c3:#d2ab85;
+    --tk:#506552;
+    --cb:#303f2e
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#1c2820;
+  --ink:#eff2de;
+  --pn:#29382c;
+  --hb:#304a36;
+  --hi:#eff2de;
+  --c1:#ffae70;
+  --c2:#8fce9f;
+  --c3:#d2ab85;
+  --tk:#506552;
+  --cb:#303f2e
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:8px;
+  --hb:#244c32;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Fraunces";
+  --fb:"DM Sans";
+  --bg:#f3f6f1;
+  --ink:#1e2b1f;
+  --pn:#e6ede2;
+  --hi:#f3f6f1;
+  --c1:#a85619;
   --c2:#3b7d5a;
   --c3:#7c5c3b;
   --tk:#c8d6c3;

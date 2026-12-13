@@ -1,6 +1,8 @@
 /* Template 7: Soft pastel */
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:8px;
   --hb:#f3ecff;
   --hl:0;
   --bd:0;
@@ -14,16 +16,71 @@
   --hbd:0;
   --cl:0;
   --fw:800;
-  --r:8px;
   --fh:"Nunito";
   --fb:"Nunito";
   --bg:#fff7fb;
   --ink:#3d2c4a;
   --pn:#f3ecff;
   --hi:#3d2c4a;
-  --c1:#ff6fa5;
-  --c2:#8a7dff;
-  --c3:#3fc1a5;
+  --c1:#c14078;
+  --c2:#6c51c2;
+  --c3:#237f68;
+  --tk:#eadff7;
+  --cb:#fff0f6
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#2b2330;
+    --ink:#fbecf4;
+    --pn:#393044;
+    --hb:#43364b;
+    --hi:#fbecf4;
+    --c1:#ff91b7;
+    --c2:#bbabfa;
+    --c3:#78d8be;
+    --tk:#675974;
+    --cb:#473542
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#2b2330;
+  --ink:#fbecf4;
+  --pn:#393044;
+  --hb:#43364b;
+  --hi:#fbecf4;
+  --c1:#ff91b7;
+  --c2:#bbabfa;
+  --c3:#78d8be;
+  --tk:#675974;
+  --cb:#473542
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:8px;
+  --hb:#f3ecff;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:12px;
+  --tr:12px;
+  --hw:24px;
+  --hh:24px;
+  --hr:50%;
+  --hbd:0;
+  --cl:0;
+  --fw:800;
+  --fh:"Nunito";
+  --fb:"Nunito";
+  --bg:#fff7fb;
+  --ink:#3d2c4a;
+  --pn:#f3ecff;
+  --hi:#3d2c4a;
+  --c1:#c14078;
+  --c2:#6c51c2;
+  --c3:#237f68;
   --tk:#eadff7;
   --cb:#fff0f6
 }

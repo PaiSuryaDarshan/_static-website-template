@@ -94,6 +94,7 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
   <span id="tpl-current" aria-live="polite"></span>
   <button type="button" id="tpl-next" aria-label="Next template">&#9654;</button>
   <button type="button" id="tpl-toggle" popovertarget="tpl-picker">All templates</button>
+  <button type="button" id="tpl-mode">Auto</button>
   <span id="tpl-hint"></span>
   <div id="tpl-picker" popover aria-label="All templates"></div>
 </nav>
@@ -117,6 +118,30 @@ const hint = viewer.getElementById('tpl-hint');
 const picker = viewer.getElementById('tpl-picker');
 const toggle = viewer.getElementById('tpl-toggle');
 const groups = new Map();
+const modeButton = viewer.getElementById('tpl-mode');
+const modes = ['auto', 'light', 'dark'];
+const modeKey = 'lab-template-mode';
+let mode = 'auto';
+
+function setMode(nextMode) {
+  mode = nextMode;
+  modeButton.textContent = mode[0].toUpperCase() + mode.slice(1);
+  modeButton.setAttribute('aria-label', 'Colour mode: ' + mode + '. Activate to change.');
+  const root = document.documentElement;
+  const value = mode === 'auto' ? null : mode;
+  if (root.getAttribute('data-theme') === value) return;
+  if (value === null) root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', value);
+  Lab.redraw();
+}
+
+function rememberedMode() {
+  try {
+    const saved = localStorage.getItem(modeKey);
+    if (modes.includes(saved)) return saved;
+  } catch {}
+  return 'auto';
+}
 
 for (const [slug, label] of Object.entries(LAB_CATS)) {
   const group = document.createElement('section');
@@ -157,14 +182,22 @@ function show(index, updateHash = true) {
   current.title = current.textContent;
   hint.textContent = `Tell Claude: use template ${n}`;
   if (link.getAttribute('href') !== file) link.href = file;
-  if (updateHash && location.hash !== `#t${n}`) location.hash = `t${n}`;
+  const hash = mode === 'auto' ? 't' + n : 't' + n + '-' + mode;
+  if (updateHash && location.hash !== '#' + hash) location.hash = hash;
 }
 
 function showHash() {
-  const match = /^#t(\d+)$/.exec(location.hash);
+  const match = /^#t(\d+)(?:-(light|dark))?$/.exec(location.hash);
   const n = match ? Number(match[1]) : 1;
+  setMode(match?.[2] ?? 'auto');
   show(n >= 1 && n <= LAB_T.length ? n - 1 : 0, false);
 }
+
+modeButton.onclick = () => {
+  setMode(modes[(modes.indexOf(mode) + 1) % modes.length]);
+  try { localStorage.setItem(modeKey, mode); } catch {}
+  show(active);
+};
 
 viewer.getElementById('tpl-prev').onclick = () => show(active - 1);
 viewer.getElementById('tpl-next').onclick = () => show(active + 1);
@@ -180,6 +213,12 @@ document.addEventListener('keydown', event => {
   if (picker.matches(':popover-open')) buttons[active].focus();
 });
 window.addEventListener('hashchange', showHash);
-showHash();
+if (location.hash) {
+  showHash();
+} else {
+  setMode(rememberedMode());
+  if (mode !== 'auto') history.replaceState(null, '', '#t1-' + mode);
+  show(0, false);
+}
 }</script>
 </body></html>

@@ -1,6 +1,8 @@
 /* Template 23: Paperback */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:2px;
   --hb:#ef6a1a;
   --hl:0;
   --bd:0;
@@ -14,14 +16,75 @@
   --hbd:0;
   --cl:3px solid #ef6a1a;
   --fw:700;
-  --r:2px;
   --fh:"DM Sans";
   --fb:"Source Serif 4";
   --bg:#fdfaf3;
   --ink:#1a1a1a;
   --pn:#fff;
-  --hi:#fff;
-  --c1:#ef6a1a;
+  --hi:#1a1a1a;
+  --c1:#b44d14;
+  --c2:#1a1a1a;
+  --c3:#2b6c8f;
+  --tk:#e3dccb;
+  --cb:#fff
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#2c241f;
+    --ink:#f9efde;
+    --pn:#3a3029;
+    --hb:#784327;
+    --hi:#fff2dd;
+    --c1:#ffa775;
+    --c2:#f9efde;
+    --c3:#8cc6e1;
+    --tk:#6e5c4e;
+    --cb:#413228;
+    --pb:1px solid #6e5c4e;
+    --sh:0 2px 0 #171411;
+    --cl:3px solid var(--c1)
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#2c241f;
+  --ink:#f9efde;
+  --pn:#3a3029;
+  --hb:#784327;
+  --hi:#fff2dd;
+  --c1:#ffa775;
+  --c2:#f9efde;
+  --c3:#8cc6e1;
+  --tk:#6e5c4e;
+  --cb:#413228;
+  --pb:1px solid #6e5c4e;
+  --sh:0 2px 0 #171411;
+  --cl:3px solid var(--c1)
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:2px;
+  --hb:#ef6a1a;
+  --hl:0;
+  --bd:0;
+  --sh:0 2px 0 #eee;
+  --pb:1px solid #e3dccb;
+  --th:3px;
+  --tr:6px;
+  --hw:14px;
+  --hh:14px;
+  --hr:50%;
+  --hbd:0;
+  --cl:3px solid #ef6a1a;
+  --fw:700;
+  --fh:"DM Sans";
+  --fb:"Source Serif 4";
+  --bg:#fdfaf3;
+  --ink:#1a1a1a;
+  --pn:#fff;
+  --hi:#1a1a1a;
+  --c1:#b44d14;
   --c2:#1a1a1a;
   --c3:#2b6c8f;
   --tk:#e3dccb;

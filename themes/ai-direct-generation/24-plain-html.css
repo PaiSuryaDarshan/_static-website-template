@@ -1,5 +1,7 @@
 /* Template 24: Plain HTML */
 :root{
+  color-scheme:light;
+  --r:0px;
   --hb:transparent;
   --hl:0;
   --bd:1px solid #999;
@@ -13,7 +15,66 @@
   --hbd:1px solid #555;
   --cl:0;
   --fw:700;
+  --fh:"Georgia";
+  --fb:"Georgia";
+  --bg:#fff;
+  --ink:#000;
+  --pn:#f0f0f0;
+  --hi:#000;
+  --c1:#0000ee;
+  --c2:#551a8b;
+  --c3:#008000;
+  --tk:#c0c0c0;
+  --cb:#ffffe0
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#24262b;
+    --ink:#f5f3ec;
+    --pn:#30343b;
+    --hi:#f5f3ec;
+    --c1:#97b6ff;
+    --c2:#d0a8ed;
+    --c3:#8bcd92;
+    --tk:#656970;
+    --cb:#3b392b;
+    --bd:1px solid #81868d;
+    --pb:1px inset #81868d;
+    --hbd:1px solid #9ea5ad
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#24262b;
+  --ink:#f5f3ec;
+  --pn:#30343b;
+  --hi:#f5f3ec;
+  --c1:#97b6ff;
+  --c2:#d0a8ed;
+  --c3:#8bcd92;
+  --tk:#656970;
+  --cb:#3b392b;
+  --bd:1px solid #81868d;
+  --pb:1px inset #81868d;
+  --hbd:1px solid #9ea5ad
+}
+:root[data-theme=light]{
+  color-scheme:light;
   --r:0px;
+  --hb:transparent;
+  --hl:0;
+  --bd:1px solid #999;
+  --sh:none;
+  --pb:1px inset #999;
+  --th:4px;
+  --tr:0;
+  --hw:12px;
+  --hh:20px;
+  --hr:2px;
+  --hbd:1px solid #555;
+  --cl:0;
+  --fw:700;
   --fh:"Georgia";
   --fb:"Georgia";
   --bg:#fff;

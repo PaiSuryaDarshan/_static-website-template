@@ -4,6 +4,10 @@
   "name": "Lab poster",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/01-lab-poster.css"
  },
  {
@@ -11,6 +15,10 @@
   "name": "Paper white",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/02-paper-white.css"
  },
  {
@@ -18,6 +26,10 @@
   "name": "Midnight",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/03-midnight.css"
  },
  {
@@ -25,6 +37,10 @@
   "name": "Terminal",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/04-terminal.css"
  },
  {
@@ -32,6 +48,10 @@
   "name": "Notebook",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/05-notebook.css"
  },
  {
@@ -39,6 +59,10 @@
   "name": "Swiss",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/06-swiss.css"
  },
  {
@@ -46,6 +70,10 @@
   "name": "Soft pastel",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/07-soft-pastel.css"
  },
  {
@@ -53,6 +81,10 @@
   "name": "Blueprint",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/08-blueprint.css"
  },
  {
@@ -60,6 +92,10 @@
   "name": "Academic",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/09-academic.css"
  },
  {
@@ -67,6 +103,10 @@
   "name": "Neon night",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/10-neon-night.css"
  },
  {
@@ -74,6 +114,10 @@
   "name": "Clean SaaS",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/11-clean-saas.css"
  },
  {
@@ -81,6 +125,10 @@
   "name": "Forest",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/12-forest.css"
  },
  {
@@ -88,6 +136,10 @@
   "name": "Mono ink",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/13-mono-ink.css"
  },
  {
@@ -95,6 +147,10 @@
   "name": "Sunrise",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/14-sunrise.css"
  },
  {
@@ -102,6 +158,10 @@
   "name": "Chalkboard",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/15-chalkboard.css"
  },
  {
@@ -109,6 +169,10 @@
   "name": "Glass",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/16-glass.css"
  },
  {
@@ -116,6 +180,10 @@
   "name": "Newspaper",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/17-newspaper.css"
  },
  {
@@ -123,6 +191,10 @@
   "name": "Retro arcade",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/18-retro-arcade.css"
  },
  {
@@ -130,6 +202,10 @@
   "name": "Tufte",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/19-tufte.css"
  },
  {
@@ -137,6 +213,10 @@
   "name": "Graph paper",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/20-graph-paper.css"
  },
  {
@@ -144,6 +224,10 @@
   "name": "Risograph",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/21-risograph.css"
  },
  {
@@ -151,6 +235,10 @@
   "name": "Bauhaus",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/22-bauhaus.css"
  },
  {
@@ -158,6 +246,10 @@
   "name": "Paperback",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/23-paperback.css"
  },
  {
@@ -165,6 +257,10 @@
   "name": "Plain HTML",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/24-plain-html.css"
  },
  {
@@ -172,6 +268,10 @@
   "name": "1970s textbook",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/25-1970s-textbook.css"
  },
  {
@@ -179,6 +279,10 @@
   "name": "Datasheet",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/26-datasheet.css"
  },
  {
@@ -186,6 +290,10 @@
   "name": "Washi",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/27-washi.css"
  },
  {
@@ -193,6 +301,10 @@
   "name": "Field guide",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/28-field-guide.css"
  },
  {
@@ -200,6 +312,10 @@
   "name": "Sketchbook",
   "category": "ai-direct-generation",
   "categoryLabel": "AI direct generation (not recommended for professional purposes)",
+  "modes": [
+   "light",
+   "dark"
+  ],
   "file": "themes/ai-direct-generation/29-sketchbook.css"
  }
 ]

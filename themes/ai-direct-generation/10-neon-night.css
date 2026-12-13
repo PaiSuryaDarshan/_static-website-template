@@ -1,6 +1,8 @@
 /* Template 10: Neon night */
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap");
 :root{
+  color-scheme:dark;
+  --r:6px;
   --hb:#1c1236;
   --hl:0;
   --bd:0;
@@ -14,7 +16,62 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
+  --fh:"Outfit";
+  --fb:"Outfit";
+  --bg:#120a24;
+  --ink:#efe8ff;
+  --pn:#1c1236;
+  --hi:#fff;
+  --c1:#ff5c8a;
+  --c2:#2bd2ff;
+  --c3:#b8e04a;
+  --tk:#3a2a63;
+  --cb:#1c1236
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#fffaf7;
+    --ink:#38243e;
+    --pn:#f6eff4;
+    --hb:#f1e5ef;
+    --hi:#38243e;
+    --c1:#ab2357;
+    --c2:#176c80;
+    --c3:#4a6822;
+    --tk:#cbb8c9;
+    --cb:#f4e6ef
+  }
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#fffaf7;
+  --ink:#38243e;
+  --pn:#f6eff4;
+  --hb:#f1e5ef;
+  --hi:#38243e;
+  --c1:#ab2357;
+  --c2:#176c80;
+  --c3:#4a6822;
+  --tk:#cbb8c9;
+  --cb:#f4e6ef
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
   --r:6px;
+  --hb:#1c1236;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:4px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
   --fh:"Outfit";
   --fb:"Outfit";
   --bg:#120a24;

@@ -1,6 +1,8 @@
 /* Template 11: Clean SaaS */
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:6px;
   --hb:transparent;
   --hl:1px solid #eef0f3;
   --bd:0;
@@ -14,7 +16,6 @@
   --hbd:0;
   --cl:0;
   --fw:800;
-  --r:6px;
   --fh:"Manrope";
   --fb:"Manrope";
   --bg:#fff;
@@ -22,8 +23,64 @@
   --pn:#f9fafb;
   --hi:#111827;
   --c1:#6366f1;
-  --c2:#0ea5e9;
-  --c3:#10b981;
+  --c2:#0876a5;
+  --c3:#087e60;
+  --tk:#e5e7eb;
+  --cb:#eef2ff
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#202129;
+    --ink:#f2f0f8;
+    --pn:#2c2e39;
+    --hi:#f2f0f8;
+    --hl:1px solid #515565;
+    --c1:#adaeff;
+    --c2:#7ac9ed;
+    --c3:#76d8b1;
+    --tk:#515565;
+    --cb:#323448
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#202129;
+  --ink:#f2f0f8;
+  --pn:#2c2e39;
+  --hi:#f2f0f8;
+  --hl:1px solid #515565;
+  --c1:#adaeff;
+  --c2:#7ac9ed;
+  --c3:#76d8b1;
+  --tk:#515565;
+  --cb:#323448
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:6px;
+  --hb:transparent;
+  --hl:1px solid #eef0f3;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:8px;
+  --tr:8px;
+  --hw:20px;
+  --hh:20px;
+  --hr:50%;
+  --hbd:0;
+  --cl:0;
+  --fw:800;
+  --fh:"Manrope";
+  --fb:"Manrope";
+  --bg:#fff;
+  --ink:#111827;
+  --pn:#f9fafb;
+  --hi:#111827;
+  --c1:#6366f1;
+  --c2:#0876a5;
+  --c3:#087e60;
   --tk:#e5e7eb;
   --cb:#eef2ff
 }

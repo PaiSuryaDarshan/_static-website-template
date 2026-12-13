@@ -1,6 +1,8 @@
 /* Template 19: Tufte */
 @import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:0px;
   --hb:transparent;
   --hl:0;
   --bd:0;
@@ -14,7 +16,60 @@
   --hbd:0;
   --cl:0;
   --fw:400;
+  --fh:"Crimson Pro";
+  --fb:"Crimson Pro";
+  --bg:#fffff8;
+  --ink:#111;
+  --pn:#fffff8;
+  --hi:#111;
+  --c1:#a00000;
+  --c2:#333;
+  --c3:#4a6fa5;
+  --tk:#ccc;
+  --cb:transparent
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#25231e;
+    --ink:#eee9db;
+    --pn:#2e2b24;
+    --hi:#eee9db;
+    --c1:#f18e88;
+    --c2:#d2c7af;
+    --c3:#a3bde5;
+    --tk:#615b4e;
+    --cb:#322d25
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#25231e;
+  --ink:#eee9db;
+  --pn:#2e2b24;
+  --hi:#eee9db;
+  --c1:#f18e88;
+  --c2:#d2c7af;
+  --c3:#a3bde5;
+  --tk:#615b4e;
+  --cb:#322d25
+}
+:root[data-theme=light]{
+  color-scheme:light;
   --r:0px;
+  --hb:transparent;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:1px;
+  --tr:6px;
+  --hw:10px;
+  --hh:10px;
+  --hr:50%;
+  --hbd:0;
+  --cl:0;
+  --fw:400;
   --fh:"Crimson Pro";
   --fb:"Crimson Pro";
   --bg:#fffff8;

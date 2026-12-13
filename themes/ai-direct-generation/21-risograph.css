@@ -1,6 +1,8 @@
 /* Template 21: Risograph */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:4px;
   --hb:#ff6c8f;
   --hl:0;
   --bd:2px solid #1d1d4f;
@@ -14,16 +16,77 @@
   --hbd:2px solid #1d1d4f;
   --cl:0;
   --fw:800;
-  --r:4px;
   --fh:"Archivo";
   --fb:"Archivo";
   --bg:#f6f1e7;
   --ink:#1d1d4f;
   --pn:#f9e1e6;
   --hi:#1d1d4f;
-  --c1:#ff3d6e;
+  --c1:#c32b56;
   --c2:#0078bf;
-  --c3:#00a95c;
+  --c3:#147b4c;
+  --tk:#f2b8c6;
+  --cb:#d8ecf7
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#282435;
+    --ink:#f7eddd;
+    --pn:#3a2f42;
+    --hb:#873d60;
+    --hi:#fff1e9;
+    --c1:#ff8fad;
+    --c2:#7acafa;
+    --c3:#82d6a4;
+    --tk:#6e566d;
+    --cb:#303c4c;
+    --sh:4px 4px 0 #409ccc;
+    --bd:2px solid #d6bad8;
+    --hbd:2px solid #d6bad8
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#282435;
+  --ink:#f7eddd;
+  --pn:#3a2f42;
+  --hb:#873d60;
+  --hi:#fff1e9;
+  --c1:#ff8fad;
+  --c2:#7acafa;
+  --c3:#82d6a4;
+  --tk:#6e566d;
+  --cb:#303c4c;
+  --sh:4px 4px 0 #409ccc;
+  --bd:2px solid #d6bad8;
+  --hbd:2px solid #d6bad8
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:4px;
+  --hb:#ff6c8f;
+  --hl:0;
+  --bd:2px solid #1d1d4f;
+  --sh:4px 4px 0 #0078bf;
+  --pb:0;
+  --th:6px;
+  --tr:0;
+  --hw:16px;
+  --hh:16px;
+  --hr:0;
+  --hbd:2px solid #1d1d4f;
+  --cl:0;
+  --fw:800;
+  --fh:"Archivo";
+  --fb:"Archivo";
+  --bg:#f6f1e7;
+  --ink:#1d1d4f;
+  --pn:#f9e1e6;
+  --hi:#1d1d4f;
+  --c1:#c32b56;
+  --c2:#0078bf;
+  --c3:#147b4c;
   --tk:#f2b8c6;
   --cb:#d8ecf7
 }

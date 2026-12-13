@@ -1,6 +1,8 @@
 /* Template 5: Notebook */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Lora:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:6px;
   --hb:transparent;
   --hl:2px solid #2b2b2b;
   --bd:1px solid #e8e1d0;
@@ -14,7 +16,6 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:6px;
   --fh:"Fraunces";
   --fb:"Lora";
   --bg:#fdfbf6;
@@ -23,7 +24,67 @@
   --hi:#2b2b2b;
   --c1:#d1495b;
   --c2:#00798c;
-  --c3:#edae49;
+  --c3:#a66d17;
+  --tk:#e8e1d0;
+  --cb:#fff6e0
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#28231d;
+    --ink:#f7efd9;
+    --pn:#352f26;
+    --hi:#f7efd9;
+    --hl:2px solid #b6a98c;
+    --c1:#f58999;
+    --c2:#73c4d4;
+    --c3:#efbd68;
+    --tk:#665845;
+    --cb:#413522;
+    --pb:1px solid #665845;
+    --bd:1px solid #665845
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#28231d;
+  --ink:#f7efd9;
+  --pn:#352f26;
+  --hi:#f7efd9;
+  --hl:2px solid #b6a98c;
+  --c1:#f58999;
+  --c2:#73c4d4;
+  --c3:#efbd68;
+  --tk:#665845;
+  --cb:#413522;
+  --pb:1px solid #665845;
+  --bd:1px solid #665845
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:6px;
+  --hb:transparent;
+  --hl:2px solid #2b2b2b;
+  --bd:1px solid #e8e1d0;
+  --sh:none;
+  --pb:1px solid #e8e1d0;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Fraunces";
+  --fb:"Lora";
+  --bg:#fdfbf6;
+  --ink:#2b2b2b;
+  --pn:#fff;
+  --hi:#2b2b2b;
+  --c1:#d1495b;
+  --c2:#00798c;
+  --c3:#a66d17;
   --tk:#e8e1d0;
   --cb:#fff6e0
 }

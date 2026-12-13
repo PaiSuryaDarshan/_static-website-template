@@ -67,12 +67,13 @@ function plot(el,o){
     ctx.setLineDash([]);
   }
   const ro=new ResizeObserver(draw);ro.observe(cv);
-  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   draws.push(draw);on(draw);return draw;
 }
 
 /* call after swapping theme CSS so canvases repaint */
 const redraw=()=>draws.forEach(d=>d());
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 window.Lab={S,on,slider,plot,equation,renderAll,tex,redraw};
 document.addEventListener('DOMContentLoaded',()=>renderAll());
 })();

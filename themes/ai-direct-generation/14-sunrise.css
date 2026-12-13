@@ -1,6 +1,8 @@
 /* Template 14: Sunrise */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:6px;
   --hb:#ff7a59;
   --hl:0;
   --bd:0;
@@ -14,7 +16,6 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:6px;
   --fh:"DM Sans";
   --fb:"DM Sans";
   --bg:#fffaf3;
@@ -22,7 +23,63 @@
   --pn:#fff1e0;
   --hi:#3a2312;
   --c1:#e8453c;
-  --c2:#f29e1f;
+  --c2:#a96a12;
+  --c3:#6b4ea1;
+  --tk:#f6dcc0;
+  --cb:#fff1e0
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#30241d;
+    --ink:#fff0dd;
+    --pn:#403128;
+    --hb:#673f2d;
+    --hi:#fff0dd;
+    --c1:#ff9485;
+    --c2:#efbe73;
+    --c3:#cbb4ed;
+    --tk:#746053;
+    --cb:#493528
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#30241d;
+  --ink:#fff0dd;
+  --pn:#403128;
+  --hb:#673f2d;
+  --hi:#fff0dd;
+  --c1:#ff9485;
+  --c2:#efbe73;
+  --c3:#cbb4ed;
+  --tk:#746053;
+  --cb:#493528
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:6px;
+  --hb:#ff7a59;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:10px;
+  --tr:10px;
+  --hw:22px;
+  --hh:22px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"DM Sans";
+  --fb:"DM Sans";
+  --bg:#fffaf3;
+  --ink:#3a2312;
+  --pn:#fff1e0;
+  --hi:#3a2312;
+  --c1:#e8453c;
+  --c2:#a96a12;
   --c3:#6b4ea1;
   --tk:#f6dcc0;
   --cb:#fff1e0

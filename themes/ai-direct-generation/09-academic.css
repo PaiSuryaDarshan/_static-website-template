@@ -1,6 +1,8 @@
 /* Template 9: Academic */
 @import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Crimson+Pro:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:4px;
   --hb:#5b1a1a;
   --hl:0;
   --bd:0;
@@ -14,7 +16,64 @@
   --hbd:0;
   --cl:3px double #8b1e3f;
   --fw:700;
+  --fh:"Libre Baskerville";
+  --fb:"Crimson Pro";
+  --bg:#fffdf8;
+  --ink:#222;
+  --pn:#f6f2e9;
+  --hi:#fff;
+  --c1:#8b1e3f;
+  --c2:#1d4e89;
+  --c3:#3c6e47;
+  --tk:#d8cfbd;
+  --cb:#f6f2e9
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#291f20;
+    --ink:#f4eae2;
+    --pn:#372a2b;
+    --hb:#622e34;
+    --hi:#fff5ed;
+    --c1:#f19aa8;
+    --c2:#9dbbe4;
+    --c3:#9ec99b;
+    --tk:#674e50;
+    --cb:#3d2c2e;
+    --cl:3px double var(--c1)
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#291f20;
+  --ink:#f4eae2;
+  --pn:#372a2b;
+  --hb:#622e34;
+  --hi:#fff5ed;
+  --c1:#f19aa8;
+  --c2:#9dbbe4;
+  --c3:#9ec99b;
+  --tk:#674e50;
+  --cb:#3d2c2e;
+  --cl:3px double var(--c1)
+}
+:root[data-theme=light]{
+  color-scheme:light;
   --r:4px;
+  --hb:#5b1a1a;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:3px;
+  --tr:6px;
+  --hw:14px;
+  --hh:14px;
+  --hr:50%;
+  --hbd:0;
+  --cl:3px double #8b1e3f;
+  --fw:700;
   --fh:"Libre Baskerville";
   --fb:"Crimson Pro";
   --bg:#fffdf8;

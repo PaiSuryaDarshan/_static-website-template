@@ -1,6 +1,8 @@
 /* Template 18: Retro arcade */
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap");
 :root{
+  color-scheme:dark;
+  --r:0px;
   --hb:#ffcc00;
   --hl:0;
   --bd:4px solid #ffcc00;
@@ -14,7 +16,66 @@
   --hbd:3px solid #1b1035;
   --cl:6px solid #00e5ff;
   --fw:700;
+  --fh:"Space Grotesk";
+  --fb:"JetBrains Mono";
+  --bg:#1b1035;
+  --ink:#fff4d6;
+  --pn:#2a1a52;
+  --hi:#1b1035;
+  --c1:#ff4f79;
+  --c2:#00e5ff;
+  --c3:#ffcc00;
+  --tk:#4a3585;
+  --cb:#2a1a52
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#fff8e9;
+    --ink:#33173f;
+    --pn:#f5e9f3;
+    --hb:#ffcc00;
+    --hi:#33173f;
+    --c1:#b01e53;
+    --c2:#126979;
+    --c3:#805500;
+    --tk:#ac8ab1;
+    --cb:#f3e4ed;
+    --sh:6px 6px 0 #b01e53;
+    --cl:6px solid var(--c2)
+  }
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#fff8e9;
+  --ink:#33173f;
+  --pn:#f5e9f3;
+  --hb:#ffcc00;
+  --hi:#33173f;
+  --c1:#b01e53;
+  --c2:#126979;
+  --c3:#805500;
+  --tk:#ac8ab1;
+  --cb:#f3e4ed;
+  --sh:6px 6px 0 #b01e53;
+  --cl:6px solid var(--c2)
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
   --r:0px;
+  --hb:#ffcc00;
+  --hl:0;
+  --bd:4px solid #ffcc00;
+  --sh:6px 6px 0 #ff4f79;
+  --pb:0;
+  --th:8px;
+  --tr:0;
+  --hw:18px;
+  --hh:18px;
+  --hr:0;
+  --hbd:3px solid #1b1035;
+  --cl:6px solid #00e5ff;
+  --fw:700;
   --fh:"Space Grotesk";
   --fb:"JetBrains Mono";
   --bg:#1b1035;

@@ -1,6 +1,8 @@
 /* Template 2: Paper white */
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:6px;
   --hb:transparent;
   --hl:1px solid #e5e5e5;
   --bd:1px solid #e5e5e5;
@@ -14,7 +16,64 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
+  --fh:"Source Serif 4";
+  --fb:"Source Serif 4";
+  --bg:#fff;
+  --ink:#1a1a1a;
+  --pn:#fafafa;
+  --hi:#1a1a1a;
+  --c1:#c0392b;
+  --c2:#2c5aa0;
+  --c3:#2e7d4f;
+  --tk:#e3e3e3;
+  --cb:#fafafa
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#22211d;
+    --ink:#f5f1e8;
+    --pn:#2b2924;
+    --hi:#f5f1e8;
+    --hl:1px solid #575249;
+    --c1:#f58476;
+    --c2:#8ab5ed;
+    --c3:#8ccba0;
+    --tk:#575249;
+    --cb:#302d27;
+    --bd:1px solid #575249
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#22211d;
+  --ink:#f5f1e8;
+  --pn:#2b2924;
+  --hi:#f5f1e8;
+  --hl:1px solid #575249;
+  --c1:#f58476;
+  --c2:#8ab5ed;
+  --c3:#8ccba0;
+  --tk:#575249;
+  --cb:#302d27;
+  --bd:1px solid #575249
+}
+:root[data-theme=light]{
+  color-scheme:light;
   --r:6px;
+  --hb:transparent;
+  --hl:1px solid #e5e5e5;
+  --bd:1px solid #e5e5e5;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:14px;
+  --hh:14px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
   --fh:"Source Serif 4";
   --fb:"Source Serif 4";
   --bg:#fff;

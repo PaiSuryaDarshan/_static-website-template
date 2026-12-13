@@ -1,6 +1,8 @@
 /* Template 16: Glass */
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:6px;
   --hb:transparent;
   --hl:0;
   --bd:1px solid #fff;
@@ -14,17 +16,75 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:6px;
   --fh:"Outfit";
   --fb:"Outfit";
-  --bg:#eef0ff;
+  --bg:#fffefb;
   --bgi:none;
   --ink:#1f2340;
   --pn:#ffffff;
   --hi:#1f2340;
   --c1:#e0115f;
   --c2:#3a5bff;
-  --c3:#00a37a;
+  --c3:#068467;
+  --tk:#d6d9ee;
+  --cb:#f7f7ff
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#252438;
+    --ink:#f1effb;
+    --pn:#32314a;
+    --hi:#f1effb;
+    --c1:#ff83ac;
+    --c2:#a2abff;
+    --c3:#6ed7b9;
+    --tk:#565674;
+    --cb:#393850;
+    --pb:1px solid #69698a;
+    --bd:1px solid #69698a
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#252438;
+  --ink:#f1effb;
+  --pn:#32314a;
+  --hi:#f1effb;
+  --c1:#ff83ac;
+  --c2:#a2abff;
+  --c3:#6ed7b9;
+  --tk:#565674;
+  --cb:#393850;
+  --pb:1px solid #69698a;
+  --bd:1px solid #69698a
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:6px;
+  --hb:transparent;
+  --hl:0;
+  --bd:1px solid #fff;
+  --sh:none;
+  --pb:1px solid #fff;
+  --th:8px;
+  --tr:8px;
+  --hw:20px;
+  --hh:20px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Outfit";
+  --fb:"Outfit";
+  --bg:#fffefb;
+  --bgi:none;
+  --ink:#1f2340;
+  --pn:#ffffff;
+  --hi:#1f2340;
+  --c1:#e0115f;
+  --c2:#3a5bff;
+  --c3:#068467;
   --tk:#d6d9ee;
   --cb:#f7f7ff
 }

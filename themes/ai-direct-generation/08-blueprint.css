@@ -1,6 +1,8 @@
 /* Template 8: Blueprint */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&display=swap");
 :root{
+  color-scheme:dark;
+  --r:2px;
   --hb:transparent;
   --hl:1px solid #6d9be8;
   --bd:1px solid #6d9be8;
@@ -14,7 +16,70 @@
   --hbd:2px solid #fff;
   --cl:3px solid #ffd23f;
   --fw:700;
+  --fh:"IBM Plex Mono";
+  --fb:"IBM Plex Sans";
+  --bg:#0b3d91;
+  --ink:#e8f0ff;
+  --pn:#0e4aa8;
+  --hi:#fff;
+  --c1:#ffd23f;
+  --c2:#9fe7ff;
+  --c3:#ff8fa3;
+  --tk:#6d9be8;
+  --cb:#0e4aa8
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#ffffff;
+    --ink:#173865;
+    --pn:#f6f7f3;
+    --hi:#173865;
+    --hl:1px solid #819bb8;
+    --c1:#856019;
+    --c2:#246a9c;
+    --c3:#9c385d;
+    --tk:#9cb0c4;
+    --cb:#edf1ee;
+    --pb:1px solid #819bb8;
+    --bd:1px solid #819bb8;
+    --hbd:2px solid #ffffff;
+    --cl:3px solid var(--c1)
+  }
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#ffffff;
+  --ink:#173865;
+  --pn:#f6f7f3;
+  --hi:#173865;
+  --hl:1px solid #819bb8;
+  --c1:#856019;
+  --c2:#246a9c;
+  --c3:#9c385d;
+  --tk:#9cb0c4;
+  --cb:#edf1ee;
+  --pb:1px solid #819bb8;
+  --bd:1px solid #819bb8;
+  --hbd:2px solid #ffffff;
+  --cl:3px solid var(--c1)
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
   --r:2px;
+  --hb:transparent;
+  --hl:1px solid #6d9be8;
+  --bd:1px solid #6d9be8;
+  --sh:none;
+  --pb:1px solid #6d9be8;
+  --th:2px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:0;
+  --hbd:2px solid #fff;
+  --cl:3px solid #ffd23f;
+  --fw:700;
   --fh:"IBM Plex Mono";
   --fb:"IBM Plex Sans";
   --bg:#0b3d91;

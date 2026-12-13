@@ -1,6 +1,8 @@
 /* Template 6: Swiss */
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap");
 :root{
+  color-scheme:light;
+  --r:0px;
   --hb:#ff2a00;
   --hl:0;
   --bd:2px solid #000;
@@ -14,13 +16,72 @@
   --hbd:0;
   --cl:6px solid #000;
   --fw:800;
-  --r:0px;
   --fh:"Archivo";
   --fb:"Archivo";
   --bg:#fff;
   --ink:#000;
   --pn:#f2f2f2;
-  --hi:#fff;
+  --hi:#19100d;
+  --c1:#ff2a00;
+  --c2:#000;
+  --c3:#0057ff;
+  --tk:#000;
+  --cb:#f2f2f2
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#212020;
+    --ink:#f7f4f2;
+    --pn:#2c2b2b;
+    --hb:#ad250f;
+    --hi:#ffffff;
+    --c1:#ff795f;
+    --c2:#f7f4f2;
+    --c3:#86b4ff;
+    --tk:#807a76;
+    --cb:#302d2c;
+    --cl:6px solid var(--c2);
+    --bd:2px solid #e6dfdb
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#212020;
+  --ink:#f7f4f2;
+  --pn:#2c2b2b;
+  --hb:#ad250f;
+  --hi:#ffffff;
+  --c1:#ff795f;
+  --c2:#f7f4f2;
+  --c3:#86b4ff;
+  --tk:#807a76;
+  --cb:#302d2c;
+  --cl:6px solid var(--c2);
+  --bd:2px solid #e6dfdb
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:0px;
+  --hb:#ff2a00;
+  --hl:0;
+  --bd:2px solid #000;
+  --sh:none;
+  --pb:0;
+  --th:3px;
+  --tr:0;
+  --hw:16px;
+  --hh:16px;
+  --hr:0;
+  --hbd:0;
+  --cl:6px solid #000;
+  --fw:800;
+  --fh:"Archivo";
+  --fb:"Archivo";
+  --bg:#fff;
+  --ink:#000;
+  --pn:#f2f2f2;
+  --hi:#19100d;
   --c1:#ff2a00;
   --c2:#000;
   --c3:#0057ff;

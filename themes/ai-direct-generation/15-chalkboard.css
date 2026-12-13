@@ -1,6 +1,8 @@
 /* Template 15: Chalkboard */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Nunito:wght@400;700&display=swap");
 :root{
+  color-scheme:dark;
+  --r:6px;
   --hb:transparent;
   --hl:2px dashed #5d6d64;
   --bd:6px solid #6b4a2b;
@@ -14,7 +16,64 @@
   --hbd:0;
   --cl:4px dashed #ffd166;
   --fw:700;
+  --fh:"Fraunces";
+  --fb:"Nunito";
+  --bg:#24302a;
+  --ink:#f1f1e6;
+  --pn:#2c3a33;
+  --hi:#fff;
+  --c1:#ffd166;
+  --c2:#9ad1ff;
+  --c3:#ff9fb2;
+  --tk:#4b5b52;
+  --cb:#2c3a33
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --bg:#f6f3df;
+    --ink:#25362c;
+    --pn:#edf0dc;
+    --hi:#25362c;
+    --hl:2px dashed #667b64;
+    --c1:#825719;
+    --c2:#286597;
+    --c3:#a33967;
+    --tk:#a5b09a;
+    --cb:#e9edda;
+    --cl:4px dashed var(--c1)
+  }
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f6f3df;
+  --ink:#25362c;
+  --pn:#edf0dc;
+  --hi:#25362c;
+  --hl:2px dashed #667b64;
+  --c1:#825719;
+  --c2:#286597;
+  --c3:#a33967;
+  --tk:#a5b09a;
+  --cb:#e9edda;
+  --cl:4px dashed var(--c1)
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
   --r:6px;
+  --hb:transparent;
+  --hl:2px dashed #5d6d64;
+  --bd:6px solid #6b4a2b;
+  --sh:none;
+  --pb:0;
+  --th:6px;
+  --tr:6px;
+  --hw:18px;
+  --hh:18px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px dashed #ffd166;
+  --fw:700;
   --fh:"Fraunces";
   --fb:"Nunito";
   --bg:#24302a;

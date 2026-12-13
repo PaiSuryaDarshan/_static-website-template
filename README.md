@@ -23,6 +23,10 @@ Click through, then tell Claude 'use template N'. index.html#tN links straight t
 - `index.html` shows every component with the template browser.
 - `gallery.html` shows all templates side by side as mini cards.
 
+## Using a template
+
+Pick a number in the [template browser](index.html), then answer the [page brief](BRIEF.md). Claude links the chosen theme, adds a small override block and writes the page content. Before shipping, check the result against the [design rules](DESIGN-RULES.md).
+
 ## Layout
 
 ```

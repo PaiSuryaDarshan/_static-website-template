@@ -1,6 +1,7 @@
 // Generates themes/<category>/NN-name.css from themes.js. Run: node tools/build-themes.js
 const fs = require('fs'), path = require('path');
 const { D, T, C } = require('../themes.js');
+const { LAB_PALETTES, labPaletteColors } = require('../palettes.js');
 const out = path.join(__dirname, '..', 'themes');
 const indexPath = path.join(out, 'index.json');
 const previous = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf8')) : [];
@@ -49,3 +50,30 @@ for (const {file} of previous) {
 }
 fs.writeFileSync(indexPath, JSON.stringify(index, null, 1));
 console.log(`built ${index.length} themes`);
+
+const paletteOut = path.join(__dirname, '..', 'palettes');
+fs.mkdirSync(paletteOut, {recursive: true});
+const ids = new Set();
+const paletteIndex = LAB_PALETTES.map(palette => {
+  const {id, name, colors} = palette;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id) ||
+      !Array.isArray(colors) || colors.length !== 6 || colors.some(color => !/^#[0-9a-f]{6}$/i.test(color))) {
+    throw new Error('Invalid palette: ' + name);
+  }
+  ids.add(id);
+  const filename = id + '.css';
+  const vars = mode => labPaletteColors(palette, mode)
+    .map((color, i) => '--c' + (i + 1) + ':' + color).join(';');
+  // Match theme selector specificity so the later palette wins in every mode.
+  const css = [
+    ':root,:root[data-theme=light]{' + vars('light') + '}',
+    '@media (prefers-color-scheme: dark){',
+    '  :root:not([data-theme]){' + vars('dark') + '}',
+    '}',
+    ':root[data-theme=dark]{' + vars('dark') + '}',
+  ].join('\n') + '\n';
+  fs.writeFileSync(path.join(paletteOut, filename), css);
+  return {...palette, file: 'palettes/' + filename};
+});
+fs.writeFileSync(path.join(paletteOut, 'index.json'), JSON.stringify(paletteIndex, null, 1) + '\n');
+console.log('built ' + paletteIndex.length + ' palettes');

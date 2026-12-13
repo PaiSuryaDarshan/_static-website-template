@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" id="theme">
+<link rel="stylesheet" id="palette">
 <style>body{padding-bottom:52px}</style>
 </head><body>
 
@@ -95,7 +96,7 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
 #tpl-bar button:focus-visible{outline:2px solid #9fc3ff;outline-offset:1px}
 #tpl-current{flex:0 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tpl-hint{margin-left:auto;color:#bdbdc6;font-size:12px;white-space:nowrap}
-#tpl-picker{
+:is(#tpl-picker,#tpl-palettes){
   position:fixed;inset:auto auto 60px 12px;margin:0;
   width:min(360px,calc(100% - 24px));max-height:60vh;overflow:auto;
   padding:8px;border:1px solid #55555e;border-radius:8px;
@@ -103,19 +104,28 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
 }
 #tpl-picker h2{margin:4px 6px 8px;color:#bdbdc6;font:600 13px/1.4 system-ui,sans-serif}
 #tpl-picker section + section{margin-top:12px}
-#tpl-picker button{display:block;width:100%;margin:3px 0;text-align:left;border-color:transparent}
-#tpl-picker button[aria-current="true"]{background:#414659;border-color:#9fc3ff}
-@media(max-width:600px){#tpl-hint{display:none}}
-@media(max-width:360px){#tpl-bar{gap:4px;padding-inline:6px}}
+:is(#tpl-picker,#tpl-palettes) button{display:block;width:100%;margin:3px 0;text-align:left;border-color:transparent}
+:is(#tpl-picker,#tpl-palettes) button[aria-current="true"]{background:#414659;border-color:#9fc3ff}
+#tpl-palettes button{padding-block:6px}
+#tpl-palettes small{display:block;color:#bdbdc6;font-size:12px}
+.palette-swatches{display:flex;gap:3px;margin-block:2px 4px}
+.palette-swatches span{width:14px;height:10px;border-radius:2px}
+@media(max-width:600px){
+  #tpl-hint{display:none}
+  #tpl-bar{gap:4px;padding-inline:6px}
+  #tpl-bar button{padding-inline:5px}
+}
 </style>
 <nav id="tpl-bar" aria-label="Template browser">
   <button type="button" id="tpl-prev" aria-label="Previous template">&#9664;</button>
   <span id="tpl-current" aria-live="polite"></span>
   <button type="button" id="tpl-next" aria-label="Next template">&#9654;</button>
   <button type="button" id="tpl-toggle" popovertarget="tpl-picker">All templates</button>
+  <button type="button" id="tpl-palette-toggle" popovertarget="tpl-palettes">Palette</button>
   <button type="button" id="tpl-mode">Auto</button>
   <span id="tpl-hint"></span>
   <div id="tpl-picker" popover aria-label="All templates"></div>
+  <div id="tpl-palettes" popover aria-label="Palette"></div>
 </nav>
 </template>
 </div>
@@ -123,6 +133,7 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="lab.js"></script>
 <script src="themes.js"></script>
+<script src="palettes.js"></script>
 <script>{
 Lab.slider('#ctl',{id:'A',tex:'\\c1{A}',min:0.2,max:2,value:1,color:'c1'});
 Lab.slider('#ctl',{id:'g',tex:'\\c2{\\gamma}',min:0,max:1.5,value:0.3,color:'c2'});
@@ -141,6 +152,63 @@ const modeButton = viewer.getElementById('tpl-mode');
 const modes = ['auto', 'light', 'dark'];
 const modeKey = 'lab-template-mode';
 let mode = 'auto';
+
+const palettePicker = viewer.getElementById('tpl-palettes');
+const paletteToggle = viewer.getElementById('tpl-palette-toggle');
+const paletteLink = document.getElementById('palette');
+const paletteKey = 'lab-template-palette';
+const paletteButtons = new Map();
+let paletteId = '';
+
+for (const {id, name, source, colors} of [{id:'', name:'Template default'}, ...LAB_PALETTES]) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  if (colors) {
+    const swatches = document.createElement('span');
+    swatches.className = 'palette-swatches';
+    swatches.setAttribute('aria-hidden', 'true');
+    for (const color of colors) {
+      const swatch = document.createElement('span');
+      swatch.style.backgroundColor = color;
+      swatches.append(swatch);
+    }
+    button.append(swatches);
+  }
+  button.append(name);
+  if (source) {
+    const credit = document.createElement('small');
+    credit.textContent = ' ' + source;
+    button.append(credit);
+  }
+  button.addEventListener('click', () => {
+    setPalette(id);
+    try { localStorage.setItem(paletteKey, paletteId); } catch {}
+    show(active);
+    palettePicker.hidePopover();
+    paletteToggle.focus();
+  });
+  paletteButtons.set(id, button);
+  palettePicker.append(button);
+}
+
+function setPalette(id) {
+  paletteButtons.get(paletteId).removeAttribute('aria-current');
+  paletteId = paletteButtons.has(id) ? id : '';
+  paletteButtons.get(paletteId).setAttribute('aria-current', 'true');
+  paletteToggle.title = paletteButtons.get(paletteId).textContent;
+  if (paletteId) {
+    const file = 'palettes/' + paletteId + '.css';
+    if (paletteLink.getAttribute('href') !== file) paletteLink.href = file;
+  } else if (paletteLink.hasAttribute('href')) {
+    paletteLink.removeAttribute('href');
+    Lab.redraw();
+  }
+}
+
+paletteLink.addEventListener('load', () => Lab.redraw());
+palettePicker.addEventListener('toggle', event => {
+  if (event.newState === 'open') paletteButtons.get(paletteId).focus();
+});
 
 function setMode(nextMode) {
   mode = nextMode;
@@ -188,6 +256,10 @@ let active = 0;
 const width = LAB_T.length > 99 ? 3 : 2;
 link.addEventListener('load', () => Lab.redraw());
 
+function selectionHash(n) {
+  return '#t' + n + (mode === 'auto' ? '' : '-' + mode) + (paletteId ? '-p-' + paletteId : '');
+}
+
 function show(index, updateHash = true) {
   index = (index + LAB_T.length) % LAB_T.length;
   const [name, {layout}, category] = LAB_T[index];
@@ -203,14 +275,15 @@ function show(index, updateHash = true) {
   if (layout) document.documentElement.dataset.layout = layout;
   else document.documentElement.removeAttribute('data-layout');
   if (link.getAttribute('href') !== file) link.href = file;
-  const hash = mode === 'auto' ? 't' + n : 't' + n + '-' + mode;
-  if (updateHash && location.hash !== '#' + hash) location.hash = hash;
+  const hash = selectionHash(n);
+  if (updateHash && location.hash !== hash) location.hash = hash;
 }
 
 function showHash() {
-  const match = /^#t(\d+)(?:-(light|dark))?$/.exec(location.hash);
+  const match = /^#t(\d+)(?:-(light|dark))?(?:-p-([a-z0-9-]+))?$/.exec(location.hash);
   const n = match ? Number(match[1]) : 1;
   setMode(match?.[2] ?? 'auto');
+  setPalette(match?.[3] ?? '');
   show(n >= 1 && n <= LAB_T.length ? n - 1 : 0, false);
 }
 
@@ -238,7 +311,12 @@ if (location.hash) {
   showHash();
 } else {
   setMode(rememberedMode());
-  if (mode !== 'auto') history.replaceState(null, '', '#t1-' + mode);
+  let savedPalette = '';
+  try { savedPalette = localStorage.getItem(paletteKey) ?? ''; } catch {}
+  setPalette(savedPalette);
+  if (mode !== 'auto' || paletteId) {
+    history.replaceState(null, '', selectionHash(1));
+  }
   show(0, false);
 }
 }</script>

@@ -57,6 +57,19 @@ gallery.html         side-by-side picker
 
 To change a page's look, change the theme line. Always pin the version.
 
+## Palettes
+
+Choose **Palette** in the template browser to apply six accent colours independently of the current template. The first three colour equations, sliders and plots. Use **Template default** to restore the template's accents. Share a selection with a link such as `index.html#t6-dark-p-nord`. The gallery's **Palette** dropdown applies the same choice to every card.
+
+For your own page, link the palette immediately after the theme stylesheet.
+
+```html
+<link rel="stylesheet" href="themes/ai-direct-generation/06-swiss.css">
+<link rel="stylesheet" href="palettes/nord.css">
+```
+
+Add a palette by appending an entry with a unique slug, display name, source and six hex colours to `palettes.js`, then run `node tools/build-themes.js`. The generated dark variants mix each colour 25% toward white. The Okabe–Ito palette and close variants are excluded by the owner.
+
 ## Components
 
 | What | How |

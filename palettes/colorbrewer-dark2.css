@@ -1,0 +1,5 @@
+:root,:root[data-theme=light]{--c1:#1b9e77;--c2:#d95f02;--c3:#7570b3;--c4:#e7298a;--c5:#66a61e;--c6:#e6ab02}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){--c1:#54b699;--c2:#e38741;--c3:#9894c6;--c4:#ed5fa7;--c5:#8cbc56;--c6:#ecc041}
+}
+:root[data-theme=dark]{--c1:#54b699;--c2:#e38741;--c3:#9894c6;--c4:#ed5fa7;--c5:#8cbc56;--c6:#ecc041}

@@ -1,0 +1,86 @@
+/* Template 31: Textbook */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap");
+:root{
+  color-scheme:light;
+  --r:0px;
+  --hb:transparent;
+  --hl:1px solid #a6987e;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:3px;
+  --tr:6px;
+  --hw:13px;
+  --hh:13px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Libre Baskerville";
+  --fb:"Source Serif 4";
+  --bg:#f9f1df;
+  --ink:#333026;
+  --pn:#f9f1df;
+  --hi:#333026;
+  --c1:#9d3b2e;
+  --c2:#2b5e79;
+  --c3:#46632b;
+  --tk:#a6987e;
+  --cb:#f9f1df
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#292520;
+    --ink:#f3e8cd;
+    --pn:#292520;
+    --hi:#f3e8cd;
+    --hl:1px solid #807461;
+    --c1:#ed978b;
+    --c2:#9ebfd7;
+    --c3:#b1c989;
+    --tk:#807461;
+    --cb:#292520
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#292520;
+  --ink:#f3e8cd;
+  --pn:#292520;
+  --hi:#f3e8cd;
+  --hl:1px solid #807461;
+  --c1:#ed978b;
+  --c2:#9ebfd7;
+  --c3:#b1c989;
+  --tk:#807461;
+  --cb:#292520
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:0px;
+  --hb:transparent;
+  --hl:1px solid #a6987e;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:3px;
+  --tr:6px;
+  --hw:13px;
+  --hh:13px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Libre Baskerville";
+  --fb:"Source Serif 4";
+  --bg:#f9f1df;
+  --ink:#333026;
+  --pn:#f9f1df;
+  --hi:#333026;
+  --c1:#9d3b2e;
+  --c2:#2b5e79;
+  --c3:#46632b;
+  --tk:#a6987e;
+  --cb:#f9f1df
+}

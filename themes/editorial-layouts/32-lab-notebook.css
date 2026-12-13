@@ -1,0 +1,90 @@
+/* Template 32: Lab notebook */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;700&display=swap");
+:root{
+  color-scheme:light;
+  --r:0px;
+  --hb:transparent;
+  --hl:1px solid #a8ad91;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:13px;
+  --hh:13px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"IBM Plex Mono";
+  --fb:"IBM Plex Sans";
+  --bg:#faf8eb;
+  --ink:#292e24;
+  --pn:#faf8eb;
+  --hi:#292e24;
+  --c1:#923d36;
+  --c2:#2e627b;
+  --c3:#43633a;
+  --tk:#b4b99f;
+  --cb:#faf8eb;
+  --rule-ink:#e3e4d1
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#242a23;
+    --ink:#ecedd9;
+    --pn:#242a23;
+    --hi:#ecedd9;
+    --hl:1px solid #6b7863;
+    --c1:#eb9791;
+    --c2:#95bfd7;
+    --c3:#a7ca91;
+    --tk:#6b7863;
+    --cb:#242a23;
+    --rule-ink:#394335
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#242a23;
+  --ink:#ecedd9;
+  --pn:#242a23;
+  --hi:#ecedd9;
+  --hl:1px solid #6b7863;
+  --c1:#eb9791;
+  --c2:#95bfd7;
+  --c3:#a7ca91;
+  --tk:#6b7863;
+  --cb:#242a23;
+  --rule-ink:#394335
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:0px;
+  --hb:transparent;
+  --hl:1px solid #a8ad91;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:13px;
+  --hh:13px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"IBM Plex Mono";
+  --fb:"IBM Plex Sans";
+  --bg:#faf8eb;
+  --ink:#292e24;
+  --pn:#faf8eb;
+  --hi:#292e24;
+  --c1:#923d36;
+  --c2:#2e627b;
+  --c3:#43633a;
+  --tk:#b4b99f;
+  --cb:#faf8eb;
+  --rule-ink:#e3e4d1
+}

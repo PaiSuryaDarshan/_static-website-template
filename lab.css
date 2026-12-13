@@ -54,3 +54,92 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--tk);text-align:left}
 th{font-family:var(--fh);opacity:.8}
 .small{font-size:13px;opacity:.75}
+
+/* Optional editorial content stays out of colour-only layouts. */
+.side,.fig>figcaption,[data-editorial]{display:none}
+.fig{margin:0}
+
+html[data-layout] .hero{padding:40px 0 24px}
+html[data-layout] .hero p{margin:0;max-width:60ch}
+html[data-layout] .sec{padding-block:28px}
+html[data-layout] .sec + .sec{border-top:1px solid var(--tk)}
+html[data-layout] :is(.eq,.sliders,.plot,.callout,.example,pre){
+  background:none;border:0;border-radius:0;padding-inline:0
+}
+html[data-layout] .eq .katex-display{margin:0}
+html[data-layout] .fig>figcaption{
+  display:block;margin-block:8px 16px;font-size:.9em;
+  border-top:1px solid var(--tk);padding-top:.45em
+}
+html[data-layout] .grid{display:block}
+html[data-layout] .plot canvas{height:clamp(230px,38vw,340px)}
+
+/* A reading column with notes alongside it. */
+html:is([data-layout=tufte],[data-layout=textbook]) .wrap{max-width:1140px}
+html:is([data-layout=tufte],[data-layout=textbook]) .side{
+  display:block;margin:0 0 1em;font-size:.88em
+}
+html:is([data-layout=tufte],[data-layout=textbook]) .side>p{margin:0}
+html[data-layout=tufte] body{font-size:clamp(18px,1.7vw,22px)}
+html[data-layout=tufte] .split{grid-template-columns:minmax(0,1fr);gap:0}
+html[data-layout=tufte] .sliders{padding-block:0}
+@media(min-width:900px){
+  html:is([data-layout=tufte],[data-layout=textbook]) .sec{
+    display:grid;grid-template-columns:minmax(0,60ch) minmax(0,24ch);
+    column-gap:clamp(24px,4vw,56px);align-items:start
+  }
+  html:is([data-layout=tufte],[data-layout=textbook]) .sec>*{grid-column:1}
+  html:is([data-layout=tufte],[data-layout=textbook]) .sec>.side{grid-column:2}
+}
+
+/* Textbook references and worked examples. */
+html[data-layout=textbook] main{counter-reset:section figure equation}
+html[data-layout=textbook] .sec.num{counter-increment:section}
+html[data-layout=textbook] .sec.num>h2::before{content:"1." counter(section) " "}
+html[data-layout=textbook] .fig.num{counter-increment:figure}
+html[data-layout=textbook] .fig.num>figcaption::before{content:"Fig. " counter(figure) " · ";font-weight:700}
+html[data-layout=textbook] .eq.num{counter-increment:equation}
+html[data-layout=textbook] .eq.num::after{
+  content:"Eq. (" counter(equation) ")";display:block;text-align:right;font:600 .75em var(--fh)
+}
+html[data-layout=textbook] .eq.num[data-caption]::after{
+  content:"Eq. (" counter(equation) ") " attr(data-caption)
+}
+html[data-layout=textbook] .example{
+  margin-inline-start:clamp(12px,2vw,32px);padding:6px 0 6px 16px;border-inline-start:2px solid var(--ink)
+}
+html[data-layout=textbook] .side{
+  border-inline-start:1px solid var(--tk);padding-inline-start:12px
+}
+
+/* Dated entries, with ruled lines under prose only. */
+html[data-layout=notebook] .wrap{max-width:76ch}
+html[data-layout=notebook] [data-editorial=notebook]{display:block}
+html[data-layout=notebook] time{font:600 .85em var(--fh);font-variant-numeric:tabular-nums}
+html[data-layout=notebook] .sec>p{
+  line-height:1.8;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(1.8em - 1px),var(--rule-ink) calc(1.8em - 1px) 1.8em)
+}
+html[data-layout=notebook] .fig{border-block:1px solid var(--tk);padding-block:10px}
+html[data-layout=notebook] .fig>h3{font-size:.9em}
+html[data-layout=notebook] .split{grid-template-columns:minmax(0,1fr);gap:0}
+html[data-layout=notebook] .sliders{padding-block:0}
+
+/* A masthead above text columns and full-width figures. */
+html[data-layout=columns] [data-editorial=columns]{display:block}
+html[data-layout=columns] .callout>span{display:none}
+html[data-layout=columns] .callout blockquote{margin:0}
+html[data-layout=columns] .hero .wrap{border-block:3px double var(--ink);padding-block:18px}
+html[data-layout=columns] .hero h1{font-size:clamp(32px,6vw,78px)}
+html[data-layout=columns] .sec>h2,html[data-layout=columns] .sec>.fig{column-span:all}
+html[data-layout=columns] .fig{border-block:1px solid var(--tk);margin-block:16px;padding-block:8px}
+html[data-layout=columns] :is(.callout,.example,details,.eq,p){break-inside:avoid}
+html[data-layout=columns] .callout{
+  border-block:3px double var(--ink);font-size:1.28em;line-height:1.35;padding-block:12px
+}
+@media(min-width:680px){
+  html[data-layout=columns] .sec{column-count:2;column-gap:28px;column-rule:1px solid var(--tk)}
+}
+@media(min-width:1100px){
+  html[data-layout=columns] .sec{column-count:3}
+}

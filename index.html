@@ -17,22 +17,37 @@
 
 <main class="wrap">
 
-<section class="sec" id="top">
+<section class="sec num" id="top">
+<time datetime="2026-12-12" data-editorial="notebook">Demo entry · 12 Dec 2026</time>
 <h2>Equation + sliders + plot</h2>
 <p>A damped oscillator. Each constant in the equation has the same colour as its slider and its line on the plot.</p>
-<div class="eq" data-tex="x(t) = \c1{A}\, e^{-\c2{\gamma} t} \cos(\c3{\omega} t)"></div>
+<aside class="side"><strong>Damping rate.</strong> A larger <span data-tex="\c2{\gamma}"></span> makes the amplitude decay more quickly.</aside>
+<p data-editorial="notebook"><strong>Hypothesis.</strong> More damping will bring the peaks towards zero faster.</p>
+<p data-editorial="notebook"><strong>Setup.</strong> Hold amplitude and frequency fixed while varying the damping rate.</p>
+<div class="eq num" data-caption="Displacement over time in the damped oscillator." data-tex="x(t) = \c1{A}\, e^{-\c2{\gamma} t} \cos(\c3{\omega} t)"></div>
+<figure class="fig num">
+<h3 data-editorial="notebook">Apparatus</h3>
 <div class="split">
   <div id="plot1"></div>
   <div class="sliders" id="ctl"></div>
 </div>
+<figcaption>The dashed envelope follows the falling peaks. Adjust the damping rate to see how it changes.</figcaption>
+</figure>
+<p data-editorial="columns">Frequency sets how many cycles fit in a given interval. Damping sets how quickly the peaks shrink.</p>
+<p data-editorial="notebook"><strong>Result.</strong> Increasing damping steepens the envelope while the time between peaks stays the same in this model.</p>
 </section>
 
-<section class="sec">
+<section class="sec num">
+<time datetime="2026-12-13" data-editorial="notebook">Demo entry · 13 Dec 2026</time>
 <h2>Text blocks</h2>
+<p data-editorial="notebook"><strong>Hypothesis.</strong> Doubling the damping rate halves the time it takes the amplitude to halve.</p>
+<p data-editorial="notebook"><strong>Setup.</strong> Compare the same oscillator at two damping rates.</p>
 <div class="grid">
-  <div class="callout"><b>Callout.</b> Use it for the one idea the reader must not miss: the envelope <span data-tex="\c1{A}e^{-\c2{\gamma}t}"></span> sets how fast oscillations die.</div>
+  <div class="callout"><span><b>Callout.</b> Use it for the one idea the reader must not miss: the envelope <span data-tex="\c1{A}e^{-\c2{\gamma}t}"></span> sets how fast oscillations die.</span><blockquote data-editorial="columns">The envelope sets how fast oscillations die.</blockquote></div>
   <div class="example"><b>Worked example</b>With <span data-tex="\c2{\gamma}=0.5"></span>, the amplitude halves after <span data-tex="t=\ln 2/\c2{\gamma}\approx1.39"></span>.</div>
 </div>
+<p data-editorial="notebook"><strong>Result.</strong> At twice the damping rate, the envelope reaches the same fraction in half the time.</p>
+<aside class="side"><strong>Envelope.</strong> The curve tracing the height of successive peaks.</aside>
 <details><summary>Intuition (collapsible)</summary><p>Friction removes a fixed fraction of energy per unit time, so the amplitude decays exponentially while the frequency barely changes.</p></details>
 <div class="scroll"><table>
 <thead><tr><th>Regime</th><th>Condition</th><th>Behaviour</th></tr></thead>
@@ -43,15 +58,19 @@
 </tbody></table></div>
 </section>
 
-<section class="sec">
+<section class="sec num">
+<time datetime="2026-12-14" data-editorial="notebook">Demo entry · 14 Dec 2026</time>
 <h2>How a page uses it</h2>
 <p>This is all the script that page section 1 needed:</p>
+<p data-editorial="notebook"><strong>Hypothesis.</strong> The same colour mapping can connect the equation, slider and line.</p>
+<p data-editorial="notebook"><strong>Setup.</strong> Give a variable the same colour key in each component.</p>
 <pre><code>Lab.slider('#ctl',{id:'A', tex:'\\c1{A}',      min:0.2,max:2, value:1,  color:'c1'});
 Lab.slider('#ctl',{id:'g', tex:'\\c2{\\gamma}', min:0,  max:1.5,value:0.3,color:'c2'});
 Lab.slider('#ctl',{id:'w', tex:'\\c3{\\omega}', min:0.5,max:6, value:3,  color:'c3'});
 Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
   {f:(t,S)=>S.A*Math.exp(-S.g*t)*Math.cos(S.w*t), color:'c3', label:'x(t)'},
   {f:(t,S)=>S.A*Math.exp(-S.g*t), color:'c2', dash:true, label:'envelope'}]});</code></pre>
+<p data-editorial="notebook"><strong>Result.</strong> Matching colours lets the reader trace each variable from the equation to its control.</p>
 <p class="small">Equations: put LaTeX in a <code>data-tex</code> attribute (a div for display, a span for inline). Write <code>\c1{…}</code> to <code>\c6{…}</code> for colours that match sliders.</p>
 </section>
 </main>
@@ -171,7 +190,7 @@ link.addEventListener('load', () => Lab.redraw());
 
 function show(index, updateHash = true) {
   index = (index + LAB_T.length) % LAB_T.length;
-  const [name, , category] = LAB_T[index];
+  const [name, {layout}, category] = LAB_T[index];
   const n = index + 1;
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const file = `themes/${category}/${String(n).padStart(width, '0')}-${slug}.css`;
@@ -181,6 +200,8 @@ function show(index, updateHash = true) {
   current.textContent = buttons[active].textContent;
   current.title = current.textContent;
   hint.textContent = `Tell Claude: use template ${n}`;
+  if (layout) document.documentElement.dataset.layout = layout;
+  else document.documentElement.removeAttribute('data-layout');
   if (link.getAttribute('href') !== file) link.href = file;
   const hash = mode === 'auto' ? 't' + n : 't' + n + '-' + mode;
   if (updateHash && location.hash !== '#' + hash) location.hash = hash;

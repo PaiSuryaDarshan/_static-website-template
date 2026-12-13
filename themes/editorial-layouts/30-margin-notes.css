@@ -1,0 +1,84 @@
+/* Template 30: Margin notes */
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&display=swap");
+:root{
+  color-scheme:light;
+  --r:0px;
+  --hb:transparent;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Crimson Pro";
+  --fb:"Crimson Pro";
+  --bg:#fffdf3;
+  --ink:#28251d;
+  --pn:#fffdf3;
+  --hi:#28251d;
+  --c1:#9b302b;
+  --c2:#305778;
+  --c3:#39634b;
+  --tk:#b2a897;
+  --cb:#fffdf3
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#27241e;
+    --ink:#f1ead7;
+    --pn:#27241e;
+    --hi:#f1ead7;
+    --c1:#f19288;
+    --c2:#9abde1;
+    --c3:#94c7a6;
+    --tk:#736858;
+    --cb:#27241e
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#27241e;
+  --ink:#f1ead7;
+  --pn:#27241e;
+  --hi:#f1ead7;
+  --c1:#f19288;
+  --c2:#9abde1;
+  --c3:#94c7a6;
+  --tk:#736858;
+  --cb:#27241e
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --r:0px;
+  --hb:transparent;
+  --hl:0;
+  --bd:0;
+  --sh:none;
+  --pb:0;
+  --th:2px;
+  --tr:6px;
+  --hw:12px;
+  --hh:12px;
+  --hr:50%;
+  --hbd:0;
+  --cl:4px solid var(--c1);
+  --fw:700;
+  --fh:"Crimson Pro";
+  --fb:"Crimson Pro";
+  --bg:#fffdf3;
+  --ink:#28251d;
+  --pn:#fffdf3;
+  --hi:#28251d;
+  --c1:#9b302b;
+  --c2:#305778;
+  --c3:#39634b;
+  --tk:#b2a897;
+  --cb:#fffdf3
+}

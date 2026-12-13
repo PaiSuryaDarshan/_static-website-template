@@ -1,4 +1,4 @@
-var LAB_CATS = { 'ai-direct-generation': 'AI direct generation (not recommended for professional purposes)' };
+var LAB_CATS = { 'ai-direct-generation': 'AI direct generation (not recommended for professional purposes)', 'editorial-layouts': 'Editorial layouts (structure-led, still personal use only)' };
 var LAB_D={r:'6px',hb:'transparent',hl:'0',bd:'0',sh:'none',pb:'0',th:'6px',tr:'6px',hw:'18px',hh:'18px',hr:'50%',hbd:'0',cl:'4px solid var(--c1)',fw:700};
 // The fourth element overrides colours and decorative details for the opposite mode.
 // Graph paper uses opaque 16px grid tiles so neither mode needs a gradient.
@@ -60,6 +60,14 @@ var LAB_T=[
 ['Field guide',{mode:'light',fh:'Fraunces',fb:'IBM Plex Sans',bg:'#eef0e6',ink:'#22301f',pn:'#fbfbf5',hb:'#3a4a2c',hi:'#eef0e6',c1:'#c8553d',c2:'#3a6a8a',c3:'#7a8f3a',tk:'#c9cfb8',cb:'#fbfbf5',r:'8px',pb:'1px solid #c9cfb8',bd:'1px solid #c9cfb8',sh:'none',hbd:'2px solid #fbfbf5',cl:'4px solid #7a8f3a'},'ai-direct-generation',
  {bg:'#242d23',ink:'#edf1dd',pn:'#313b2e',hb:'#3c5036',hi:'#edf1dd',c1:'#f6a17e',c2:'#9bc6d8',c3:'#bdd28b',tk:'#5d6e54',cb:'#38452f',pb:'1px solid #5d6e54',bd:'1px solid #5d6e54',hbd:'2px solid #313b2e',cl:'4px solid var(--c3)'}],
 ['Sketchbook',{mode:'light',fh:'Fraunces',fb:'Nunito',bg:'#fffef9',ink:'#2d2d2d',pn:'#fffef9',hi:'#2d2d2d',hl:'2px solid #2d2d2d',c1:'#e4572e',c2:'#29335c',c3:'#168273',tk:'#2d2d2d',cb:'#fff3b0',r:'255px 15px 225px 15px/15px 225px 15px 255px',pb:'2px solid #2d2d2d',bd:'2px solid #2d2d2d',sh:'3px 4px 0 #2d2d2d',th:'2px',hw:'16px',hh:'16px',hbd:'2px solid #2d2d2d',cl:'0','panel-r':'6px'},'ai-direct-generation',
- {bg:'#2b2723',ink:'#fbf2df',pn:'#38312a',hi:'#fbf2df',hl:'2px solid #d9cbb3',c1:'#ff9b79',c2:'#abbcf0',c3:'#79d7c7',tk:'#766653',cb:'#4b4029',pb:'2px solid #d9cbb3',bd:'2px solid #d9cbb3',sh:'3px 4px 0 #a99981',hbd:'2px solid #d9cbb3'}]
+ {bg:'#2b2723',ink:'#fbf2df',pn:'#38312a',hi:'#fbf2df',hl:'2px solid #d9cbb3',c1:'#ff9b79',c2:'#abbcf0',c3:'#79d7c7',tk:'#766653',cb:'#4b4029',pb:'2px solid #d9cbb3',bd:'2px solid #d9cbb3',sh:'3px 4px 0 #a99981',hbd:'2px solid #d9cbb3'}],
+['Margin notes',{mode:'light',layout:'tufte',fh:'Crimson Pro',fb:'Crimson Pro',bg:'#fffdf3',ink:'#28251d',pn:'#fffdf3',hi:'#28251d',c1:'#9b302b',c2:'#305778',c3:'#39634b',tk:'#b2a897',cb:'#fffdf3',r:'0px',th:'2px',hw:'12px',hh:'12px'},'editorial-layouts',
+ {bg:'#27241e',ink:'#f1ead7',pn:'#27241e',hi:'#f1ead7',c1:'#f19288',c2:'#9abde1',c3:'#94c7a6',tk:'#736858',cb:'#27241e'}],
+['Textbook',{mode:'light',layout:'textbook',fh:'Libre Baskerville',fb:'Source Serif 4',bg:'#f9f1df',ink:'#333026',pn:'#f9f1df',hi:'#333026',hl:'1px solid #a6987e',c1:'#9d3b2e',c2:'#2b5e79',c3:'#46632b',tk:'#a6987e',cb:'#f9f1df',r:'0px',th:'3px',hw:'13px',hh:'13px'},'editorial-layouts',
+ {bg:'#292520',ink:'#f3e8cd',pn:'#292520',hi:'#f3e8cd',hl:'1px solid #807461',c1:'#ed978b',c2:'#9ebfd7',c3:'#b1c989',tk:'#807461',cb:'#292520'}],
+['Lab notebook',{mode:'light',layout:'notebook',fh:'IBM Plex Mono',fb:'IBM Plex Sans',bg:'#faf8eb',ink:'#292e24',pn:'#faf8eb',hi:'#292e24',hl:'1px solid #a8ad91',c1:'#923d36',c2:'#2e627b',c3:'#43633a',tk:'#b4b99f',cb:'#faf8eb','rule-ink':'#e3e4d1',r:'0px',th:'2px',hw:'13px',hh:'13px'},'editorial-layouts',
+ {bg:'#242a23',ink:'#ecedd9',pn:'#242a23',hi:'#ecedd9',hl:'1px solid #6b7863',c1:'#eb9791',c2:'#95bfd7',c3:'#a7ca91',tk:'#6b7863',cb:'#242a23','rule-ink':'#394335'}],
+['Broadsheet',{mode:'light',layout:'columns',fh:'Libre Baskerville',fb:'Source Serif 4',bg:'#f8f3e8',ink:'#26241e',pn:'#f8f3e8',hi:'#26241e',c1:'#9e3429',c2:'#315c76',c3:'#49633b',tk:'#b2a694',cb:'#f8f3e8',r:'0px',th:'2px',hw:'13px',hh:'13px'},'editorial-layouts',
+ {bg:'#272520',ink:'#f3ead8',pn:'#272520',hi:'#f3ead8',c1:'#f09587',c2:'#9cbfd6',c3:'#aec99b',tk:'#776d5e',cb:'#272520'}]
 ];
 if(typeof module!=="undefined")module.exports = { D: LAB_D, T: LAB_T, C: LAB_CATS };

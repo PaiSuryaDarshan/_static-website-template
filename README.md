@@ -72,15 +72,25 @@ To change a page's look, change the theme line. Always pin the version.
 
 ## Add or change a template
 
-1. Edit an entry in `LAB_T` in `themes.js`, or append a new one: `['Name', {fh, fb, bg, ink, ...}, 'category-slug']`. The third element is the category slug. Add new slugs and their display labels to `LAB_CATS`.
+1. Edit an entry in `LAB_T` in `themes.js`, or append `['Name', {mode, fh, fb, bg, ink, ...}, 'category-slug', { ...otherMode }]`. The third element is a slug from `LAB_CATS`, and the fourth overrides colours for the opposite mode.
 2. Keep existing entries in order. Template numbers are global and assigned by array position. Filenames use two digits, or three when there are more than 99 templates.
 3. Run `node tools/build-themes.js` and commit the regenerated `themes/` folder.
+
+For an editorial template, set `layout` in the base object. The generator records it in `themes/index.json`. The browser sets the matching `data-layout` on `<html>`. When building a page by hand, set that attribute yourself and link `lab.css` and the selected theme. The theme supplies colour and type, and `lab.css` supplies the structure.
+
+Use `.side` for a margin note, `<figure class="fig">` with a `<figcaption>` for captioned figures, and `.num` on textbook sections, figures and equations to enable counters. Add a `data-caption` attribute when an equation needs a caption. Margin notes move into the reading flow on small screens.
 
 Theme variables: `fh`/`fb` are the heading/body fonts (Google Fonts); `bg`, `ink` are the page background and text; `pn` is the panel background; `hb`/`hi`/`hl` are the hero background, text and bottom line; `c1`–`c3` are the variable colours; `tk` is the slider track and grid lines; `cb`/`cl` are the callout background and edge; `r` is the corner radius; `bd`/`sh`/`pb` are the card border, shadow and panel border; `th`/`tr` are the track height and radius; `hw`/`hh`/`hr`/`hbd` are the slider handle width, height, radius and border; `bgi`/`bgs` are an optional background pattern and its size.
 
 ## Categories
 
 - ai-direct-generation — AI direct generation (not recommended for professional purposes), templates 1–29.
+
+- editorial-layouts — Editorial layouts (structure-led, still personal use only), templates 30–33.
+  - [30 · Margin notes](index.html#t30), `tufte` — a reading column with side notes.
+  - [31 · Textbook](index.html#t31), `textbook` — numbered references and margin definitions.
+  - [32 · Lab notebook](index.html#t32), `notebook` — dated entries with inline apparatus.
+  - [33 · Broadsheet](index.html#t33), `columns` — a masthead and columns interrupted by a full-width figure.
 
 ## Release
 

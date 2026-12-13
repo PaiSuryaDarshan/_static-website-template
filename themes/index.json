@@ -317,5 +317,53 @@
    "dark"
   ],
   "file": "themes/ai-direct-generation/29-sketchbook.css"
+ },
+ {
+  "n": 30,
+  "name": "Margin notes",
+  "category": "editorial-layouts",
+  "categoryLabel": "Editorial layouts (structure-led, still personal use only)",
+  "modes": [
+   "light",
+   "dark"
+  ],
+  "layout": "tufte",
+  "file": "themes/editorial-layouts/30-margin-notes.css"
+ },
+ {
+  "n": 31,
+  "name": "Textbook",
+  "category": "editorial-layouts",
+  "categoryLabel": "Editorial layouts (structure-led, still personal use only)",
+  "modes": [
+   "light",
+   "dark"
+  ],
+  "layout": "textbook",
+  "file": "themes/editorial-layouts/31-textbook.css"
+ },
+ {
+  "n": 32,
+  "name": "Lab notebook",
+  "category": "editorial-layouts",
+  "categoryLabel": "Editorial layouts (structure-led, still personal use only)",
+  "modes": [
+   "light",
+   "dark"
+  ],
+  "layout": "notebook",
+  "file": "themes/editorial-layouts/32-lab-notebook.css"
+ },
+ {
+  "n": 33,
+  "name": "Broadsheet",
+  "category": "editorial-layouts",
+  "categoryLabel": "Editorial layouts (structure-led, still personal use only)",
+  "modes": [
+   "light",
+   "dark"
+  ],
+  "layout": "columns",
+  "file": "themes/editorial-layouts/33-broadsheet.css"
  }
 ]

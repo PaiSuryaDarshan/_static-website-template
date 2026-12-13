@@ -8,7 +8,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 const system = ['Georgia'];
 const index = [];
 const width = T.length > 99 ? 3 : 2;
-T.forEach(([name, {mode, ...base}, category, other], i) => {
+T.forEach(([name, {mode, layout, ...base}, category, other], i) => {
   if (!Object.hasOwn(C, category) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(category)) {
     throw new Error(`Invalid category for template ${i + 1}: ${category}`);
   }
@@ -38,7 +38,7 @@ T.forEach(([name, {mode, ...base}, category, other], i) => {
     `:root[data-theme=${mode}]{\n  ${baseVars}\n}`,
   ].join('\n') + '\n';
   fs.writeFileSync(path.join(folder, filename), css);
-  index.push({ n: i + 1, name, category, categoryLabel: C[category], modes: ['light', 'dark'], file: `themes/${category}/${filename}` });
+  index.push({ n: i + 1, name, category, categoryLabel: C[category], modes: ['light', 'dark'], ...(layout ? {layout} : {}), file: `themes/${category}/${filename}` });
 });
 // Remove previously indexed stylesheets when a category, slug, or number width changes.
 const currentFiles = new Set(index.map(({file}) => file));

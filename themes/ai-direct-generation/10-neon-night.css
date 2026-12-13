@@ -1,10 +1,10 @@
 /* Template 10: Neon night */
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap");
 :root{
-  --hb:linear-gradient(90deg,#1c1236,#2b0f3f);
+  --hb:#1c1236;
   --hl:0;
   --bd:0;
-  --sh:0 0 0 1px #ff3cac55,0 0 24px #ff3cac33;
+  --sh:none;
   --pb:0;
   --th:4px;
   --tr:6px;
@@ -14,16 +14,16 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:16px;
+  --r:6px;
   --fh:"Outfit";
   --fb:"Outfit";
   --bg:#120a24;
   --ink:#efe8ff;
   --pn:#1c1236;
   --hi:#fff;
-  --c1:#ff3cac;
+  --c1:#ff5c8a;
   --c2:#2bd2ff;
-  --c3:#c6ff00;
+  --c3:#b8e04a;
   --tk:#3a2a63;
   --cb:#1c1236
 }

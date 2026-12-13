@@ -4,27 +4,27 @@
   --hb:transparent;
   --hl:0;
   --bd:1px solid #fff;
-  --sh:0 10px 30px #3a5bff22;
+  --sh:none;
   --pb:1px solid #fff;
   --th:8px;
   --tr:8px;
   --hw:20px;
   --hh:20px;
   --hr:50%;
-  --hbd:2px solid #fff;
+  --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:20px;
+  --r:6px;
   --fh:"Outfit";
   --fb:"Outfit";
-  --bg:#ebe6ff;
-  --bgi:linear-gradient(135deg,#dfe9ff,#f7e3ff);
+  --bg:#eef0ff;
+  --bgi:none;
   --ink:#1f2340;
-  --pn:#ffffff99;
+  --pn:#ffffff;
   --hi:#1f2340;
   --c1:#e0115f;
   --c2:#3a5bff;
   --c3:#00a37a;
-  --tk:#ffffffcc;
-  --cb:#ffffff80
+  --tk:#d6d9ee;
+  --cb:#f7f7ff
 }

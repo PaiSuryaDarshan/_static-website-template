@@ -4,7 +4,7 @@
   --hb:transparent;
   --hl:1px solid #30363d;
   --bd:1px solid #30363d;
-  --sh:0 1px 3px #0002;
+  --sh:none;
   --pb:0;
   --th:6px;
   --tr:6px;
@@ -14,7 +14,7 @@
   --hbd:0;
   --cl:4px solid var(--c1);
   --fw:700;
-  --r:12px;
+  --r:6px;
   --fh:"Space Grotesk";
   --fb:"Space Grotesk";
   --bg:#0d1117;

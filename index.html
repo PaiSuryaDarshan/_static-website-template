@@ -7,37 +7,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" id="theme">
-<style>
-.browser{position:sticky;top:0;z-index:10;background:#f7f8fb;color:#172033;border-bottom:1px solid #cbd3e2;font:16px/1.4 system-ui,sans-serif}
-.browser .wrap{padding-block:8px}
-.browser-controls{display:flex;align-items:center;gap:8px}
-.browser-controls strong{min-width:0}
-.browser button{font:inherit;min-height:44px;min-width:44px;padding:0 8px;border-radius:6px;border:1px solid #68758b;background:#fff;color:inherit;cursor:pointer}
-.browser button[aria-pressed="true"]{background:#183d80;border-color:#183d80;color:#fff;font-weight:700}
-.browser button:focus-visible{outline:2px solid #183d80;outline-offset:2px}
-.browser-groups{max-height:40vh;overflow:auto;padding:4px}
-.browser-group + .browser-group{margin-top:8px}
-.browser-group h2{color:inherit;font:600 14px/1.4 system-ui,sans-serif;margin:0 0 4px}
-.browser-numbers{display:flex;flex-wrap:wrap;gap:6px}
-.browser-hint{margin:5px 0 0;font-size:14px}
-@media(max-width:600px){
-  .browser-groups{display:flex;gap:16px}
-  .browser-group{flex:0 0 auto}
-  .browser-group + .browser-group{margin-top:0}
-  .browser-numbers{flex-wrap:nowrap}
-}
-</style>
+<style>body{padding-bottom:52px}</style>
 </head><body>
-
-<nav class="browser" aria-label="Template browser"><div class="wrap">
-<div class="browser-controls">
-  <button type="button" id="prev" aria-label="Previous template">&#9664;</button>
-  <button type="button" id="next" aria-label="Next template">&#9654;</button>
-  <strong id="current-template" aria-live="polite"></strong>
-</div>
-<div class="browser-groups" id="template-groups"></div>
-<p class="browser-hint" id="template-hint"></p>
-</div></nav>
 
 <header class="hero"><div class="wrap">
 <h1>Static HTML templates</h1>
@@ -85,6 +56,50 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
 </section>
 </main>
 
+<div id="tpl-viewer">
+<template shadowrootmode="open">
+<style>
+:host{display:block;height:0}
+#tpl-bar{
+  all:initial;
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;
+  background:#1c1c1f;color:#f2f2f2;color-scheme:dark;font:400 14px/1.4 system-ui,sans-serif;
+}
+#tpl-bar,#tpl-bar *{box-sizing:border-box}
+#tpl-bar button{
+  flex:none;min-height:44px;min-width:44px;padding:0 9px;
+  border:1px solid #55555e;border-radius:6px;background:#29292e;
+  color:#f2f2f2;font:inherit;cursor:pointer;
+}
+#tpl-bar button:hover{background:#38383f}
+#tpl-bar button:focus-visible{outline:2px solid #9fc3ff;outline-offset:1px}
+#tpl-current{flex:0 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tpl-hint{margin-left:auto;color:#bdbdc6;font-size:12px;white-space:nowrap}
+#tpl-picker{
+  position:fixed;inset:auto auto 60px 12px;margin:0;
+  width:min(360px,calc(100% - 24px));max-height:60vh;overflow:auto;
+  padding:8px;border:1px solid #55555e;border-radius:8px;
+  background:#1c1c1f;color:#f2f2f2;font:inherit;box-shadow:0 6px 24px #0007;
+}
+#tpl-picker h2{margin:4px 6px 8px;color:#bdbdc6;font:600 13px/1.4 system-ui,sans-serif}
+#tpl-picker section + section{margin-top:12px}
+#tpl-picker button{display:block;width:100%;margin:3px 0;text-align:left;border-color:transparent}
+#tpl-picker button[aria-current="true"]{background:#414659;border-color:#9fc3ff}
+@media(max-width:600px){#tpl-hint{display:none}}
+@media(max-width:360px){#tpl-bar{gap:4px;padding-inline:6px}}
+</style>
+<nav id="tpl-bar" aria-label="Template browser">
+  <button type="button" id="tpl-prev" aria-label="Previous template">&#9664;</button>
+  <span id="tpl-current" aria-live="polite"></span>
+  <button type="button" id="tpl-next" aria-label="Next template">&#9654;</button>
+  <button type="button" id="tpl-toggle" popovertarget="tpl-picker">All templates</button>
+  <span id="tpl-hint"></span>
+  <div id="tpl-picker" popover aria-label="All templates"></div>
+</nav>
+</template>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="lab.js"></script>
 <script src="themes.js"></script>
@@ -96,33 +111,33 @@ Lab.plot('#plot1',{x:[0,10],y:[-2.2,2.2],xlabel:'t',series:[
   {f:(t,S)=>S.A*Math.exp(-S.g*t)*Math.cos(S.w*t),color:'c3',label:'x(t)'},
   {f:(t,S)=>S.A*Math.exp(-S.g*t),color:'c2',dash:true,label:'envelope'}]});
 const link = document.getElementById('theme');
-const current = document.getElementById('current-template');
-const hint = document.getElementById('template-hint');
-const groups = document.getElementById('template-groups');
-const numbersByCategory = new Map();
-const buttons = [];
+const viewer = document.getElementById('tpl-viewer').shadowRoot;
+const current = viewer.getElementById('tpl-current');
+const hint = viewer.getElementById('tpl-hint');
+const picker = viewer.getElementById('tpl-picker');
+const toggle = viewer.getElementById('tpl-toggle');
+const groups = new Map();
 
 for (const [slug, label] of Object.entries(LAB_CATS)) {
   const group = document.createElement('section');
-  group.className = 'browser-group';
   const heading = document.createElement('h2');
   heading.textContent = label;
-  const numbers = document.createElement('div');
-  numbers.className = 'browser-numbers';
-  group.append(heading, numbers);
-  groups.append(group);
-  numbersByCategory.set(slug, numbers);
+  group.append(heading);
+  picker.append(group);
+  groups.set(slug, group);
 }
 
-LAB_T.forEach(([name, , category], index) => {
+const buttons = LAB_T.map(([name, , category], index) => {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = index + 1;
-  button.setAttribute('aria-label', `Template ${index + 1} · ${name}`);
-  button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => show(index));
-  numbersByCategory.get(category).append(button);
-  buttons.push(button);
+  button.textContent = `${index + 1} · ${name}`;
+  button.addEventListener('click', () => {
+    show(index);
+    picker.hidePopover();
+    toggle.focus();
+  });
+  groups.get(category).append(button);
+  return button;
 });
 
 let active = 0;
@@ -135,21 +150,14 @@ function show(index, updateHash = true) {
   const n = index + 1;
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const file = `themes/${category}/${String(n).padStart(width, '0')}-${slug}.css`;
-  buttons[active].setAttribute('aria-pressed', 'false');
+  buttons[active].removeAttribute('aria-current');
   active = index;
-  const button = buttons[active];
-  button.setAttribute('aria-pressed', 'true');
-  current.textContent = `Template ${n} · ${name}`;
+  buttons[active].setAttribute('aria-current', 'true');
+  current.textContent = buttons[active].textContent;
+  current.title = current.textContent;
   hint.textContent = `Tell Claude: use template ${n}`;
   if (link.getAttribute('href') !== file) link.href = file;
   if (updateHash && location.hash !== `#t${n}`) location.hash = `t${n}`;
-
-  const viewport = groups.getBoundingClientRect();
-  const item = button.getBoundingClientRect();
-  if (item.left < viewport.left) groups.scrollLeft += item.left - viewport.left - 4;
-  if (item.right > viewport.right) groups.scrollLeft += item.right - viewport.right + 4;
-  if (item.top < viewport.top) groups.scrollTop += item.top - viewport.top - 4;
-  if (item.bottom > viewport.bottom) groups.scrollTop += item.bottom - viewport.bottom + 4;
 }
 
 function showHash() {
@@ -158,15 +166,18 @@ function showHash() {
   show(n >= 1 && n <= LAB_T.length ? n - 1 : 0, false);
 }
 
-document.getElementById('prev').onclick = () => show(active - 1);
-document.getElementById('next').onclick = () => show(active + 1);
+viewer.getElementById('tpl-prev').onclick = () => show(active - 1);
+viewer.getElementById('tpl-next').onclick = () => show(active + 1);
+picker.addEventListener('toggle', event => {
+  if (event.newState === 'open') buttons[active].focus();
+});
 document.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       event.target.isContentEditable || event.target.closest('input, select, textarea')) return;
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   show(active + (event.key === 'ArrowLeft' ? -1 : 1));
-  if (buttons.includes(event.target)) buttons[active].focus({preventScroll:true});
+  if (picker.matches(':popover-open')) buttons[active].focus();
 });
 window.addEventListener('hashchange', showHash);
 showHash();

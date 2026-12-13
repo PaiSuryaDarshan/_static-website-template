@@ -36,7 +36,13 @@ function plot(el,o){
   const box=$(el);box.classList.add('plot');
   const cv=document.createElement('canvas');box.appendChild(cv);
   const lg=document.createElement('div');lg.className='legend';box.appendChild(lg);
-  lg.innerHTML=o.series.filter(s=>s.label).map(s=>`<span><i style="background:${col(s.color||'c1')}"></i>${s.label}</span>`).join('');
+  const swatches=o.series.map(s=>{
+    if(!s.label)return null;
+    const label=document.createElement('span');
+    label.innerHTML=`<i></i>${s.label}`;
+    lg.appendChild(label);
+    return label.firstElementChild;
+  });
   const ctx=cv.getContext('2d');
   function draw(){
     const W=cv.clientWidth,H=cv.clientHeight,r=devicePixelRatio||1;
@@ -53,7 +59,10 @@ function plot(el,o){
     ticks(y0,y1).forEach(v=>{ctx.beginPath();ctx.moveTo(pad.l,Y(v));ctx.lineTo(W-pad.r,Y(v));ctx.stroke();ctx.textAlign='right';ctx.fillText(v,pad.l-6,Y(v)+4)});
     if(o.xlabel){ctx.textAlign='right';ctx.fillText(o.xlabel,W-pad.r,H-4)}
     if(o.ylabel){ctx.textAlign='left';ctx.fillText(o.ylabel,pad.l+4,pad.t+12)}
-    ctx.globalAlpha=1;o.series.forEach((s,k)=>{ctx.strokeStyle=col(s.color||'c1');ctx.lineWidth=s.width||2.5;ctx.setLineDash(s.dash?[6,5]:[]);ctx.beginPath();
+    ctx.globalAlpha=1;o.series.forEach((s,k)=>{const color=col(s.color||'c1');
+      ctx.strokeStyle=color;
+      if(swatches[k])swatches[k].style.backgroundColor=color;
+      ctx.lineWidth=s.width||2.5;ctx.setLineDash(s.dash?[6,5]:[]);ctx.beginPath();
       let pen=false;pts[k].forEach(([x,y])=>{if(!isFinite(y)){pen=false;return}pen?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y));pen=true});ctx.stroke()});
     ctx.setLineDash([]);
   }

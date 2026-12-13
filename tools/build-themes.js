@@ -54,10 +54,12 @@ console.log(`built ${index.length} themes`);
 const paletteOut = path.join(__dirname, '..', 'palettes');
 fs.mkdirSync(paletteOut, {recursive: true});
 const ids = new Set();
+const validPaletteColors = colors => Array.isArray(colors) && colors.length === 6 &&
+  colors.every(color => /^#[0-9a-f]{6}$/i.test(color));
 const paletteIndex = LAB_PALETTES.map(palette => {
-  const {id, name, colors} = palette;
+  const {id, name, colors, dark, shared} = palette;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id) ||
-      !Array.isArray(colors) || colors.length !== 6 || colors.some(color => !/^#[0-9a-f]{6}$/i.test(color))) {
+      !validPaletteColors(colors) || (dark !== undefined && (!validPaletteColors(dark) || shared))) {
     throw new Error('Invalid palette: ' + name);
   }
   ids.add(id);

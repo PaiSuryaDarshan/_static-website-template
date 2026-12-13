@@ -21,6 +21,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text
 .top p{margin:0;color:#b9c0d0;max-width:70ch}
 .gallery-palette{display:flex;gap:8px;align-items:center;margin-top:12px;color:#fff}
 .gallery-palette select{max-width:100%}
+#gallery-palette-preview{margin-top:6px;color:#b9c0d0}
+.palette-preview{display:block}
+.palette-swatches{display:flex;align-items:center;gap:4px;margin-block:2px}
+.palette-swatch-label{min-width:3em;font-size:12px}
+.palette-swatch{width:18px;height:12px;border-radius:2px}
 #pick{margin-top:14px;font-weight:600;color:#fff}
 .gallery-mode{display:flex;gap:8px;margin-top:12px}
 .gallery-mode button,.gallery-palette select{min-height:44px;min-width:44px;padding:0 12px;font:inherit;background:#292d38;color:#fff;border:1px solid #697286;border-radius:6px;cursor:pointer}
@@ -35,6 +40,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text
   <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
 </div>
 <label class="gallery-palette">Palette <select id="gallery-palette"><option value="">Template default</option></select></label>
+<div id="gallery-palette-preview"></div>
 <p id="pick">Picked: none</p>
 </div></header>
 
@@ -115,13 +121,17 @@ T.forEach(([n,{mode, ...base},category,other],i)=>{
     document.getElementById('pick').textContent='Picked ('+picked.size+'): '+([...picked].sort((a,b)=>a-b).join(', ')||'none')};
 });
 const paletteSelect = document.getElementById('gallery-palette');
-for (const {id, name} of LAB_PALETTES) paletteSelect.add(new Option(name, id));
+const palettePreview = document.getElementById('gallery-palette-preview');
+for (const {id, name, dark} of LAB_PALETTES) {
+  paletteSelect.add(new Option(dark ? name + ' (light/dark twin)' : name, id));
+}
 paletteSelect.onchange = () => showMode(document.documentElement.dataset.theme);
 
 const modeButtons = [...document.querySelectorAll('.gallery-mode button')];
 function showMode(mode) {
   document.documentElement.dataset.theme = mode;
   const palette = LAB_PALETTES.find(({id}) => id === paletteSelect.value);
+  palettePreview.replaceChildren(...(palette ? [labPalettePreview(palette)] : []));
   const colors = palette ? labPaletteColors(palette, mode) : [];
   for (const {el, mode: baseMode, base, other} of previews) {
     el.removeAttribute('style');

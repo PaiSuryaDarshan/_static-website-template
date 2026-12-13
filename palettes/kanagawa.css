@@ -1,5 +1,5 @@
-:root,:root[data-theme=light]{--c1:#7e9cd8;--c2:#c34043;--c3:#76946a;--c4:#c0a36e;--c5:#6a9589;--c6:#957fb8}
+:root,:root[data-theme=light]{--c1:#4d699b;--c2:#c84053;--c3:#6f894e;--c4:#77713f;--c5:#597b75;--c6:#624c83}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme]){--c1:#9eb5e2;--c2:#d27072;--c3:#98af8f;--c4:#d0ba92;--c5:#8fb0a7;--c6:#b09fca}
+  :root:not([data-theme]){--c1:#7e9cd8;--c2:#c34043;--c3:#76946a;--c4:#c0a36e;--c5:#6a9589;--c6:#957fb8}
 }
-:root[data-theme=dark]{--c1:#9eb5e2;--c2:#d27072;--c3:#98af8f;--c4:#d0ba92;--c5:#8fb0a7;--c6:#b09fca}
+:root[data-theme=dark]{--c1:#7e9cd8;--c2:#c34043;--c3:#76946a;--c4:#c0a36e;--c5:#6a9589;--c6:#957fb8}

@@ -68,7 +68,7 @@ For your own page, link the palette immediately after the theme stylesheet.
 <link rel="stylesheet" href="palettes/nord.css">
 ```
 
-Add a palette by appending an entry with a unique slug, display name, source and six hex colours to `palettes.js`, then run `node tools/build-themes.js`. The generated dark variants mix each colour 25% toward white. The Okabe–Ito palette and close variants are excluded by the owner.
+Add a palette by appending an entry with a unique slug, display name, source and six hex colours to `palettes.js`, then run `node tools/build-themes.js`. Supply a six-colour `dark` array for an official light/dark twin. The picker shows both rows, and the gallery shows both rows for the selected twin. Use `shared: true` for sets such as Solarized and Nord that use the same accents in both modes. With neither field, the generated dark variant mixes each colour 25% toward white. The Okabe–Ito palette and close variants are excluded by the owner.
 
 ## Components
 

@@ -108,8 +108,10 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
 :is(#tpl-picker,#tpl-palettes) button[aria-current="true"]{background:#414659;border-color:#9fc3ff}
 #tpl-palettes button{padding-block:6px}
 #tpl-palettes small{display:block;color:#bdbdc6;font-size:12px}
-.palette-swatches{display:flex;gap:3px;margin-block:2px 4px}
-.palette-swatches span{width:14px;height:10px;border-radius:2px}
+.palette-preview{display:block;margin-block:4px}
+.palette-swatches{display:flex;align-items:center;gap:3px;margin-block:2px}
+.palette-swatch-label{min-width:3em;font-size:12px}
+.palette-swatch{width:14px;height:10px;border-radius:2px}
 @media(max-width:600px){
   #tpl-hint{display:none}
   #tpl-bar{gap:4px;padding-inline:6px}
@@ -160,26 +162,17 @@ const paletteKey = 'lab-template-palette';
 const paletteButtons = new Map();
 let paletteId = '';
 
-for (const {id, name, source, colors} of [{id:'', name:'Template default'}, ...LAB_PALETTES]) {
+for (const palette of [{id:'', name:'Template default'}, ...LAB_PALETTES]) {
+  const {id, name, source} = palette;
   const button = document.createElement('button');
   button.type = 'button';
-  if (colors) {
-    const swatches = document.createElement('span');
-    swatches.className = 'palette-swatches';
-    swatches.setAttribute('aria-hidden', 'true');
-    for (const color of colors) {
-      const swatch = document.createElement('span');
-      swatch.style.backgroundColor = color;
-      swatches.append(swatch);
-    }
-    button.append(swatches);
-  }
   button.append(name);
   if (source) {
     const credit = document.createElement('small');
     credit.textContent = ' ' + source;
     button.append(credit);
   }
+  if (id) button.append(labPalettePreview(palette));
   button.addEventListener('click', () => {
     setPalette(id);
     try { localStorage.setItem(paletteKey, paletteId); } catch {}
@@ -195,7 +188,7 @@ function setPalette(id) {
   paletteButtons.get(paletteId).removeAttribute('aria-current');
   paletteId = paletteButtons.has(id) ? id : '';
   paletteButtons.get(paletteId).setAttribute('aria-current', 'true');
-  paletteToggle.title = paletteButtons.get(paletteId).textContent;
+  paletteToggle.title = LAB_PALETTES.find(({id}) => id === paletteId)?.name ?? 'Template default';
   if (paletteId) {
     const file = 'palettes/' + paletteId + '.css';
     if (paletteLink.getAttribute('href') !== file) paletteLink.href = file;

@@ -95,6 +95,7 @@
    "#2aa198",
    "#d33682"
   ],
+  "shared": true,
   "file": "palettes/solarized.css"
  },
  {
@@ -109,6 +110,7 @@
    "#88C0D0",
    "#B48EAD"
   ],
+  "shared": true,
   "file": "palettes/nord.css"
  },
  {
@@ -116,12 +118,20 @@
   "name": "Gruvbox",
   "source": "morhetz",
   "colors": [
-   "#458588",
-   "#cc241d",
-   "#98971a",
-   "#d79921",
-   "#689d6a",
-   "#b16286"
+   "#076678",
+   "#9d0006",
+   "#79740e",
+   "#b57614",
+   "#427b58",
+   "#8f3f71"
+  ],
+  "dark": [
+   "#83a598",
+   "#fb4934",
+   "#b8bb26",
+   "#fabd2f",
+   "#8ec07c",
+   "#d3869b"
   ],
   "file": "palettes/gruvbox.css"
  },
@@ -130,6 +140,14 @@
   "name": "Kanagawa",
   "source": "rebelot",
   "colors": [
+   "#4d699b",
+   "#c84053",
+   "#6f894e",
+   "#77713f",
+   "#597b75",
+   "#624c83"
+  ],
+  "dark": [
    "#7e9cd8",
    "#c34043",
    "#76946a",
@@ -138,5 +156,115 @@
    "#957fb8"
   ],
   "file": "palettes/kanagawa.css"
+ },
+ {
+  "id": "catppuccin",
+  "name": "Catppuccin",
+  "source": "Catppuccin",
+  "colors": [
+   "#1e66f5",
+   "#d20f39",
+   "#40a02b",
+   "#df8e1d",
+   "#179299",
+   "#8839ef"
+  ],
+  "dark": [
+   "#89b4fa",
+   "#f38ba8",
+   "#a6e3a1",
+   "#f9e2af",
+   "#94e2d5",
+   "#cba6f7"
+  ],
+  "file": "palettes/catppuccin.css"
+ },
+ {
+  "id": "rose-pine",
+  "name": "Rosé Pine",
+  "source": "Rosé Pine",
+  "colors": [
+   "#286983",
+   "#b4637a",
+   "#56949f",
+   "#ea9d34",
+   "#d7827e",
+   "#907aa9"
+  ],
+  "dark": [
+   "#31748f",
+   "#eb6f92",
+   "#9ccfd8",
+   "#f6c177",
+   "#ebbcba",
+   "#c4a7e7"
+  ],
+  "file": "palettes/rose-pine.css"
+ },
+ {
+  "id": "everforest",
+  "name": "Everforest",
+  "source": "sainnhe",
+  "colors": [
+   "#3a94c5",
+   "#f85552",
+   "#8da101",
+   "#dfa000",
+   "#35a77c",
+   "#df69ba"
+  ],
+  "dark": [
+   "#7fbbb3",
+   "#e67e80",
+   "#a7c080",
+   "#dbbc7f",
+   "#83c092",
+   "#d699b6"
+  ],
+  "file": "palettes/everforest.css"
+ },
+ {
+  "id": "tokyo-night",
+  "name": "Tokyo Night",
+  "source": "Tokyo Night",
+  "colors": [
+   "#2e7de9",
+   "#f52a65",
+   "#587539",
+   "#8c6c3e",
+   "#007197",
+   "#9854f1"
+  ],
+  "dark": [
+   "#7aa2f7",
+   "#f7768e",
+   "#9ece6a",
+   "#e0af68",
+   "#7dcfff",
+   "#bb9af7"
+  ],
+  "file": "palettes/tokyo-night.css"
+ },
+ {
+  "id": "one",
+  "name": "One",
+  "source": "Atom One Light / One Dark",
+  "colors": [
+   "#4078f2",
+   "#e45649",
+   "#50a14f",
+   "#c18401",
+   "#0184bc",
+   "#a626a4"
+  ],
+  "dark": [
+   "#61afef",
+   "#e06c75",
+   "#98c379",
+   "#e5c07b",
+   "#56b6c2",
+   "#c678dd"
+  ],
+  "file": "palettes/one.css"
  }
 ]

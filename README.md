@@ -1,5 +1,9 @@
 # _static-website-template
 
+> **⚠️ Not for professional use.** These are explainer templates I made for myself, for science and maths learning pages. Do not use them for client sites, landing pages, portfolios or any professional website.
+>
+> **If you really care about making professional, high-quality websites, read [LEARN-WEB-DESIGN.md](LEARN-WEB-DESIGN.md) first.**
+
 Reusable look-and-feel for interactive science pages. A page writes only its content and a few `Lab.*` calls. The shared code handles sliders, plots and equations, and a theme file sets the style.
 
 ## Browse the templates

@@ -166,3 +166,5 @@ html[data-layout=columns] .callout{
 .lab-component .read span{overflow-wrap:anywhere}
 .board-overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .board-overlay[aria-disabled=true]{pointer-events:none}
+
+.lab-component .field-scale{display:inline-block;width:5em;height:.75em;vertical-align:middle;border:1px solid var(--tk)}

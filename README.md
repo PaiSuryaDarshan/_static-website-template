@@ -89,35 +89,46 @@ Name the reason in the brief summary. Leave it out if the reason is missing.
 | After a theme swap | `Lab.redraw()` |
 | Text blocks | `.callout`, `.example` (its first `<b>` is the title), `<details>`, tables, `.small` |
 
-### Interactive library
+### Primitives
 
-Load `lab-components.js` after `lab.js` and KaTeX. Open the [interactive component demo](components.html) to try the library.
+Load `lab-components.js` after `lab.js`. The [component catalogue](components.html) shows the primitives and presets. Build pages from primitives. Presets are examples, not the menu.
 
-Each call accepts an element or selector and returns `{redraw, destroy, state}`. Use `destroy()` to release its controls, observers, and animation loop. Change the template or palette by loading its stylesheet, then call `Lab.redraw()` when it loads.
+Each call accepts an element or selector and returns `{redraw, destroy, state}`. Use `destroy()` to release its controls, observers and animation. Call `Lab.redraw()` after changing a stylesheet programmatically.
 
-| Component | Options | Example |
+| Primitive | Options | Example |
 | --- | --- | --- |
+| `Lab.field` | Function, grid or CSV data, `units`, `label`, `layers`, `arrows`, `colorScale`, `invert`, `contourInterval` | `Lab.field('#map', {data: grid, label: 'Depth', units: 'm'})` |
+| `Lab.surface` | Function, grid or CSV data, `x`, `y`, `units`, `label`, `rotation`, `scale` | `Lab.surface('#view', {data: grid, units: 'm'})` |
+| `Lab.chart` | `series` with `f` or `points`, `kind`, `color`, `label`, `dash` and `x`, `y`, `xlabel`, `ylabel`, `fit` | `Lab.chart('#chart', {series: [{points, kind: 'points'}], fit: 'linear'})` |
+| `Lab.histogram` | `values`, `bins`, `reference`, `xlabel`, `x`, `y` | `Lab.histogram('#counts', {values, bins: 12, xlabel: 'Length'})` |
+| `Lab.trajectory` | `background` (an existing field), `paths`, `x`, `y` | `Lab.trajectory('#route', {background: field, paths})` |
+| `Lab.player` | `step`, `onReset`, `speed` (ms between steps), `autoplay` | `Lab.player('#controls', {step, onReset, speed: 100})` |
+| `Lab.transform` | `map` as a function or matrix, `showEigen`, `probe`, `point` | `Lab.transform('#grid', {map: [[1, 2], [0, 1]], showEigen: true})` |
+| `Lab.sim` | `init`, `step`, `draw`, `height`, `autoplay` | `Lab.sim('#simulation', {init, step, draw})` |
 | `Lab.board` | `overlay`, `storageKey`, `height` | `Lab.board('#sketch', {overlay: '#plot canvas'})` |
-| `Lab.contour` | `f`, `grad`, `x`, `y`, `overlay`, `storageKey` | `Lab.contour('#map', {f, grad, x: [-2, 2], y: [-2, 2]})` |
-| `Lab.surface3d` | `f`, `x`, `y`, `rotation` | `Lab.surface3d('#surface', {f})` |
-| `Lab.slice` | `f`, `x`, `y` (slice range), `y0`, `values` (plot range) | `Lab.slice('#cut', {f, y0: 0.5})` |
-| `Lab.taylor` | `f`, `df`, `ddf`, `x`, `y`, `a` | `Lab.taylor('#approx', {f, df, ddf, a: 1})` |
-| `Lab.optimizers` | `f`, `grad`, `hessian`, `x`, `y`, `start`, `methods` | `Lab.optimizers('#race', {methods: ['gd', 'momentum', 'newton']})` |
-| `Lab.matrix` | `matrix` (flat or nested 2 × 2 array) | `Lab.matrix('#transform', {matrix: [[1, 2], [0, 1]]})` |
-| `Lab.jacobianLens` | `F`, `J`, `point` | `Lab.jacobianLens('#lens', {F, J})` |
-| `Lab.clt` | `n`, `distribution` (`u`, `e`, or `c`) | `Lab.clt('#means', {n: 10, distribution: 'e'})` |
-| `Lab.dataFit` | `data` (pairs or text) | `Lab.dataFit('#fit', {data: [[1, 2], [2, 5]]})` |
-| `Lab.fitGame` | `noise` | `Lab.fitGame('#game', {noise: 0.5})` |
-| `Lab.pendulum` | `length`, `damping` | `Lab.pendulum('#pendulum', {length: 1.5, damping: 0.15})` |
-| `Lab.arrhenius` | `Ea` (kJ/mol), `T` (K) | `Lab.arrhenius('#energy', {Ea: 60, T: 300})` |
-| `Lab.particles` | `count`, `T` | `Lab.particles('#gas', {count: 90, T: 1})` |
-| `Lab.hints` | `hints` (trusted HTML, supports `data-tex`) | `Lab.hints('#hints', {hints: ['Set both derivatives to zero.']})` |
-| `Lab.checkpoint` | `question`, `choices`, `answer` (zero-based), `explanation` | `Lab.checkpoint('#check', {question, choices, answer: 2, explanation})` |
 | `Lab.reveal` | `truth`, `newTruth`, `view`, `probe`, `probeBudget`, `actions`, `sketch`, `score`, `reveal`, `x`, `y` | `Lab.reveal('#puzzle', {truth, probe, score, reveal})` |
-| `Lab.reveal.predictCurve` | `f`, `x`, `y` | `Lab.reveal.predictCurve('#predict', {f, x: [0, 10], y: [0, 1]})` |
-| `Lab.reveal.optimisationSandpit` | `difficulty` (0, 1, or 2) | `Lab.reveal.optimisationSandpit('#sandpit', {difficulty: 1})` |
+| `Lab.hints` | `hints` (trusted HTML, supports `data-tex`) | `Lab.hints('#hints', {hints: ['Read the first row.']})` |
+| `Lab.checkpoint` | `question`, `choices`, `answer` (zero-based), `explanation` | `Lab.checkpoint('#check', {question, choices, answer: 2, explanation})` |
 
-Add a component in `components/`, then run `node tools/build-components.js` and commit the generated `lab-components.js` bundle.
+Fields and surfaces accept a function, a numeric CSV grid, or `{grid, x, y}`. The first row is at the lower y bound. Charts accept coordinate pairs or CSV in `points`, and support line, points, bars and residuals. The [oil pit example](examples/oil-pit.html) uses a depth grid and an optional vector layer. Append `?template=6&mode=dark&palette=nord` to preview another combination.
+
+### Presets
+
+Use `Lab.presets` for the named presets below. The existing v3.0.0 names remain callable.
+
+| Preset | Primitives |
+| --- | --- |
+| `contourGradient` | Field and optional Board |
+| `optimiserRace` | Field, Trajectory, Chart, Player |
+| `taylor`, `slice`, `dataFit`, `fitGame` | Chart |
+| `matrixTransformer`, `jacobianLens` | Transform |
+| `clt` | Histogram |
+| `pendulum` | Sim and Player |
+| `arrhenius` | Sim |
+| `gasParticles` | Sim, Histogram and Player |
+| `Lab.reveal.predictCurve`, `Lab.reveal.optimisationSandpit` | Reveal |
+
+Add general tools in `components/` and subject examples in `components/presets/`. Run `node tools/build-components.js` to regenerate the bundle.
 
 #### Make your own reveal
 

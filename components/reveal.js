@@ -1,6 +1,12 @@
 Lab.reveal = (target,options = {}) => {
   const {root,$,C,api,listen} = mount(target,
     '<div class="demo"><div class="stage"><canvas id="field" height="320" aria-label="Puzzle field"></canvas></div><div><div class="row" id="settings"></div><div class="sliders" id="sliders"></div><div class="row" id="actions"><button id="undo">Undo</button><button id="new">New puzzle</button><button id="reveal">Reveal</button></div><div class="out" id="status" aria-live="polite"></div><div id="result" aria-live="polite"></div></div></div>');
+  const labels={undo:'Undo',newPuzzle:'New puzzle',reveal:'Reveal',result:'Result',
+    ready:'Sketch ready. Press Reveal.',sketch:'Drag to sketch your prediction.',
+    probe:'Tap to probe.',remaining:'Probes remaining',emptySketch:'Sketch something first.',...options.labels};
+  $('undo').textContent=labels.undo;
+  $('new').textContent=labels.newPuzzle;
+  $('reveal').textContent=labels.reveal;
   root.tabIndex = 0;
   const state = {
     truth:options.truth ?? options.newTruth?.(),
@@ -33,8 +39,8 @@ Lab.reveal = (target,options = {}) => {
   canvas.cv.setAttribute('aria-label',options.label || 'Puzzle field');
   const status = () => {
     const latest=state.probes.at(-1)?.result;
-    $('status').textContent = latest?.text || (state.sketch.length>1?'Sketch ready. Press Reveal.':options.hint || (options.sketch?'Drag to sketch your prediction.':'Tap to probe.'));
-    if(Number.isFinite(budget))$('status').textContent+='\nProbes remaining: '+Math.max(0,budget-state.probes.length);
+    $('status').textContent = latest?.text || (state.sketch.length>1?labels.ready:options.hint || (options.sketch?labels.sketch:labels.probe));
+    if(Number.isFinite(budget))$('status').textContent+='\n'+labels.remaining+': '+Math.max(0,budget-state.probes.length);
   };
   let pen = null;
   if(options.sketch){
@@ -73,13 +79,13 @@ Lab.reveal = (target,options = {}) => {
   }
   function reveal() {
     if($('reveal').disabled)return;
-    if(options.sketch && state.sketch.length<2){$('status').textContent='Sketch something first.';return;}
+    if(options.sketch && state.sketch.length<2){$('status').textContent=labels.emptySketch;return;}
     state.revealed=true;
     if(pen)pen.state.enabled=false;
     const report=options.score?.(state,state.truth);
     if(report){
       const title=document.createElement('h3'),text=document.createElement('p'),rows=document.createElement('div');
-      title.textContent=report.title || 'Result';text.textContent=report.text || '';rows.className='read';
+      title.textContent=report.title || labels.result;text.textContent=report.text || '';rows.className='read';
       for(const [label,value] of (Array.isArray(report.rows) ? report.rows : Object.entries(report.rows || {}))){
         const key=document.createElement('b'),cell=document.createElement('span');
         key.textContent=label;cell.textContent=value;rows.append(key,cell);

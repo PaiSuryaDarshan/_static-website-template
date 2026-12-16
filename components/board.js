@@ -58,7 +58,11 @@ Lab.board = (target,options = {}) => {
     root.remove();
     throw new Error('Board overlay canvas not found');
   }
+  const labels={pen:'Pen',hi:'Highlighter',er:'Eraser',undo:'Undo',clear:'Clear',overlay:'Draw on this plot',canvas:'Whiteboard',...options.labels};
   const canvas = $('board');
+  canvas.setAttribute('aria-label',labels.canvas);
+  $('undo').textContent=labels.undo;
+  $('clear').textContent=labels.clear;
   if (overlay) {
     const originalParent = overlay.parentElement;
     const wrapper = document.createElement('div');
@@ -72,6 +76,7 @@ Lab.board = (target,options = {}) => {
   const view = C('board',()=>pen.paint(),{heightSource:overlay});
   const pen = sketchPen(view,{...options,key:options.storageKey});
   const tools = [...$('tools').querySelectorAll('[data-tool]')];
+  tools.forEach(button=>{button.textContent=labels[button.dataset.tool];});
   const update = () => {
     tools.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tool===pen.state.tool)));
     canvas.setAttribute('aria-disabled',String(!pen.state.enabled));
@@ -90,7 +95,7 @@ Lab.board = (target,options = {}) => {
   if (overlay) {
     const toggle=document.createElement('button');
     toggle.type='button';
-    toggle.textContent='Draw on this plot';
+    toggle.textContent=labels.overlay;
     toggle.setAttribute('aria-pressed',String(pen.state.enabled));
     toggle.onclick=()=>{
       pen.state.enabled=!pen.state.enabled;

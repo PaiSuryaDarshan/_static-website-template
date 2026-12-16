@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading an oil pit depth map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" id="theme">
+<link rel="stylesheet" id="palette">
+</head>
+<body>
+<header class="hero"><div class="wrap"><h1>Reading an oil pit depth map</h1></div></header>
+<main class="wrap">
+<section class="sec">
+<p><strong>Sample data.</strong> Darker areas are deeper. Each contour marks a 2 m depth interval. Tap the map to read the depth at that point.</p>
+<div id="depth-map"></div>
+<div class="lab-component"><div class="row"><button id="flow" type="button" aria-pressed="false">Show sample flow</button></div></div>
+<p>The optional arrows show a made-up seepage direction field for comparison with the depth contours.</p>
+<p><a href="../components.html">Component catalogue</a></p>
+</section>
+</main>
+<script src="../lab.js"></script>
+<script src="../lab-components.js"></script>
+<script src="../themes.js"></script>
+<script src="../palettes.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+const selected=Number(params.get('template'));
+const index=Number.isInteger(selected)&&selected>=1&&selected<=LAB_T.length?selected-1:1;
+const [name,,category]=LAB_T[index];
+const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const width=LAB_T.length>99?3:2;
+document.getElementById('theme').href='../themes/'+category+'/'+String(index+1).padStart(width,'0')+'-'+slug+'.css';
+const mode=params.get('mode');
+if(mode==='light'||mode==='dark')document.documentElement.dataset.theme=mode;
+const palette=LAB_PALETTES.find(p=>p.id===params.get('palette'));
+if(palette)document.getElementById('palette').href='../palettes/'+palette.id+'.css';
+
+const depth=Lab.field('#depth-map',{
+  data:{x:[0,40],y:[0,40],grid:[
+    [0,2,4,2,0],[2,6,10,8,2],[3,9,12.3,11,4],[2,7,12,9,3],[0,2,5,3,0],
+  ]},
+  label:'Depth',units:'m',colorScale:['#f5ecd4','#b48c62','#342619'],
+  layers:{arrows:false,contours:true},contourInterval:2,
+  arrows:(x,y)=>[(28-x)*.08,(28-y)*.05],
+});
+const flow=document.getElementById('flow');
+flow.onclick=()=>{
+  const enabled=!depth.state.layers.arrows;
+  depth.state.layers.arrows=enabled;
+  flow.setAttribute('aria-pressed',String(enabled));
+  flow.textContent=enabled?'Hide sample flow':'Show sample flow';
+  depth.redraw();
+};
+</script>
+</body>
+</html>

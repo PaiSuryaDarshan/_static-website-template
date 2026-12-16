@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component smoke test</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="../themes/ai-direct-generation/02-paper-white.css">
+</head>
+<body>
+<main class="wrap">
+<h1>Component smoke test</h1>
+<p id="result" role="status">Running</p>
+</main>
+<script>
+const result = document.getElementById('result');
+function fail(message) {
+  result.dataset.status = 'failed';
+  result.textContent = String(message);
+}
+window.addEventListener('error', event => fail(event.message || event.target.src || 'Resource failed'), true);
+window.addEventListener('unhandledrejection', event => fail(event.reason));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../lab.js"></script>
+<script src="../lab-components.js"></script>
+<script>
+const cases = {
+  board: {}, contour: {}, surface3d: {}, slice: {}, taylor: {},
+  optimizers: {methods: ['gd', 'momentum', 'newton']},
+  matrix: {}, jacobianLens: {}, clt: {}, dataFit: {}, fitGame: {},
+  pendulum: {}, arrhenius: {}, particles: {},
+  hints: {hints: ['Start with the first row.']},
+  checkpoint: {question: 'Which comes first?', choices: ['A', 'B'], answer: 0}
+};
+try {
+  const handles = Object.entries(cases).map(([name, options]) => {
+    const host = document.createElement('section');
+    document.querySelector('main').append(host);
+    const handle = Lab[name](host, options);
+    if (!handle.state || typeof handle.redraw !== 'function' || typeof handle.destroy !== 'function') {
+      throw new Error('Invalid component handle for ' + name);
+    }
+    handle.redraw();
+    return handle;
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (result.dataset.status === 'failed') return;
+    result.dataset.status = 'passed';
+    result.textContent = handles.length + ' components mounted and redrawn.';
+  }));
+} catch (error) {
+  fail(error.message);
+  throw error;
+}
+</script>
+</body>
+</html>

@@ -143,3 +143,26 @@ html[data-layout=columns] .callout{
 @media(min-width:1100px){
   html[data-layout=columns] .sec{column-count:3}
 }
+
+/* Component controls and canvases */
+.lab-component .demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.lab-component .demo{grid-template-columns:minmax(0,1fr)}}
+.lab-component .stage{position:relative;background:var(--pn)}
+.lab-component canvas{display:block;width:100%;max-width:100%}
+.lab-component canvas[data-pointer]{touch-action:none}
+.lab-component .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lab-component :is(button,select,input:not([type=radio]),textarea){font:inherit;color:var(--ink);accent-color:var(--c1)}
+.lab-component :is(button,select,input:not([type=radio],[type=range]),textarea){min-height:44px;background:var(--bg);border:1px solid var(--tk);padding:4px 10px}
+.lab-component button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lab-component :is(button,select,textarea,input):focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.lab-component .out{font:14px/1.5 ui-monospace,monospace;padding:8px 0;white-space:pre-line;overflow-wrap:anywhere}
+.lab-component textarea{width:100%;min-height:150px}
+.lab-component .mx{display:grid;grid-template-columns:repeat(2,minmax(0,5em));gap:6px}
+.lab-component .mx input{width:100%}
+.lab-component .hint{display:none}
+.lab-component .hint.show{display:block}
+.lab-component .q label{display:flex;align-items:center;gap:8px;min-height:44px}
+.lab-component .read{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin-block:10px}
+.lab-component .read span{overflow-wrap:anywhere}
+.board-overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.board-overlay[aria-disabled=true]{pointer-events:none}

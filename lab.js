@@ -24,12 +24,13 @@ function slider(box,o){
   const lab=d.querySelector('label'),inp=d.querySelector('input'),out=d.querySelector('output');
   o.tex?katex.render(tex(o.tex),lab,{trust:true,throwOnError:false}):lab.textContent=o.label||o.id;
   const fmt=o.fmt||(v=>(+v).toFixed(step<1?2:0));
-  const set=()=>{S[o.id]=+inp.value;out.textContent=fmt(inp.value);fire()};
+  const set=()=>{const value=+inp.value;out.textContent=fmt(value);if(o.onInput)o.onInput(value);else{S[o.id]=value;fire()}};
   inp.addEventListener('input',set);
-  S[o.id]=+o.value;out.textContent=fmt(o.value);
+  if(!o.onInput)S[o.id]=+o.value;
+  out.textContent=fmt(o.value);
   $(box).appendChild(d);return inp;
 }
-const on=f=>{subs.push(f);f(S)};
+const on=f=>{subs.push(f);f(S);return ()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}};
 
 /* plot(el,{x:[a,b],y:[a,b]|auto,series:[{f,color,label,dash}],xlabel,ylabel}) -> returns redraw() */
 function plot(el,o){
@@ -67,7 +68,13 @@ function plot(el,o){
     ctx.setLineDash([]);
   }
   const ro=new ResizeObserver(draw);ro.observe(cv);
-  draws.push(draw);on(draw);return draw;
+  draws.push(draw);const unsubscribe=on(draw);
+  draw.destroy=()=>{
+    ro.disconnect();unsubscribe();
+    const i=draws.indexOf(draw);if(i>=0)draws.splice(i,1);
+    cv.remove();lg.remove();
+  };
+  return draw;
 }
 
 /* call after swapping theme CSS so canvases repaint */

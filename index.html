@@ -87,13 +87,14 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
   background:#1c1c1f;color:#f2f2f2;color-scheme:dark;font:400 14px/1.4 system-ui,sans-serif;
 }
 #tpl-bar,#tpl-bar *{box-sizing:border-box}
-#tpl-bar button{
+#tpl-bar :is(button,a){
   flex:none;min-height:44px;min-width:44px;padding:0 9px;
   border:1px solid #55555e;border-radius:6px;background:#29292e;
   color:#f2f2f2;font:inherit;cursor:pointer;
 }
-#tpl-bar button:hover{background:#38383f}
-#tpl-bar button:focus-visible{outline:2px solid #9fc3ff;outline-offset:1px}
+#tpl-bar :is(button,a):hover{background:#38383f}
+#tpl-bar :is(button,a):focus-visible{outline:2px solid #9fc3ff;outline-offset:1px}
+#tpl-bar a{display:inline-flex;align-items:center;text-decoration:none}
 #tpl-current{flex:0 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tpl-hint{margin-left:auto;color:#bdbdc6;font-size:12px;white-space:nowrap}
 :is(#tpl-picker,#tpl-palettes){
@@ -115,7 +116,8 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
 @media(max-width:600px){
   #tpl-hint{display:none}
   #tpl-bar{gap:4px;padding-inline:6px}
-  #tpl-bar button{padding-inline:5px}
+  #tpl-bar :is(button,a){padding-inline:5px}
+  #tpl-bar a{font-size:12px}
 }
 </style>
 <nav id="tpl-bar" aria-label="Template browser">
@@ -124,6 +126,7 @@ Lab.plot('#plot1',{x:[0,10], y:[-2.2,2.2], xlabel:'t', series:[
   <button type="button" id="tpl-next" aria-label="Next template">&#9654;</button>
   <button type="button" id="tpl-toggle" popovertarget="tpl-picker">All templates</button>
   <button type="button" id="tpl-palette-toggle" popovertarget="tpl-palettes">Palette</button>
+  <a href="components.html">Components</a>
   <button type="button" id="tpl-mode">Auto</button>
   <span id="tpl-hint"></span>
   <div id="tpl-picker" popover aria-label="All templates"></div>

@@ -83,6 +83,66 @@ Add a palette by appending an entry with a unique slug, display name, source and
 | After a theme swap | `Lab.redraw()` |
 | Text blocks | `.callout`, `.example` (its first `<b>` is the title), `<details>`, tables, `.small` |
 
+### Interactive library
+
+Load `lab-components.js` after `lab.js` and KaTeX. Open the [interactive component demo](components.html) to try the library. Components are optional. Use one when the reader is learning the exact thing it shows.
+
+Each call accepts an element or selector and returns `{redraw, destroy, state}`. Use `destroy()` to release its controls, observers, and animation loop. Change the template or palette by loading its stylesheet, then call `Lab.redraw()` when it loads.
+
+| Component | Options | Example |
+| --- | --- | --- |
+| `Lab.board` | `overlay`, `storageKey`, `height` | `Lab.board('#sketch', {overlay: '#plot canvas'})` |
+| `Lab.contour` | `f`, `grad`, `x`, `y`, `overlay`, `storageKey` | `Lab.contour('#map', {f, grad, x: [-2, 2], y: [-2, 2]})` |
+| `Lab.surface3d` | `f`, `x`, `y`, `rotation` | `Lab.surface3d('#surface', {f})` |
+| `Lab.slice` | `f`, `x`, `y` (slice range), `y0`, `values` (plot range) | `Lab.slice('#cut', {f, y0: 0.5})` |
+| `Lab.taylor` | `f`, `df`, `ddf`, `x`, `y`, `a` | `Lab.taylor('#approx', {f, df, ddf, a: 1})` |
+| `Lab.optimizers` | `f`, `grad`, `hessian`, `x`, `y`, `start`, `methods` | `Lab.optimizers('#race', {methods: ['gd', 'momentum', 'newton']})` |
+| `Lab.matrix` | `matrix` (flat or nested 2 × 2 array) | `Lab.matrix('#transform', {matrix: [[1, 2], [0, 1]]})` |
+| `Lab.jacobianLens` | `F`, `J`, `point` | `Lab.jacobianLens('#lens', {F, J})` |
+| `Lab.clt` | `n`, `distribution` (`u`, `e`, or `c`) | `Lab.clt('#means', {n: 10, distribution: 'e'})` |
+| `Lab.dataFit` | `data` (pairs or text) | `Lab.dataFit('#fit', {data: [[1, 2], [2, 5]]})` |
+| `Lab.fitGame` | `noise` | `Lab.fitGame('#game', {noise: 0.5})` |
+| `Lab.pendulum` | `length`, `damping` | `Lab.pendulum('#pendulum', {length: 1.5, damping: 0.15})` |
+| `Lab.arrhenius` | `Ea` (kJ/mol), `T` (K) | `Lab.arrhenius('#energy', {Ea: 60, T: 300})` |
+| `Lab.particles` | `count`, `T` | `Lab.particles('#gas', {count: 90, T: 1})` |
+| `Lab.hints` | `hints` (trusted HTML, supports `data-tex`) | `Lab.hints('#hints', {hints: ['Set both derivatives to zero.']})` |
+| `Lab.checkpoint` | `question`, `choices`, `answer` (zero-based), `explanation` | `Lab.checkpoint('#check', {question, choices, answer: 2, explanation})` |
+| `Lab.reveal` | `truth`, `newTruth`, `view`, `probe`, `probeBudget`, `actions`, `sketch`, `score`, `reveal`, `x`, `y` | `Lab.reveal('#puzzle', {truth, probe, score, reveal})` |
+| `Lab.reveal.predictCurve` | `f`, `x`, `y` | `Lab.reveal.predictCurve('#predict', {f, x: [0, 10], y: [0, 1]})` |
+| `Lab.reveal.optimisationSandpit` | `difficulty` (0, 1, or 2) | `Lab.reveal.optimisationSandpit('#sandpit', {difficulty: 1})` |
+
+Add a component in `components/`, then run `node tools/build-components.js` and commit the generated `lab-components.js` bundle.
+
+#### Make your own reveal
+
+The domain callbacks receive canvas coordinates and drawing helpers. `probe(point, truth, state)` returns `{draw(ctx, coordinates, state), text}`. Action descriptors take `{label, run(state, addProbe, redraw)}` and may provide `key` and `enabled(state)`. `score(state, truth)` returns `{title, text, rows}`, where `rows` is a label-to-value object. With focus in the puzzle, press **R** for Reveal or **N** for New puzzle.
+
+This puzzle hides the mean of a uniform distribution. Each tap draws one random sample. Enter a guess before pressing Reveal.
+
+```html
+<label>Guess the mean <input id="mean-guess" type="number" value="5" step="0.1"></label>
+<div id="mean-game"></div>
+<script>
+Lab.reveal('#mean-game', {
+  x: [0, 10], y: [0, 1], probeBudget: 8,
+  newTruth: () => ({mean: 2 + 6 * Math.random()}),
+  probe(point, {mean}) {
+    const sample = mean + 4 * Math.random() - 2;
+    return {text: 'Sample ' + sample.toFixed(2)};
+  },
+  score(state, {mean}) {
+    const guess = document.querySelector('#mean-guess').valueAsNumber;
+    return {title: 'True mean ' + mean.toFixed(2),
+      rows: {Error: Number.isFinite(guess) ? Math.abs(guess - mean).toFixed(2) : 'Enter a guess'}};
+  },
+  reveal(ctx, {mean}, {X, H}) {
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c1');
+    ctx.fillRect(X(mean) - 1, 0, 2, H);
+  },
+});
+</script>
+```
+
 ## Add or change a template
 
 1. Edit an entry in `LAB_T` in `themes.js`, or append `['Name', {mode, fh, fb, bg, ink, ...}, 'category-slug', { ...otherMode }]`. The third element is a slug from `LAB_CATS`, and the fourth overrides colours for the opposite mode.

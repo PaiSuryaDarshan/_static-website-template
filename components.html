@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive components</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" id="theme">
+<link rel="stylesheet" id="palette">
+<style>
+.demo-controls,.demo-toc{display:flex;gap:8px 16px;flex-wrap:wrap;margin-block:12px}
+.demo-controls label{display:flex;align-items:center;gap:6px;max-width:100%}
+.demo-controls select{min-height:44px;font:inherit;max-width:100%;color:var(--ink);background:var(--bg)}
+.demo-toc a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<a href="index.html" style="color:inherit">Templates</a>
+<h1>Interactive components</h1>
+<p>Explore the equation, model or data in each example. Choose a template and palette to preview the same interactions in different styles.</p>
+<div class="demo-controls">
+<label>Template <select id="template-choice"></select></label>
+<label>Mode <select id="mode-choice"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Palette <select id="palette-choice"><option value="">Template default</option></select></label>
+</div>
+<nav class="demo-toc" id="toc" aria-label="Components"></nav>
+</div></header>
+<main class="wrap">
+<section class="sec" id="board"><h2>Whiteboard</h2>
+<p>Draw with the pen, highlighter or eraser. This scratch pad saves strokes in this browser.</p>
+<div id="demo-board"></div></section>
+
+<section class="sec" id="predict"><h2>Predict first</h2>
+<p>Sketch from left to right, then reveal the curve and compare the error and peak.</p>
+<div class="eq" data-tex="f(x)=x\,e^{-x/2}\quad\text{sketch it before you see it}"></div>
+<div id="demo-predict"></div></section>
+
+<section class="sec" id="contour"><h2>Contour map with gradient arrows</h2>
+<p>The arrows point downhill. Tap to measure the local slope, or switch on the whiteboard overlay to annotate the map.</p>
+<div class="eq" data-tex="f(x,y)=(x^2-1)^2+\tfrac12 y^2+\c4{c}\,xy+0.3x"></div>
+<div id="demo-contour"></div></section>
+
+<section class="sec" id="surf"><h2>3D surface</h2>
+<p>Drag the wireframe to rotate it. Adjust the vertical scale to see the shape of the surface.</p>
+<div id="demo-surf"></div></section>
+
+<section class="sec" id="slice"><h2>Slice tool</h2>
+<p>Move the slider to take a one-dimensional cut through the surface. The dashed curve marks the reference cut.</p>
+<div class="eq" data-tex="g(x)=f(x,\c1{y_0})"></div>
+<div id="demo-slice"></div></section>
+
+<section class="sec" id="taylor"><h2>Taylor approximation</h2>
+<p>Move the expansion point to see where the first- and second-order approximations follow the original curve.</p>
+<div class="eq" data-tex="f(x)\approx f(\c1{a})+f'(\c1{a})(x-\c1{a})+\tfrac12 f''(\c1{a})(x-\c1{a})^2"></div>
+<div id="demo-taylor"></div></section>
+
+<section class="sec" id="race"><h2>Step player, optimiser race and convergence</h2>
+<p>Tap a starting point. Play, pause or step through gradient descent, momentum and Newton's method. The lower plot tracks height against iteration.</p>
+<div id="demo-race"></div></section>
+
+<section class="sec" id="matrix"><h2>Matrix transformer</h2>
+<p>Edit the four entries to deform the grid and unit circle. The readout gives the determinant and real eigendirections.</p>
+<div id="demo-matrix"></div></section>
+
+<section class="sec" id="jac"><h2>Jacobian lens</h2>
+<p>Tap the mapped grid to compare the image of a small square with the local linear approximation.</p>
+<div class="eq" data-tex="F(x,y)=\big(x+\c1{k}\sin y,\;y+\c1{k}\sin x\big)"></div>
+<div class="eq" data-tex="J=\begin{pmatrix}1&\c1{k}\cos y\\ \c1{k}\cos x&1\end{pmatrix}"></div>
+<div id="demo-jac"></div></section>
+
+<section class="sec" id="clt"><h2>Sampling and the central limit theorem</h2>
+<p>Select a distribution and sample size, then draw sample means and compare the histogram with the normal curve.</p>
+<div class="eq" data-tex="\bar X_{\c1{n}}\;\approx\;\mathcal N\!\left(\mu,\ \sigma^2/\c1{n}\right)"></div>
+<div id="demo-clt"></div></section>
+
+<section class="sec" id="data"><h2>Paste your data</h2>
+<p>Paste one x, y pair per line. The example data illustrate the fitted line and its residuals.</p>
+<div id="demo-data"></div></section>
+
+<section class="sec" id="fitg"><h2>Fitting game</h2>
+<p>Adjust amplitude and frequency to match the noisy observations. Generate new data to try another fit.</p>
+<div class="eq" data-tex="y=\c1{A}\sin(\c2{\omega}x)"></div>
+<div id="demo-fitg"></div></section>
+
+<section class="sec" id="pend"><h2>Pendulum and phase space</h2>
+<p>Kick the pendulum and watch its phase trajectory. Change length and damping to see how the motion responds.</p>
+<div class="eq" data-tex="\ddot\theta=-\tfrac{g}{\c1{L}}\sin\theta-\c2{b}\,\dot\theta"></div>
+<div id="demo-pend"></div></section>
+
+<section class="sec" id="arr"><h2>Energy diagram and Arrhenius</h2>
+<p>Change the activation energy and temperature to see the fraction of molecules above the barrier on a log scale.</p>
+<div class="eq" data-tex="k=A\,e^{-\c1{E_a}/R\c2{T}}"></div>
+<div id="demo-arr"></div></section>
+
+<section class="sec" id="gas"><h2>Particle box</h2>
+<p>Particles start at identical speeds. Collisions spread their speeds into the two-dimensional Maxwell–Boltzmann distribution.</p>
+<div class="eq" data-tex="p(v)=\frac{v}{\sigma^2}e^{-v^2/2\sigma^2},\quad \sigma^2\propto \c1{T}"></div>
+<div id="demo-gas"></div></section>
+
+<section class="sec" id="hints"><h2>Hint ladder</h2>
+<p>Find the minimum of <span data-tex="f(x,y)=x^2+3y^2-2x"></span>. Reveal hints one at a time.</p>
+<div id="demo-hints"></div></section>
+
+<section class="sec" id="check"><h2>Checkpoint question</h2>
+<p>Use the eigenvalues to classify the stationary point.</p>
+<div id="demo-check"></div></section>
+
+<section class="sec" id="sandpit"><h2>Optimisation sandpit</h2>
+<p>Drop into a hidden terrain. Follow the downhill arrow and Hessian lens, then reveal the map and compare your position with the gold star.</p>
+<div id="demo-sandpit"></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="lab.js"></script>
+<script src="lab-components.js"></script>
+<script src="themes.js"></script>
+<script src="palettes.js"></script>
+<script>
+const templateChoice = document.getElementById('template-choice');
+const modeChoice = document.getElementById('mode-choice');
+const paletteChoice = document.getElementById('palette-choice');
+const theme = document.getElementById('theme');
+const palette = document.getElementById('palette');
+const width = LAB_T.length>99 ? 3 : 2;
+LAB_T.forEach(([name,,category],i)=>{
+  const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  templateChoice.add(new Option((i+1)+' · '+name,'themes/'+category+'/'+String(i+1).padStart(width,'0')+'-'+slug+'.css'));
+});
+LAB_PALETTES.forEach(({id,name})=>paletteChoice.add(new Option(name,id)));
+templateChoice.selectedIndex=1;
+paletteChoice.value='paul-tol-bright';
+function styleDemo(){
+  if(theme.getAttribute('href')!==templateChoice.value)theme.href=templateChoice.value;
+  if(paletteChoice.value){
+    const path='palettes/'+paletteChoice.value+'.css';
+    if(palette.getAttribute('href')!==path)palette.href=path;
+  }else palette.removeAttribute('href');
+  if(modeChoice.value)document.documentElement.dataset.theme=modeChoice.value;
+  else document.documentElement.removeAttribute('data-theme');
+  Lab.redraw();
+}
+for(const select of [templateChoice,modeChoice,paletteChoice])select.addEventListener('change',styleDemo);
+for(const section of document.querySelectorAll('main section')){
+  const link=document.createElement('a');
+  link.href='#'+section.id;
+  link.textContent=section.querySelector('h2').textContent;
+  document.getElementById('toc').append(link);
+}
+Lab.board('#demo-board',{storageKey:'lab-board'});
+Lab.reveal.predictCurve('#demo-predict',{f:x=>x*Math.exp(-x/2),x:[0,10],y:[-.2,1]});
+let coupling=.25;
+const f=(x,y)=>(x*x-1)**2+.5*y*y+coupling*x*y+.3*x;
+const grad=(x,y)=>[4*x*(x*x-1)+coupling*y+.3,y+coupling*x];
+Lab.contour('#demo-contour',{overlay:true,storageKey:'lab-overlay',onCoupling(value){coupling=value;Lab.redraw();}});
+Lab.surface3d('#demo-surf',{f});
+Lab.slice('#demo-slice',{f});
+Lab.taylor('#demo-taylor');
+Lab.optimizers('#demo-race',{f,grad,methods:['gd','momentum','newton']});
+Lab.matrix('#demo-matrix');
+Lab.jacobianLens('#demo-jac');
+Lab.clt('#demo-clt');
+Lab.dataFit('#demo-data');
+Lab.fitGame('#demo-fitg');
+Lab.pendulum('#demo-pend');
+Lab.arrhenius('#demo-arr');
+Lab.particles('#demo-gas');
+Lab.hints('#demo-hints');
+Lab.checkpoint('#demo-check');
+Lab.reveal.optimisationSandpit('#demo-sandpit');
+styleDemo();
+</script>
+</body>
+</html>

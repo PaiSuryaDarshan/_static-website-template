@@ -4,6 +4,8 @@
 >
 > **If you really care about making professional, high-quality websites, read [LEARN-WEB-DESIGN.md](LEARN-WEB-DESIGN.md) first.**
 
+Components are optional. Most pages should use few or none.
+
 Reusable look-and-feel for interactive science pages. A page writes only its content and a few `Lab.*` calls. The shared code handles sliders, plots and equations, and a theme file sets the style.
 
 ## Browse the templates
@@ -72,6 +74,10 @@ Add a palette by appending an entry with a unique slug, display name, source and
 
 ## Components
 
+Start with the one idea and the text that explains it. Zero components is often right.\
+Use an equation, slider, plot or interactive only when it teaches the reader something they need on this page.\
+Name the reason in the brief summary. Leave it out if the reason is missing.
+
 | What | How |
 |---|---|
 | Page shell | `.hero` > `.wrap`, sections `.sec`, layouts `.grid` / `.split`, boxes `.card` |
@@ -85,7 +91,7 @@ Add a palette by appending an entry with a unique slug, display name, source and
 
 ### Interactive library
 
-Load `lab-components.js` after `lab.js` and KaTeX. Open the [interactive component demo](components.html) to try the library. Components are optional. Use one when the reader is learning the exact thing it shows.
+Load `lab-components.js` after `lab.js` and KaTeX. Open the [interactive component demo](components.html) to try the library.
 
 Each call accepts an element or selector and returns `{redraw, destroy, state}`. Use `destroy()` to release its controls, observers, and animation loop. Change the template or palette by loading its stylesheet, then call `Lab.redraw()` when it loads.
 

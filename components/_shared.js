@@ -85,7 +85,7 @@ function mount(target,html) {
       root.remove();
     }};
   }
-  return {root,$,S,C,slider,api,cleanup:fn => cleanups.push(fn),listen,redraw};
+  return {root,$,S,C,slider,api,cleanup:fn => cleanups.push(fn),watchDraw:fn => draws.push(fn),listen,redraw};
 }
 
 function playLoop(element,tick,cleanup,delay = 0,start = true) {

@@ -43,6 +43,9 @@
 <section class="sec" id="example-hints"><h3>Hints</h3><div id="primitive-hints"></div></section>
 <section class="sec" id="example-checkpoint"><h3>Checkpoint</h3><div id="primitive-checkpoint"></div></section>
 </div>
+<section class="sec" id="wheels"><h3>Wheels</h3>
+<div class="lab-component"><div class="row" id="wheel-presets" role="group" aria-label="Wheel"></div></div>
+<div id="demo-wheels"></div></section>
 <div><h2>Presets</h2>
 <section class="sec" id="board"><h3>Whiteboard</h3>
 <p>Draw with the pen, highlighter or eraser. This scratch pad saves strokes in this browser.</p>
@@ -206,6 +209,24 @@ Lab.particles('#demo-gas');
 Lab.hints('#demo-hints',{hints:['Where is the slope zero? Set both partial derivatives to zero.','<span data-tex="f_x=2x-2=0,\\quad f_y=6y=0"></span>','The stationary point is (1,0). Both Hessian eigenvalues are positive, so it is a minimum.']});
 Lab.checkpoint('#demo-check',{question:'At a stationary point the Hessian eigenvalues are 3 and -2. What is the point?',choices:['A minimum','A maximum','A saddle point','Not enough information'],answer:2,explanation:'Positive and negative curvature in different directions makes a saddle.'});
 Lab.reveal.optimisationSandpit('#demo-sandpit');
+
+const wheelChoices=[
+  ['4MAT','fourmat'],['Deep spiral','deepSpiral'],['Deep dive','deepDive'],['Warm up, then deep dive','warmUpDeepDive'],
+];
+const wheelButtons=document.getElementById('wheel-presets');
+let lessonWheel;
+for(const [index,[label,preset]] of wheelChoices.entries()){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=label;button.setAttribute('aria-pressed',String(index===0));
+  button.onclick=()=>{
+    const {split,showPath,track}=lessonWheel.state;
+    lessonWheel.destroy();
+    lessonWheel=Lab.wheel[preset]('#demo-wheels',{split,showPath,track});
+    Array.from(wheelButtons.children).forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  };
+  wheelButtons.append(button);
+}
+lessonWheel=Lab.wheel('#demo-wheels');
 styleDemo();
 </script>
 </body>

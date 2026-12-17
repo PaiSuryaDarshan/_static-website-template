@@ -168,3 +168,28 @@ html[data-layout=columns] .callout{
 .board-overlay[aria-disabled=true]{pointer-events:none}
 
 .lab-component .field-scale{display:inline-block;width:5em;height:.75em;vertical-align:middle;border:1px solid var(--tk)}
+
+/* A wheel uses the host palette directly, including after stylesheet changes. */
+.lab-wheel svg{display:block;width:100%;max-width:420px;margin:6px auto}
+.lab-wheel svg text{fill:var(--ink);font:500 13px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.lab-wheel svg .wheel-small{font-size:11px}
+.lab-wheel .wheel-cell,.lab-wheel .wheel-centre{cursor:pointer;outline:none}
+.lab-wheel .wheel-cell path{fill:color-mix(in srgb,var(--wheel-accent) 32%,var(--bg));stroke:var(--wheel-accent)}
+.lab-wheel .wheel-half path{fill:color-mix(in srgb,var(--wheel-accent) 15%,var(--bg))}
+.lab-wheel .wheel-cell[aria-pressed=true] path{fill:var(--wheel-accent)}
+.lab-wheel .wheel-cell[aria-pressed=true] text{fill:var(--wheel-on-accent)}
+.lab-wheel .wheel-centre circle{fill:var(--pn);stroke:var(--tk)}
+.lab-wheel .wheel-cell:focus-visible path,.lab-wheel .wheel-centre:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.lab-wheel .wheel-route{pointer-events:none}
+.lab-wheel .wheel-route path{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:.72}
+.lab-wheel .wheel-route circle{fill:var(--ink)}
+.lab-wheel .wheel-route text{fill:var(--bg);font-size:10px}
+.lab-wheel .wheel-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.lab-wheel .wheel-key i{display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px}
+.lab-wheel .wheel-scene{background:var(--pn);padding:8px 12px;max-width:none}
+.lab-wheel .wheel-card{border-top:1px solid var(--tk);padding-block:12px;overflow-wrap:anywhere}
+.lab-wheel .wheel-card p{margin:0}
+.lab-wheel .wheel-card h3{margin-block:4px 6px}
+.lab-wheel .wheel-meta{font-size:13px}
+.lab-wheel .katex-display{overflow-x:auto;overflow-y:hidden}
+.lab-wheel [hidden]{display:none}

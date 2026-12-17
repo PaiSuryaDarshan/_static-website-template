@@ -130,6 +130,23 @@ Use `Lab.presets` for the named presets below. The existing v3.0.0 names remain 
 
 Add general tools in `components/` and subject examples in `components/presets/`. Run `node tools/build-components.js` to regenerate the bundle.
 
+### Wheels
+
+Use a wheel when the learner needs to follow or compare a sequence of ideas. It is a planning and teaching tool. Rule zero applies.
+
+`Lab.wheel('#lesson')` opens the default 4MAT lesson. The other presets share one set of three rings with different paths.
+
+| Call | Path |
+| --- | --- |
+| `Lab.wheel.fourmat('#lesson', {lesson})` | Clockwise in the fixed eight-step order |
+| `Lab.wheel.deepSpiral('#lesson', {levels, lesson, centre})` | Ring by ring |
+| `Lab.wheel.deepDive('#lesson', {levels, lesson, centre})` | Quadrant by quadrant |
+| `Lab.wheel.warmUpDeepDive('#lesson', {levels, lesson, centre})` | Full outer ring, then quadrants through the inner rings |
+
+Create a wheel with `Lab.wheel(selector, {rings, split, path, steps, centre, tracks})`. List rings from outermost to innermost. Each ring accepts `{name, short, text, sectors}` with one band or four quadrants. Each sector accepts `{name, short, text, halves, examples}`. Each half accepts `{mode, name, text, examples}`. Use `split: true`, `'outer'`, or `false`. Set `path` to `'clockwise'`, `'spiral'`, `'dive'`, `'warm'`, or `null`. Supply `steps` as an array of names to override the route. Use `centre: {title, text}` for a central question.
+
+To change the lesson, pass `{lesson: {quarters, tracks}}` to a preset. Each track can provide `button`, `context`, `sceneButton`, `scene`, and `question`. List a cell's examples in track order. With KaTeX loaded, use `\\(...\\)` for inline formulas and `$$...$$` for display formulas.
+
 #### Make your own reveal
 
 The domain callbacks receive canvas coordinates and drawing helpers. `probe(point, truth, state)` returns `{draw(ctx, coordinates, state), text}`. Action descriptors take `{label, run(state, addProbe, redraw)}` and may provide `key` and `enabled(state)`. `score(state, truth)` returns `{title, text, rows}`, where `rows` is a label-to-value object. With focus in the puzzle, press **R** for Reveal or **N** for New puzzle.

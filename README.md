@@ -147,6 +147,14 @@ Create a wheel with `Lab.wheel(selector, {rings, split, path, steps, centre, tra
 
 To change the lesson, pass `{lesson: {quarters, tracks}}` to a preset. Each track can provide `button`, `context`, `sceneButton`, `scene`, and `question`. List a cell's examples in track order. With KaTeX loaded, use `\\(...\\)` for inline formulas and `$$...$$` for display formulas.
 
+### Bowl
+
+Use `Lab.bowl.deepSpiralBowl('#lesson')` when the learner needs to see how a sequence of ideas leads to a central question. The demo follows how the Gini coefficient describes the concentration of atomic reactivity.
+
+Use `Lab.bowl(selector, options)` for other subjects. Pass `quadrants` in clockwise order, `rings` from outer to inner, and `cells[ring][quadrant]` as a text string or a `{title, text}` object. Set `core: {title, text}` for the final card. Use `tilt` (15–90°), `depth` (40–260), `azimuth` and `showPath` to set the initial view.
+
+Use Previous and Next step to read the cells in sequence. Top view and 3D view change the projection. Drag sideways to turn it or use Tilt to change the viewing angle. The bowl takes its four colours from the active palette and supports the same KaTeX notation as the wheels.
+
 #### Make your own reveal
 
 The domain callbacks receive canvas coordinates and drawing helpers. `probe(point, truth, state)` returns `{draw(ctx, coordinates, state), text}`. Action descriptors take `{label, run(state, addProbe, redraw)}` and may provide `key` and `enabled(state)`. `score(state, truth)` returns `{title, text, rows}`, where `rows` is a label-to-value object. With focus in the puzzle, press **R** for Reveal or **N** for New puzzle.

@@ -193,3 +193,15 @@ html[data-layout=columns] .callout{
 .lab-wheel .wheel-meta{font-size:13px}
 .lab-wheel .katex-display{overflow-x:auto;overflow-y:hidden}
 .lab-wheel [hidden]{display:none}
+
+/* Keep the full orthographic drawing in view on narrow screens. */
+.lab-bowl canvas{margin-inline:auto;max-width:480px;aspect-ratio:340 / 400;height:auto;touch-action:pan-y;cursor:grab}
+.lab-bowl canvas:active{cursor:grabbing}
+.lab-bowl .row button{min-width:44px}
+.lab-bowl .bowl-sliders{display:flex;flex-wrap:wrap;gap:4px 22px}
+.lab-bowl .bowl-sliders label{display:grid;grid-template-columns:auto minmax(80px,1fr) 3ch;align-items:center;gap:8px;flex:1 1 190px}
+.lab-bowl input[type=range]{width:100%;height:44px;margin:0}
+.lab-bowl output{text-align:right;font-variant-numeric:tabular-nums}
+.lab-bowl .bowl-card{border-top:1px solid var(--tk);padding-top:8px}
+.lab-bowl .bowl-card p,.lab-bowl .bowl-card h4{margin:0 0 5px}
+.lab-bowl .katex-display{overflow-x:auto;overflow-y:hidden}

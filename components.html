@@ -46,6 +46,9 @@
 <section class="sec" id="wheels"><h3>Wheels</h3>
 <div class="lab-component"><div class="row" id="wheel-presets" role="group" aria-label="Wheel"></div></div>
 <div id="demo-wheels"></div></section>
+<section class="sec" id="bowl"><h3>Bowl</h3>
+<p>Follow the spiral to see how atomic reactivity can be measured, compared and interpreted.</p>
+<div id="demo-bowl"></div></section>
 <div><h2>Presets</h2>
 <section class="sec" id="board"><h3>Whiteboard</h3>
 <p>Draw with the pen, highlighter or eraser. This scratch pad saves strokes in this browser.</p>
@@ -227,6 +230,7 @@ for(const [index,[label,preset]] of wheelChoices.entries()){
   wheelButtons.append(button);
 }
 lessonWheel=Lab.wheel('#demo-wheels');
+Lab.bowl.deepSpiralBowl('#demo-bowl');
 styleDemo();
 </script>
 </body>

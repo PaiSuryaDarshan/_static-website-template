@@ -1,6 +1,6 @@
 {
   "name": "pai-lab-ui",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Tiny component library for interactive science explainers: KaTeX equations with colour-matched sliders, live canvas plots, callouts and worked examples.",
   "main": "lab.js",
   "style": "lab.css",

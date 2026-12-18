@@ -1,12 +1,14 @@
 Lab.wheel = (target, config = {}) => {
   if (!config.rings) return Lab.wheel.fourmat(target, config);
-  const {root,$,api,listen,watchDraw}=mount(target,
-    '<div class="row"><button id="split">Split L/R</button><button id="path">Path</button></div><p id="description" class="wheel-meta"></p><div class="row" id="scenes" role="group" aria-label="Scene"></div><p class="wheel-scene" id="scene"></p><div class="wheel-key" id="legend"></div><svg id="wheel" viewBox="0 0 340 340" role="group" aria-label="Lesson wheel"></svg><div class="wheel-card" aria-live="polite"><p class="wheel-meta" id="step"></p><h3 id="title"></h3><p id="text"></p><div id="example" hidden><div class="row" id="tracks" role="group" aria-label="Examples"></div><p class="wheel-meta" id="context"></p><div id="exampleText"></div></div></div>');
+  const {root,$,api,listen,watchDraw,cleanup}=mount(target,
+    '<div class="row"><button id="split">Split L/R</button><button id="path">Path</button><button id="view" type="button">2D / 3D</button><button id="previous" type="button">Previous</button><button id="next" type="button">Next step</button></div><p id="description" class="wheel-meta"></p><div class="row" id="scenes" role="group" aria-label="Scene"></div><p class="wheel-scene" id="scene"></p><div class="wheel-key" id="legend"></div><div id="bowl-view" hidden></div><svg id="wheel" viewBox="0 0 340 340" role="group" aria-label="Lesson wheel"></svg><div class="wheel-card" aria-live="polite"><p class="wheel-meta" id="step"></p><h3 id="title"></h3><p id="text"></p><div id="example" hidden><div class="row" id="tracks" role="group" aria-label="Examples"></div><p class="wheel-meta" id="context"></p><div id="exampleText"></div></div></div>');
   root.classList.add('lab-wheel');
   const {rings,tracks=[],steps,centre,path=null,name='Wheel'}=config;
   const state={split:config.split ?? true,showPath:config.showPath ?? !!path,track:config.track ?? 0,
-    selected:null,open:null,order:[]};
+    view:config.view==='3d'?'3d':'2d',selected:null,open:null,order:[]};
   const svg=$('wheel');
+  let bowl;
+  cleanup(()=>bowl?.destroy());
   const namespace='http://www.w3.org/2000/svg', markerId='wheel-arrow-'+(++serial);
   const center=170, inner=34, outer=165;
   const rgb=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
@@ -67,7 +69,7 @@ Lab.wheel = (target, config = {}) => {
     if (!focusId && svg.contains(document.activeElement)) focusId=document.activeElement.dataset.id;
     state.order=pathOrder();
     const numbers=new Map(state.order.map((id,i)=>[id,i+1]));
-    const locations=new Map();
+    const locations=new Map(),polar=new Map(),bowlCells=[];
     const palette=Array.from({length:4},(_,i)=>contrast(col('c'+(i+1))));
     const nodes=[];
     const defs=item('defs'),marker=item('marker',{id:markerId,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:7,markerHeight:7,orient:'auto'});
@@ -85,6 +87,8 @@ Lab.wheel = (target, config = {}) => {
       g.append(item('path',{d:arc(lo,hi,from,to)}));
       const small=half&&ri>0;
       const number=numbers.get(id);
+      bowlCells.push({id,lo,hi,from,to,title,subtitle,half,small,number,
+        point:[(lo+hi)/2,(from+to)/2],color:'c'+(color+1),onColor:palette[color]});
       if(!small||!state.showPath){
         g.append(item('text',{x:middle[0],y:middle[1]+(subtitle&&!small?-2:4)},small?(number ?? title):title));
         if(subtitle&&!small)g.append(item('text',{class:'wheel-small',x:middle[0],y:middle[1]+14},subtitle));
@@ -95,7 +99,11 @@ Lab.wheel = (target, config = {}) => {
       const {ring,ri,sector,si,id}=group,span=360/ring.sectors.length,from=si*span,mid=from+span/2,to=from+span;
       const r=(edges[ri]+edges[ri+1])/2;
       locations.set(id,point(r,mid));
-      if(splits(ri,sector))sector.halves.forEach((half,hi)=>locations.set(id+'-'+hi,point(r,from+span*(hi+.5)/2)));
+      polar.set(id,[r,mid]);
+      if(splits(ri,sector))sector.halves.forEach((half,hi)=>{
+        const angle=from+span*(hi+.5)/2,key=id+'-'+hi;
+        locations.set(key,point(r,angle));polar.set(key,[r,angle]);
+      });
       if(splits(ri,sector)&&state.open===id){
         sector.halves.forEach((entry,hi)=>cell(group,id+'-'+hi,hi?mid:from,hi?to:mid,
           (entry.mode==='L'?'Left':'Right')+' half, '+entry.name,entry.mode,entry.name,true));
@@ -105,6 +113,7 @@ Lab.wheel = (target, config = {}) => {
     const core=item('g',{class:'wheel-centre','data-id':'centre',role:'button',tabindex:'0','aria-label':'Centre','aria-pressed':String(state.selected==='centre')});
     core.append(item('circle',{cx:center,cy:center,r:inner-2}),item('text',{x:center,y:center+4},centerLabel));
     nodes.push(core);
+    bowlCells.push({id:'centre',lo:0,hi:inner-2,from:0,to:360,title:centerLabel,point:[0,0]});
     if(state.showPath&&path){
       const route=state.order.map(id=>locations.get(id));
       if(centre&&path!=='clockwise')route.push([center,center]);
@@ -125,7 +134,16 @@ Lab.wheel = (target, config = {}) => {
       nodes.push(overlay);
     }
     svg.replaceChildren(...nodes);
-    if(focusId)svg.querySelector('[data-id="'+focusId+'"]')?.focus({preventScroll:true});
+    if(state.view==='3d'){
+      bowl ??= bowlView($('bowl-view'),config,choose,id=>choose(id,true));
+      const route=state.order.map(id=>({id,point:polar.get(id),small:id.split('-').length===3&&lookup(id).group.ri>0}));
+      if(centre&&path!=='clockwise')route.push({id:'centre',point:[0,0]});
+      bowl.setModel({outer,cells:bowlCells,route:path?route:[],showPath:state.showPath,selected:state.selected});
+    }
+    const index=state.order.indexOf(state.selected);
+    $('previous').disabled=!state.selected||(index===0);
+    $('next').disabled=state.selected==='centre';
+    if(focusId&&state.view==='2d')svg.querySelector('[data-id="'+focusId+'"]')?.focus({preventScroll:true});
   }
   const putMath=(element,text='')=>{
     element.replaceChildren();
@@ -154,7 +172,7 @@ Lab.wheel = (target, config = {}) => {
       const number=state.order.indexOf(state.selected)+1;
       meta=number?'Step '+number+' of '+state.order.length:'Open quarter'+level+'. Now tap L or R.';
       if(number)meta+=(Number.isInteger(hi)?' · '+sector.name+' · '+(entry.mode==='L'?'Left':'Right')+' half':'')+level;
-      title=Number.isInteger(hi)?entry.name:[entry.name,entry.short].filter(Boolean).join(rings.length>1?' · ':' ');
+      title=entry.cardTitle ?? (Number.isInteger(hi)?entry.name:[entry.name,entry.short].filter(Boolean).join(rings.length>1?' · ':' '));
       text=entry.text ?? ring.text ?? '';
       if(entry.examples?.length){
         $('example').hidden=false;
@@ -164,10 +182,15 @@ Lab.wheel = (target, config = {}) => {
     }
     $('step').textContent=meta;$('title').textContent=title;putMath($('text'),text);
   }
-  function choose(id){
+  function choose(id,playing=false){
+    if(!playing)bowl?.pause();
     const quarter=id!=='centre'&&id.split('-').length===2;
     state.selected=id;
-    if(quarter)state.open=id;else state.track=0;
+    if(quarter)state.open=id;
+    else {
+      state.track=0;
+      if(id!=='centre')state.open=id.split('-').slice(0,2).join('-');
+    }
     const focus=quarter&&splits(lookup(id).group.ri,lookup(id).group.sector)?id+'-0':id;
     draw(focus);sync();
   }
@@ -185,9 +208,32 @@ Lab.wheel = (target, config = {}) => {
     $('split').textContent='Split L/R: '+(state.split===true?'all rings':state.split==='outer'?'outer ring only':'off');
     $('path').textContent='Path: '+(state.showPath?'shown':'hidden');
     $('path').setAttribute('aria-pressed',String(state.showPath));
+    $('view').setAttribute('aria-pressed',String(state.view==='3d'));
+    $('view').setAttribute('aria-label','2D / 3D. Current view '+state.view.toUpperCase());
+    svg.toggleAttribute('hidden',state.view==='3d');
+    if(state.view==='3d')svg.setAttribute('aria-hidden','true');
+    else svg.removeAttribute('aria-hidden');
+    $('bowl-view').hidden=state.view!=='3d';
   }
-  $('split').onclick=()=>{state.split=state.split===true?'outer':state.split==='outer'?false:true;state.open=state.selected=null;toggles();draw();sync();};
+  $('split').onclick=()=>{bowl?.pause();state.split=state.split===true?'outer':state.split==='outer'?false:true;state.open=state.selected=null;toggles();draw();sync();};
   $('path').onclick=()=>{state.showPath=!state.showPath;toggles();draw();};
+  $('view').onclick=()=>{
+    bowl?.pause();
+    state.view=state.view==='2d'?'3d':'2d';
+    toggles();draw();
+  };
+  function stepBy(direction){
+    const route=[...state.order,'centre'];
+    const current=route.indexOf(state.selected);
+    if(current<0&&state.selected&&state.selected!=='centre'){
+      const first=route.indexOf(state.selected+'-0');
+      if(first>=0){choose(route[Math.max(0,first+(direction<0?-1:0))]);return;}
+    }
+    const next=Math.max(0,Math.min(route.length-1,current+direction));
+    if(route[next]!==state.selected)choose(route[next]);
+  }
+  $('previous').onclick=()=>stepBy(-1);
+  $('next').onclick=()=>stepBy(1);
   $('path').hidden=!path;
   $('description').textContent=config.description || '';
   listen(svg,'click',event=>{const g=event.target.closest('[data-id]');if(g)choose(g.dataset.id);});

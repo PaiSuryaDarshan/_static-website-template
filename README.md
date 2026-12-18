@@ -147,13 +147,9 @@ Create a wheel with `Lab.wheel(selector, {rings, split, path, steps, centre, tra
 
 To change the lesson, pass `{lesson: {quarters, tracks}}` to a preset. Each track can provide `button`, `context`, `sceneButton`, `scene`, and `question`. List a cell's examples in track order. With KaTeX loaded, use `\\(...\\)` for inline formulas and `$$...$$` for display formulas.
 
-### Bowl
+**2D / 3D** switches between a flat wheel and an orthographic bowl with the same lesson, selection and example track. Previous and Next step work in both views. In 3D, drag to turn the bowl or use Top view, 3D view, Tilt and Depth. Play the path follows the active preset and split setting across the surface.
 
-Use `Lab.bowl.deepSpiralBowl('#lesson')` when the learner needs to see how a sequence of ideas leads to a central question. The demo follows how the Gini coefficient describes the concentration of atomic reactivity.
-
-Use `Lab.bowl(selector, options)` for other subjects. Pass `quadrants` in clockwise order, `rings` from outer to inner, and `cells[ring][quadrant]` as a text string or a `{title, text}` object. Set `core: {title, text}` for the final card. Use `tilt` (15–90°), `depth` (40–260), `azimuth` and `showPath` to set the initial view.
-
-Use Previous and Next step to read the cells in sequence. Top view and 3D view change the projection. Drag sideways to turn it or use Tilt to change the viewing angle. The bowl takes its four colours from the active palette and supports the same KaTeX notation as the wheels.
+Use `{view: '3d'}` on `Lab.wheel` or any preset to open in 3D. The default is `view: '2d'`. The compatibility call `Lab.bowl.deepSpiralBowl('#lesson')` opens the default deep spiral lesson in 3D.
 
 #### Make your own reveal
 

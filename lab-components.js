@@ -392,115 +392,94 @@ Lab.reveal = (target,options = {}) => {
 };
 
 // components/bowl.js
-Lab.bowl = (target, options = {}) => {
+// Surface renderer shared by the wheel and the standalone bowl.
+function bowlView(target, options, onPick, onStep) {
   const {$,root,api,watchDraw,listen,cleanup}=mount(target,[
     '<div class="row"><button id="top">Top view</button><button id="angled">3D view</button>',
-    '<button id="previous">Previous</button><button id="next">Next step</button>',
-    '<button id="play">Play the path</button><button id="path">Hide path</button></div>',
+    '<button id="play">Play the path</button></div>',
     '<div class="sliders bowl-sliders">',
     '<label>Tilt <input id="tilt" type="range" min="15" max="90" step="1"><output id="tiltValue"></output></label>',
     '<label>Depth <input id="depth" type="range" min="40" max="260" step="1"><output id="depthValue"></output></label></div>',
     '<canvas id="bowl" width="340" height="400" role="img"></canvas>',
-    '<div class="bowl-card"><p id="step" aria-live="polite"></p><h4 id="title"></h4><div id="text"></div></div>',
   ].join(''));
   root.classList.add('lab-bowl');
-  const canvas=$('bowl');
-  canvas.setAttribute('aria-label',options.label || 'Lesson bowl. Use Previous and Next step to read each cell.');
-  const ctx=canvas.getContext('2d');
-  const quadrantNames=options.quadrants || ['Why?','What?','How?','What if?'];
-  const ringNames=options.rings || ['Feel it','Say it','Use it'];
-  const core=options.core || {title:'Core',text:''};
-  const cells=options.cells || [];
+  const canvas=$('bowl'),ctx=canvas.getContext('2d');
+  canvas.setAttribute('aria-label',options.label || 'Lesson bowl. Use Previous and Next step to select a cell.');
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-  const state={tilt:clamp(options.tilt ?? 42,15,90),depth:clamp(options.depth ?? 190,40,260),
-    azimuth:options.azimuth ?? 0,showPath:options.showPath ?? true,step:0,progress:0,playing:false};
+  const initialTilt=clamp(options.tilt ?? 42,15,90);
+  const state={tilt:initialTilt,depth:clamp(options.depth ?? 190,40,260),azimuth:options.azimuth ?? 0,
+    progress:0,playing:false};
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const edges=[150,112,74,36],centres=[131,93,55],rad=Math.PI/180;
-  const patches=[],visible=[];
-  let scale=1,frame=0,last=0,transition=null,gesture=null,palette;
-  const sample=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+  const rad=Math.PI/180;
+  const visible=[];
+  let model,mesh=[],scale=1,frame=0,last=0,transition=null,gesture=null;
 
-  // Keep the mesh in surface coordinates so hit testing uses the same projected patches as drawing.
-  function addPatches(step,inner,outer,start,end,radialCount,angularCount) {
-    for(let i=0;i<radialCount;i++)for(let j=0;j<angularCount;j++){
-      const r0=inner+(outer-inner)*i/radialCount,r1=inner+(outer-inner)*(i+1)/radialCount;
-      const a0=start+(end-start)*j/angularCount,a1=start+(end-start)*(j+1)/angularCount;
-      patches.push({step,r:(r0+r1)/2,t:(a0+a1)/2,corners:[[r0,a0],[r1,a0],[r1,a1],[r0,a1]]});
-    }
+  function makeMesh(cells){
+    return cells.flatMap(cell=>{
+      const patches=[];
+      const radialCount=4,angularCount=Math.max(4,Math.ceil((cell.to-cell.from)/6));
+      for(let i=0;i<radialCount;i++)for(let j=0;j<angularCount;j++){
+        const lo=cell.lo+(cell.hi-cell.lo)*i/radialCount,hi=cell.lo+(cell.hi-cell.lo)*(i+1)/radialCount;
+        const from=cell.from+(cell.to-cell.from)*j/angularCount,to=cell.from+(cell.to-cell.from)*(j+1)/angularCount;
+        patches.push({cell,r:(lo+hi)/2,t:(from+to)/2,corners:[[lo,from],[hi,from],[hi,to],[lo,to]]});
+      }
+      return patches;
+    });
   }
-  for(let ring=0;ring<3;ring++)for(let quarter=0;quarter<4;quarter++){
-    addPatches(ring*4+quarter,edges[ring+1],edges[ring],quarter*90,(quarter+1)*90,4,15);
-  }
-  addPatches(12,0,36,0,360,4,60);
 
   function projection() {
-    const sine=Math.sin(state.tilt*rad),cosine=state.tilt===90?0:Math.cos(state.tilt*rad);
-    const project=(r,t,rim=false)=>{
-      const a=(t+state.azimuth)*rad,z=rim?0:-state.depth*(1-(r/150)**2);
-      return [170+r*Math.sin(a),200-(r*Math.cos(a)*sine+(z+state.depth/2)*cosine)];
+    const top=state.tilt===90, sine=Math.sin(state.tilt*rad),cosine=top?0:Math.cos(state.tilt*rad);
+    const mid=170+30*clamp((90-state.tilt)/48,0,1);
+    const project=(r,t)=>{
+      const angle=(t+state.azimuth)*rad,z=-state.depth*(1-(r/model.outer)**2);
+      return [170+r*Math.sin(angle),mid-(r*Math.cos(angle)*sine+(z+state.depth/2)*cosine)];
     };
-    const facing=(r,t)=>2*state.depth*r/22500*Math.cos((t+state.azimuth)*rad)*cosine+sine>0;
+    const facing=(r,t)=>2*state.depth*r/model.outer**2*Math.cos((t+state.azimuth)*rad)*cosine+sine>0;
     return {project,facing};
   }
 
-  function colors() {
-    const values=['ink','pn','tk','c1','c2','c3','c4'].map(col);
-    if(palette?.key===values.join())return palette;
-    const rgb=color=>{
-      sample.fillStyle=color;sample.fillRect(0,0,1,1);
-      return Array.from(sample.getImageData(0,0,1,1).data).slice(0,3);
-    };
-    const luminance=channels=>channels.reduce((sum,v,i)=>{
-      v/=255;return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
-    },0);
-    const [ink,panel,border,...accents]=values,base=rgb(panel);
-    const groups=accents.map(color=>{
-      const channels=rgb(color);
-      return {color,text:luminance(channels)>.179?'#000':'#fff',
-        mixes:[.26,.36,.46].map(amount=>'rgb('+channels.map((v,i)=>Math.round(v*amount+base[i]*(1-amount))).join(',')+')')};
-    });
-    palette={key:values.join(),ink,panel,border,groups};
-    return palette;
-  }
-
-  function pathPosition(t,project) {
-    if(t>11)return project(55*(12-t),315);
-    const i=Math.min(10,Math.floor(t)),f=t-i,r0=centres[Math.floor(i/4)],r1=centres[Math.floor((i+1)/4)];
-    return project(r0+(r1-r0)*f,45+90*t);
+  function routePoint(progress,project){
+    const route=model.route;
+    if(route.length===1)return project(...route[0].point);
+    const i=Math.min(route.length-2,Math.floor(progress)),f=progress-i;
+    const [[r0,a0],[r1,a1]]=[route[i].point,route[i+1].point];
+    // Interpolate on the bowl in polar coordinates. The final descent keeps its angle.
+    const turn=r1===0?0:((a1-a0+540)%360)-180;
+    return project(r0+(r1-r0)*f,a0+turn*f);
   }
 
   function render() {
     const width=canvas.clientWidth;
-    if(!width)return;
-    const ratio=devicePixelRatio || 1;
+    if(!model||!width)return;
+    const ratio=devicePixelRatio || 1, height=state.tilt===90?340:400;
     scale=width/340;
-    const pixelWidth=Math.round(width*ratio),pixelHeight=Math.round(width*400/340*ratio);
-    if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){canvas.width=pixelWidth;canvas.height=pixelHeight;}
-    ctx.setTransform(pixelWidth/340,0,0,pixelHeight/400,0,0);
-    ctx.clearRect(0,0,340,400);
-    const {project,facing}=projection(),{ink,panel,border,groups}=colors();
+    const pixelWidth=Math.round(width*ratio),pixelHeight=Math.round(width*height/340*ratio);
+    if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){
+      canvas.style.aspectRatio='340 / '+height;
+      canvas.width=pixelWidth;canvas.height=pixelHeight;
+    }
+    ctx.setTransform(pixelWidth/340,0,0,pixelHeight/height,0,0);
+    ctx.clearRect(0,0,340,height);
+    const {project,facing}=projection(),ink=col('ink'),panel=col('pn');
     const wall=[];
     visible.length=0;
-    const patchStyle=step=>{
-      if(step===12)return state.step===12?ink:panel;
-      const group=groups[step%4];
-      return state.step===step?group.color:group.mixes[Math.floor(step/4)];
-    };
-    function paintPatch({step,polygon}){
+    const colors=new Map(model.cells.map(cell=>[cell.id,cell.color
+      ?model.selected===cell.id?col(cell.color):'color-mix(in srgb, '+col(cell.color)+' '+(cell.half?15:32)+'%, '+col('bg')+')'
+      :model.selected===cell.id?ink:panel]));
+    function paintPatch({cell,polygon}){
       ctx.beginPath();ctx.moveTo(...polygon[0]);
       for(const point of polygon.slice(1))ctx.lineTo(...point);
       ctx.closePath();
-      ctx.fillStyle=ctx.strokeStyle=patchStyle(step);
+      ctx.fillStyle=ctx.strokeStyle=colors.get(cell.id);
       ctx.lineWidth=.65;ctx.fill();ctx.stroke();
     }
-    for(const patch of patches){
-      const projected={step:patch.step,polygon:patch.corners.map(([r,t])=>project(r,t))};
+    for(const patch of mesh){
+      const projected={cell:patch.cell,polygon:patch.corners.map(([r,t])=>project(r,t))};
       (facing(patch.r,patch.t)?visible:wall).push(projected);
     }
     visible.forEach(paintPatch);
-    // Borders stop at the facing boundary. The translucent front wall is drawn separately.
-    function borderCurve(points){
-      ctx.strokeStyle=border;ctx.lineWidth=.95;ctx.beginPath();
+    function border(points,color){
+      ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();
       let active=false;
       for(const [r,t] of points){
         if(!facing(r,t)){active=false;continue;}
@@ -509,99 +488,81 @@ Lab.bowl = (target, options = {}) => {
       }
       ctx.stroke();
     }
-    edges.forEach(r=>borderCurve(Array.from({length:121},(_,i)=>[r,i*3])));
-    for(let q=0;q<4;q++)borderCurve(Array.from({length:31},(_,i)=>[36+114*i/30,q*90]));
-    const text=(label,x,y,color,size=12,bold=false)=>{
-      ctx.fillStyle=color;ctx.font=(bold?'600 ':'')+size+'px system-ui, sans-serif';
+    const text=(label,x,y,color,size=13)=>{
+      ctx.fillStyle=color;ctx.font='500 '+size+'px system-ui, sans-serif';
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,y);
     };
-    for(let step=0;step<12;step++){
-      const ring=Math.floor(step/4),quarter=step%4;
-      const [x,y]=pathPosition(step,project);
-      text(ringNames[ring],x,y-(state.showPath?15:0),state.step===step?groups[quarter].text:ink,11);
+    for(const cell of model.cells){
+      const {lo,hi,from,to}=cell,color=cell.color?col(cell.color):col('tk');
+      const divisions=Math.ceil((to-from)/3);
+      const arc=r=>Array.from({length:divisions+1},(_,i)=>[r,from+(to-from)*i/divisions]);
+      if(lo)border(arc(lo),color);
+      border(arc(hi),color);
+      if(to-from<360)for(const angle of [from,to])border(Array.from({length:17},(_,i)=>[lo+(hi-lo)*i/16,angle]),color);
+      const [x,y]=project(...cell.point);
+      const selected=model.selected===cell.id;
+      const labelColor=selected?(cell.color?cell.onColor:panel):ink;
+      if(cell.small&&model.showPath)continue;
+      text(cell.small?(cell.number ?? cell.title):cell.title,x,y+(cell.subtitle&&!cell.small?-2:4),labelColor);
+      if(cell.subtitle&&!cell.small)text(cell.subtitle,x,y+14,labelColor,11);
     }
-    const [cx,cy]=project(0,315);
-    text(options.coreLabel || 'Core',cx,cy-(state.showPath?14:0),state.step===12?panel:ink,12,true);
-    if(state.showPath){
-      const route=Array.from({length:241},(_,i)=>pathPosition(i/20,project));
-      line(ctx,route,ink,1.35);
-      const [x,y]=pathPosition(.5,project),[ax,ay]=pathPosition(.49,project),[bx,by]=pathPosition(.51,project);
-      const angle=Math.atan2(by-ay,bx-ax),head=6;
-      ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(x,y);
-      ctx.lineTo(x-head*Math.cos(angle-.47),y-head*Math.sin(angle-.47));
-      ctx.lineTo(x-head*Math.cos(angle+.47),y-head*Math.sin(angle+.47));
-      ctx.closePath();ctx.fill();
-      for(let step=0;step<12;step++){
-        const [sx,sy]=pathPosition(step,project);
-        dot(ctx,sx,sy,ink,8);
-        if(step)dot(ctx,sx,sy,panel,6.7);
-        text(String(step+1),sx,sy,step?ink:panel,9,true);
+    if(model.showPath&&model.route.length){
+      const count=(model.route.length-1)*20;
+      const points=Array.from({length:count+1},(_,i)=>routePoint(i/20,project));
+      line(ctx,points,ink,1.35);
+      if(count){
+        const [x,y]=routePoint(.5,project),[ax,ay]=routePoint(.49,project),[bx,by]=routePoint(.51,project);
+        const angle=Math.atan2(by-ay,bx-ax),head=6;
+        ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(x,y);
+        ctx.lineTo(x-head*Math.cos(angle-.47),y-head*Math.sin(angle-.47));
+        ctx.lineTo(x-head*Math.cos(angle+.47),y-head*Math.sin(angle+.47));
+        ctx.closePath();ctx.fill();
       }
-      dot(ctx,cx,cy,state.step===12?panel:ink,3.5);
+      dot(ctx,...points[0],ink,5);
+      for(const [i,stop] of model.route.entries()){
+        if(stop.id==='centre'){dot(ctx,...project(...stop.point),ink,3.5);continue;}
+        const [x,y]=project(...stop.point),px=stop.small?x:x+9,py=stop.small?y:y-13;
+        dot(ctx,px,py,ink,7);text(String(i+1),px,py+.5,col('bg'),10);
+      }
     }
     ctx.save();ctx.globalAlpha=.16;wall.forEach(paintPatch);ctx.restore();
-    if(state.showPath){
-      const [mx,my]=pathPosition(motion.matches?state.step:state.progress,project);
-      ctx.strokeStyle=ink;ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(mx,my,11,0,2*Math.PI);ctx.stroke();
-    }
-    for(let q=0;q<4;q++){
-      const [x,y]=project(172,45+90*q,true);
-      ctx.font='600 13px system-ui, sans-serif';
-      const half=ctx.measureText(quadrantNames[q]).width/2+3;
-      text(quadrantNames[q],clamp(x,half,340-half),y,ink,13,true);
+    if(model.showPath&&model.route.length&&(state.playing||state.progress%1!==0)){
+      const [x,y]=routePoint(motion.matches?Math.floor(state.progress):state.progress,project);
+      ctx.strokeStyle=ink;ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(x,y,11,0,2*Math.PI);ctx.stroke();
     }
   }
 
-  function writeMath(element,text=''){
-    element.replaceChildren();
-    for(const chunk of text.split(/(\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\))/)){
-      const display=chunk.startsWith('$$');
-      if(!display&&!chunk.startsWith('\\(')){element.append(chunk);continue;}
-      const math=document.createElement(display?'div':'span');math.textContent=chunk;
-      if(window.katex)Lab.equation(math,chunk.slice(2,-2),display);
-      element.append(math);
-    }
-  }
-  function updateCard(){
-    const {step}=state,ring=Math.floor(step/4),quarter=step%4;
-    const card=step===12?core:{title:quadrantNames[quarter]+' '+ringNames[ring],text:cells[ring]?.[quarter]};
-    const item=typeof card.text==='object'&&card.text!==null?card.text:card;
-    $('step').textContent=step===12?'End of the path':'Step '+(step+1)+' of 12';
-    $('title').textContent=item.title ?? card.title;
-    writeMath($('text'),item.text);
-    $('previous').disabled=step===0;$('next').disabled=step===12;
-  }
-  function syncControls(){
+  function controls(){
     $('play').textContent=state.playing?'Pause':'Play the path';
     $('play').setAttribute('aria-pressed',String(state.playing));
-    $('path').textContent=state.showPath?'Hide path':'Show path';
-    $('path').setAttribute('aria-pressed',String(state.showPath));
+    $('play').disabled=!model?.route.length;
     for(const key of ['tilt','depth']){
       const value=Math.round(state[key]);
       $(key).value=value;$(key+'Value').textContent=value+(key==='tilt'?'°':'');
     }
   }
-  function select(step){
-    state.playing=false;
-    state.step=state.progress=clamp(step,0,12);
-    updateCard();syncControls();render();
+  function pause(){
+    state.playing=false;last=0;controls();
+    if(!transition){cancelAnimationFrame(frame);frame=0;}
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(tick);}
   function tick(now){
     frame=0;
     if(transition){
       transition.start ??= now;
-      const fraction=clamp((now-transition.start)/600,0,1),eased=fraction*fraction*(3-2*fraction);
-      state.tilt=transition.tilt+(transition.target-transition.tilt)*eased;
-      state.azimuth=transition.azimuth*(1-eased);
+      const fraction=clamp((now-transition.start)/600,0,1),ease=fraction*fraction*(3-2*fraction);
+      state.tilt=transition.tilt+(transition.target-transition.tilt)*ease;
+      state.azimuth=transition.azimuth*(1-ease);
       if(fraction===1)transition=null;
-      syncControls();
+      controls();
     }
     if(state.playing){
-      state.progress=clamp(state.progress+(last?Math.min(now-last,100)/1100:0),0,12);
-      const step=Math.floor(state.progress);
-      if(step!==state.step){state.step=step;updateCard();}
-      if(state.progress===12){state.playing=false;syncControls();}
+      const end=model.route.length-1;
+      const previous=Math.floor(state.progress);
+      state.progress=clamp(state.progress+(last?Math.min(now-last,100)/1100:0),0,end);
+      const index=Math.floor(state.progress);
+      if(index!==previous)onStep(model.route[index].id);
+      if(state.progress===end)pause();
     }
     render();
     last=state.playing?now:0;
@@ -609,23 +570,25 @@ Lab.bowl = (target, options = {}) => {
   }
   function changeView(target){
     if(motion.matches){
-      transition=null;state.tilt=target;state.azimuth=0;syncControls();render();return;
+      transition=null;state.tilt=target;state.azimuth=0;controls();render();return;
     }
     transition={tilt:state.tilt,azimuth:((state.azimuth+180)%360+360)%360-180,target};
     schedule();
   }
   $('top').onclick=()=>changeView(90);
-  $('angled').onclick=()=>changeView(clamp(options.tilt ?? 42,15,90));
-  $('previous').onclick=()=>select(state.step-1);
-  $('next').onclick=()=>select(state.step+1);
+  $('angled').onclick=()=>changeView(initialTilt===90?42:initialTilt);
   $('play').onclick=()=>{
-    if(state.playing){state.playing=false;last=0;syncControls();return;}
-    if(state.progress===12)select(0);
-    state.playing=true;last=0;syncControls();schedule();
+    if(state.playing){pause();render();return;}
+    const route=model.route;
+    if(!route.length)return;
+    if(state.progress>=route.length-1)state.progress=0;
+    state.playing=true;last=0;
+    const id=route[Math.floor(state.progress)].id;
+    if(model.selected!==id)onStep(id);
+    controls();schedule();
   };
-  $('path').onclick=()=>{state.showPath=!state.showPath;syncControls();render();};
   for(const key of ['tilt','depth'])$(key).oninput=()=>{
-    transition=null;state[key]=Number($(key).value);syncControls();render();
+    transition=null;state[key]=Number($(key).value);controls();render();
   };
 
   function inside(x,y,polygon){
@@ -646,17 +609,17 @@ Lab.bowl = (target, options = {}) => {
     if(gesture?.id!==event.pointerId)return;
     const [x,y]=pt(canvas,event),dx=x-gesture.x,dy=y-gesture.y;
     if(!gesture.moved&&Math.hypot(dx,dy)<6)return;
-    gesture.moved=true;transition=null;state.playing=false;last=0;
+    gesture.moved=true;transition=null;pause();
     state.azimuth=gesture.azimuth+dx/scale*.65;
     if(event.pointerType!=='touch')state.tilt=clamp(gesture.tilt+dy/scale*.45,15,90);
-    syncControls();render();
+    controls();render();
   });
   listen(canvas,'pointerup',event=>{
     if(gesture?.id!==event.pointerId)return;
     const [x,y]=pt(canvas,event);
     if(!gesture.moved&&Math.hypot(x-gesture.x,y-gesture.y)<6){
       const hit=visible.findLast(({polygon})=>inside(x/scale,y/scale,polygon));
-      if(hit)select(hit.step);
+      if(hit){pause();onPick(hit.cell.id);}
     }
     gesture=null;
   });
@@ -664,8 +627,30 @@ Lab.bowl = (target, options = {}) => {
   const observer=new ResizeObserver(render);observer.observe(canvas);
   cleanup(()=>{observer.disconnect();cancelAnimationFrame(frame);});
   watchDraw(render);
-  updateCard();syncControls();
-  return {...api(),state};
+  controls();
+  return {...api(),state,pause,setModel(next){
+    const geometry=JSON.stringify(next.cells.map(({id,lo,hi,from,to})=>[id,lo,hi,from,to]));
+    if(model?.geometry!==geometry)mesh=makeMesh(next.cells);
+    // The cached polygons retain their cell references, so resolve fresh labels and colors by id.
+    const current=new Map(next.cells.map(cell=>[cell.id,cell]));
+    mesh.forEach(patch=>{patch.cell=current.get(patch.cell.id);});
+    if(!state.playing&&(next.selected!==model?.selected||next.route.map(stop=>stop.id).join()!==model?.route.map(stop=>stop.id).join())){
+      const index=next.route.findIndex(({id})=>id===next.selected);
+      state.progress=index>=0?index:0;
+    }
+    model={...next,geometry};controls();render();
+  }};
+}
+Lab.bowl = (target, options = {}) => {
+  const quadrants=options.quadrants || ['Why?','What?','How?','What if?'];
+  const rings=(options.rings || ['Feel it','Say it','Use it']).map((name,ring)=>({
+    name,sectors:quadrants.map((quarter,index)=>{
+      const card=options.cells?.[ring]?.[index];
+      return {name:quarter,short:name,text:typeof card==='string'?card:card?.text,cardTitle:card?.title};
+    }),
+  }));
+  return Lab.wheel(target,{...options,rings,path:'spiral',split:false,view:'3d',
+    centre:options.core || {title:'Core',text:''},centerLabel:options.coreLabel});
 };
 
 // components/chart.js
@@ -1084,13 +1069,15 @@ Lab.transform = (target,options = {}) => {
 // components/wheel.js
 Lab.wheel = (target, config = {}) => {
   if (!config.rings) return Lab.wheel.fourmat(target, config);
-  const {root,$,api,listen,watchDraw}=mount(target,
-    '<div class="row"><button id="split">Split L/R</button><button id="path">Path</button></div><p id="description" class="wheel-meta"></p><div class="row" id="scenes" role="group" aria-label="Scene"></div><p class="wheel-scene" id="scene"></p><div class="wheel-key" id="legend"></div><svg id="wheel" viewBox="0 0 340 340" role="group" aria-label="Lesson wheel"></svg><div class="wheel-card" aria-live="polite"><p class="wheel-meta" id="step"></p><h3 id="title"></h3><p id="text"></p><div id="example" hidden><div class="row" id="tracks" role="group" aria-label="Examples"></div><p class="wheel-meta" id="context"></p><div id="exampleText"></div></div></div>');
+  const {root,$,api,listen,watchDraw,cleanup}=mount(target,
+    '<div class="row"><button id="split">Split L/R</button><button id="path">Path</button><button id="view" type="button">2D / 3D</button><button id="previous" type="button">Previous</button><button id="next" type="button">Next step</button></div><p id="description" class="wheel-meta"></p><div class="row" id="scenes" role="group" aria-label="Scene"></div><p class="wheel-scene" id="scene"></p><div class="wheel-key" id="legend"></div><div id="bowl-view" hidden></div><svg id="wheel" viewBox="0 0 340 340" role="group" aria-label="Lesson wheel"></svg><div class="wheel-card" aria-live="polite"><p class="wheel-meta" id="step"></p><h3 id="title"></h3><p id="text"></p><div id="example" hidden><div class="row" id="tracks" role="group" aria-label="Examples"></div><p class="wheel-meta" id="context"></p><div id="exampleText"></div></div></div>');
   root.classList.add('lab-wheel');
   const {rings,tracks=[],steps,centre,path=null,name='Wheel'}=config;
   const state={split:config.split ?? true,showPath:config.showPath ?? !!path,track:config.track ?? 0,
-    selected:null,open:null,order:[]};
+    view:config.view==='3d'?'3d':'2d',selected:null,open:null,order:[]};
   const svg=$('wheel');
+  let bowl;
+  cleanup(()=>bowl?.destroy());
   const namespace='http://www.w3.org/2000/svg', markerId='wheel-arrow-'+(++serial);
   const center=170, inner=34, outer=165;
   const rgb=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
@@ -1151,7 +1138,7 @@ Lab.wheel = (target, config = {}) => {
     if (!focusId && svg.contains(document.activeElement)) focusId=document.activeElement.dataset.id;
     state.order=pathOrder();
     const numbers=new Map(state.order.map((id,i)=>[id,i+1]));
-    const locations=new Map();
+    const locations=new Map(),polar=new Map(),bowlCells=[];
     const palette=Array.from({length:4},(_,i)=>contrast(col('c'+(i+1))));
     const nodes=[];
     const defs=item('defs'),marker=item('marker',{id:markerId,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:7,markerHeight:7,orient:'auto'});
@@ -1169,6 +1156,8 @@ Lab.wheel = (target, config = {}) => {
       g.append(item('path',{d:arc(lo,hi,from,to)}));
       const small=half&&ri>0;
       const number=numbers.get(id);
+      bowlCells.push({id,lo,hi,from,to,title,subtitle,half,small,number,
+        point:[(lo+hi)/2,(from+to)/2],color:'c'+(color+1),onColor:palette[color]});
       if(!small||!state.showPath){
         g.append(item('text',{x:middle[0],y:middle[1]+(subtitle&&!small?-2:4)},small?(number ?? title):title));
         if(subtitle&&!small)g.append(item('text',{class:'wheel-small',x:middle[0],y:middle[1]+14},subtitle));
@@ -1179,7 +1168,11 @@ Lab.wheel = (target, config = {}) => {
       const {ring,ri,sector,si,id}=group,span=360/ring.sectors.length,from=si*span,mid=from+span/2,to=from+span;
       const r=(edges[ri]+edges[ri+1])/2;
       locations.set(id,point(r,mid));
-      if(splits(ri,sector))sector.halves.forEach((half,hi)=>locations.set(id+'-'+hi,point(r,from+span*(hi+.5)/2)));
+      polar.set(id,[r,mid]);
+      if(splits(ri,sector))sector.halves.forEach((half,hi)=>{
+        const angle=from+span*(hi+.5)/2,key=id+'-'+hi;
+        locations.set(key,point(r,angle));polar.set(key,[r,angle]);
+      });
       if(splits(ri,sector)&&state.open===id){
         sector.halves.forEach((entry,hi)=>cell(group,id+'-'+hi,hi?mid:from,hi?to:mid,
           (entry.mode==='L'?'Left':'Right')+' half, '+entry.name,entry.mode,entry.name,true));
@@ -1189,6 +1182,7 @@ Lab.wheel = (target, config = {}) => {
     const core=item('g',{class:'wheel-centre','data-id':'centre',role:'button',tabindex:'0','aria-label':'Centre','aria-pressed':String(state.selected==='centre')});
     core.append(item('circle',{cx:center,cy:center,r:inner-2}),item('text',{x:center,y:center+4},centerLabel));
     nodes.push(core);
+    bowlCells.push({id:'centre',lo:0,hi:inner-2,from:0,to:360,title:centerLabel,point:[0,0]});
     if(state.showPath&&path){
       const route=state.order.map(id=>locations.get(id));
       if(centre&&path!=='clockwise')route.push([center,center]);
@@ -1209,7 +1203,16 @@ Lab.wheel = (target, config = {}) => {
       nodes.push(overlay);
     }
     svg.replaceChildren(...nodes);
-    if(focusId)svg.querySelector('[data-id="'+focusId+'"]')?.focus({preventScroll:true});
+    if(state.view==='3d'){
+      bowl ??= bowlView($('bowl-view'),config,choose,id=>choose(id,true));
+      const route=state.order.map(id=>({id,point:polar.get(id),small:id.split('-').length===3&&lookup(id).group.ri>0}));
+      if(centre&&path!=='clockwise')route.push({id:'centre',point:[0,0]});
+      bowl.setModel({outer,cells:bowlCells,route:path?route:[],showPath:state.showPath,selected:state.selected});
+    }
+    const index=state.order.indexOf(state.selected);
+    $('previous').disabled=!state.selected||(index===0);
+    $('next').disabled=state.selected==='centre';
+    if(focusId&&state.view==='2d')svg.querySelector('[data-id="'+focusId+'"]')?.focus({preventScroll:true});
   }
   const putMath=(element,text='')=>{
     element.replaceChildren();
@@ -1238,7 +1241,7 @@ Lab.wheel = (target, config = {}) => {
       const number=state.order.indexOf(state.selected)+1;
       meta=number?'Step '+number+' of '+state.order.length:'Open quarter'+level+'. Now tap L or R.';
       if(number)meta+=(Number.isInteger(hi)?' · '+sector.name+' · '+(entry.mode==='L'?'Left':'Right')+' half':'')+level;
-      title=Number.isInteger(hi)?entry.name:[entry.name,entry.short].filter(Boolean).join(rings.length>1?' · ':' ');
+      title=entry.cardTitle ?? (Number.isInteger(hi)?entry.name:[entry.name,entry.short].filter(Boolean).join(rings.length>1?' · ':' '));
       text=entry.text ?? ring.text ?? '';
       if(entry.examples?.length){
         $('example').hidden=false;
@@ -1248,10 +1251,15 @@ Lab.wheel = (target, config = {}) => {
     }
     $('step').textContent=meta;$('title').textContent=title;putMath($('text'),text);
   }
-  function choose(id){
+  function choose(id,playing=false){
+    if(!playing)bowl?.pause();
     const quarter=id!=='centre'&&id.split('-').length===2;
     state.selected=id;
-    if(quarter)state.open=id;else state.track=0;
+    if(quarter)state.open=id;
+    else {
+      state.track=0;
+      if(id!=='centre')state.open=id.split('-').slice(0,2).join('-');
+    }
     const focus=quarter&&splits(lookup(id).group.ri,lookup(id).group.sector)?id+'-0':id;
     draw(focus);sync();
   }
@@ -1269,9 +1277,32 @@ Lab.wheel = (target, config = {}) => {
     $('split').textContent='Split L/R: '+(state.split===true?'all rings':state.split==='outer'?'outer ring only':'off');
     $('path').textContent='Path: '+(state.showPath?'shown':'hidden');
     $('path').setAttribute('aria-pressed',String(state.showPath));
+    $('view').setAttribute('aria-pressed',String(state.view==='3d'));
+    $('view').setAttribute('aria-label','2D / 3D. Current view '+state.view.toUpperCase());
+    svg.toggleAttribute('hidden',state.view==='3d');
+    if(state.view==='3d')svg.setAttribute('aria-hidden','true');
+    else svg.removeAttribute('aria-hidden');
+    $('bowl-view').hidden=state.view!=='3d';
   }
-  $('split').onclick=()=>{state.split=state.split===true?'outer':state.split==='outer'?false:true;state.open=state.selected=null;toggles();draw();sync();};
+  $('split').onclick=()=>{bowl?.pause();state.split=state.split===true?'outer':state.split==='outer'?false:true;state.open=state.selected=null;toggles();draw();sync();};
   $('path').onclick=()=>{state.showPath=!state.showPath;toggles();draw();};
+  $('view').onclick=()=>{
+    bowl?.pause();
+    state.view=state.view==='2d'?'3d':'2d';
+    toggles();draw();
+  };
+  function stepBy(direction){
+    const route=[...state.order,'centre'];
+    const current=route.indexOf(state.selected);
+    if(current<0&&state.selected&&state.selected!=='centre'){
+      const first=route.indexOf(state.selected+'-0');
+      if(first>=0){choose(route[Math.max(0,first+(direction<0?-1:0))]);return;}
+    }
+    const next=Math.max(0,Math.min(route.length-1,current+direction));
+    if(route[next]!==state.selected)choose(route[next]);
+  }
+  $('previous').onclick=()=>stepBy(-1);
+  $('next').onclick=()=>stepBy(1);
   $('path').hidden=!path;
   $('description').textContent=config.description || '';
   listen(svg,'click',event=>{const g=event.target.closest('[data-id]');if(g)choose(g.dataset.id);});
@@ -1311,34 +1342,9 @@ $('aro').style.whiteSpace='pre-line';
 };
 
 // components/presets/bowls.js
-Lab.presets.deepSpiralBowl = (target, options = {}) => Lab.bowl(target, {
-  cells: [
-  [
-    'Two molecules react. In one, you can point to the atom where it happens. In the other, many atoms look equally likely. How would you measure the difference?',
-    'Add an electron to a molecule. Does the change spread over many atoms, or land mostly on one? It is like wealth: shared by everyone, or held by one person.',
-    'Compare every atom with every other atom. If all the gaps are small, the shares are even. If some gaps are large, a few atoms dominate.',
-    'What if two orbitals have exactly the same energy, as in benzene? Should your answer depend on which one you pick?',
-  ],
-  [
-    'A Fukui function gives one value for each atom. Long lists are hard to compare between molecules. We want one number that says how focused the list is.',
-    String.raw`The condensed Fukui function is each atom's share of the change: $$f_k^+=q_k(N)-q_k(N+1)$$ The Gini coefficient turns the shares of \(n\) atoms into one number: $$G=\frac{\sum_i\sum_j|f_i-f_j|}{2(n-1)\sum_k f_k}$$`,
-    String.raw`Take four atoms with shares 0.6, 0.2, 0.1 and 0.1. The six gaps add up to 1.6: $$G=\frac{2\times1.6}{2(4-1)\times1}\approx0.53$$`,
-    String.raw`In a simple Hückel picture of benzene, either HOMO alone gives \(G=0.4\) over the carbons. The average of the two gives \(G=0\). Only the average respects the symmetry.`,
-  ],
-  [
-    'Choose a question where one number would help. For example: in a family of molecules, which ones have one clear reactive site?',
-    String.raw`Take a molecule you have not seen before. Guess if \(G\) is high or low. Then calculate it and explain any surprise.`,
-    String.raw`Run the full workflow: charges for \(N\) and \(N+1\) electrons, then each \(f_k^+\), then \(G\). Compare the result with known reactive sites.`,
-    String.raw`Try to break it. Test degenerate orbitals, negative shares and different charge methods. Write down when you would trust \(G\).`,
-  ],
-],
-  core: {
-    title: 'Core, the optimum',
-    text: 'Is the reactivity of this molecule focused on a few atoms, or spread over many? At the lowest point, you can answer this for yourself.',
-  },
-  ...options,
-});
-Lab.bowl.deepSpiralBowl = Lab.presets.deepSpiralBowl;
+// Preserve the public preset name using the same lesson as the deep spiral wheel.
+Lab.bowl.deepSpiralBowl = (target, options = {}) => Lab.wheel.deepSpiral(target, {...options,view:'3d'});
+Lab.presets.deepSpiralBowl = Lab.bowl.deepSpiralBowl;
 
 // components/presets/clt.js
 Lab.clt = Lab.presets.clt = (target,options = {}) => {

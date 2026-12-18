@@ -53,7 +53,7 @@ Cover these topics in any order before building.
 > Lead with a one-sentence definition and a plain-text example.\
 > Components: none. The definition and example cover the learning goal.
 
-**User:** That's right. Build it.
+**User:** That's right. Go ahead.
 
 ### Example interview · Personal stat-mech study page
 
@@ -73,7 +73,7 @@ Cover these topics in any order before building.
 > Keep the template's light mode and palette, with a calm study tone.\
 > Omit the partition-function derivation. No deadline.
 
-**User:** That's right. Build it.
+**User:** That's right. Go ahead.
 
 ## Layer 2 — allowed changes
 
